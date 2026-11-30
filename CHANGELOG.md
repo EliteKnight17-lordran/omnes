@@ -4,6 +4,11 @@ All notable changes to Omnes are recorded here, newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Each entry says **what** changed and **why**, so other teams and AI assistants can follow our decisions.
 
+## Testimonies for grown-ups
+
+- What: the Grow tab has a "Testimonies: what God has done" card. Members share an answered prayer or blessing; it shows under the prayer wall. Stored on the phone (omnes.testimonies) until there is a backend; guests still see Grow locked.
+- Why: prayer, testimonies and praying together were among the first values the user named.
+
 ## "Kumusta ka?" feelings corner
 
 - What: on the kids' home, a child taps Happy, Sad, Scared, Angry or Lonely (English and Tagalog) and gets kind words, a WEB Bible line and a short prayer. Sad, scared and lonely also suggest telling a trusted grown-up. Fixed text only: no chat, no AI, nothing saved.

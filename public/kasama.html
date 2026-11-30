@@ -403,6 +403,18 @@ else if(a==='srel'&&davOn()){if(S.sg.tot>=Math.PI*3)fire();else toast('Spin more
 const _r1=render;render=function(){_r1();if(S.tab==='kids'&&S.kd&&S.kd.phase==='play'&&S.kd.i===1)setTimeout(()=>setSt(-Math.PI/2),0)};
 $("header .row").insertAdjacentHTML("afterbegin",'<button id="ax" aria-label="Accessibility settings">♿</button>');
 
+/* Testimonies: share what God has done, so the group can rejoice together (Remember, Repent, Rejoice).
+   Kept on this phone for now; a real backend comes later. */
+(function(){
+const KEY="omnes.testimonies",e=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let list;try{list=JSON.parse(localStorage.getItem(KEY)||"null")}catch(x){}
+if(!Array.isArray(list))list=[{n:"Kuya Ben",t:"After months of looking, I found work this week. Thank You, Lord, and thank you all for praying."}];
+S.tst="";
+const _g=R.grow;R.grow=()=>_g()+`<section class="card" data-testid="testimonies"><h3>Testimonies: what God has done</h3><p class="mute" style="margin-top:0">Share an answered prayer or a blessing, so your small group can rejoice with you.</p><label for="tst" class="mute" style="display:block;margin-bottom:4px">Your testimony</label><textarea id="tst">${e(S.tst)}</textarea><button class="p" style="margin-top:8px" data-a="sendtst">Share testimony</button>${list.slice().reverse().map(x=>`<p><strong>${e(x.n||"You")}:</strong> ${e(x.t)}</p>`).join("")}</section>`;
+document.addEventListener("input",ev=>{if(ev.target.id==="tst")S.tst=ev.target.value});
+document.addEventListener("click",ev=>{const b=ev.target.closest('[data-a="sendtst"]');if(!b)return;const t=S.tst.trim();if(!t){toast("Write your testimony first.");return}list.push({t});S.tst="";try{localStorage.setItem(KEY,JSON.stringify(list))}catch(x){}toast("Shared. Your group can rejoice with you!");render()});
+})();
+
 /* Omnes: open on the tab the first screen chose, hide the kids tab (kids use the Bible app),
    greet the logged-in user, and lock personal tools (Grow) for guests. */
 (function(){
