@@ -6,9 +6,24 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
-### Planned
-- Needs assessment with organizers and mentors (12 questions) before any code is written.
-- First build: one complete quest (The Lost Sheep, Luke 15:3-7) playable end to end on a phone.
+## [0.2.0] - 2026-11-30
+
+### Added
+- README: needs assessment results and the weekly path design (six days of discovery, then Sunday school),
+  with a Noah's Ark example week.
+
+### Decided (and why)
+- **Supplementary to Sunday school, Monday to Saturday.** The needs assessment (12 people, mostly parents)
+  found 6 of 11 children talk about the Bible story at home only sometimes or rarely, and 8 of 12 want both
+  enjoyment and family conversation about Jesus. Short daily discoveries linked to the week's Sunday school
+  story build curiosity, and a daily "Tanong sa Hapunan" (dinner question) brings it to the family.
+- **Class mode and printable cards** so many children, and children without phones, take part together.
+- **Healthy attention:** 3 to 5 minutes a day, mystery-question openings, stickers and a week map, no
+  punishment for missed days. Personal data, stranger chat, and ads stay out (top deal-breakers in the survey).
+- **Setup must be simpler than 5 minutes:** only 4 of 12 said yes to a 5-minute QR setup; 8 said maybe.
+
+### Changed
+- The Lost Sheep QR-station quest is no longer the first build; the first build is one weekly path.
 
 ## [0.1.0] - 2026-11-30
 

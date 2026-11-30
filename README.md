@@ -10,8 +10,8 @@ finishes it **at home with Nanay or Tatay**. The game is never the goal. A conve
 
 The kids' game is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
 
-> **Status: needs assessment (30 Nov 2026, 12:45 PM).** No code yet. We are listening to organizers and
-> mentors first, so the plan below may change. See [CHANGELOG.md](CHANGELOG.md) for the version history.
+> **Status: design (30 Nov 2026, 1:40 PM).** Needs assessment done; no code yet. The plan below may still
+> change. See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ---
 
@@ -44,6 +44,48 @@ children find and understand God, and in God's faithfulness: the Good Shepherd s
 | Comfort in Scripture | "Kumusta ka?" corner: a child picks a feeling, hears a comfort line and one verse, and is sent to a trusted adult |
 
 ---
+
+## What we heard (needs assessment)
+
+We asked 12 people at the hackathon, mostly parents, before writing any code (counts approximate):
+
+- **8 of 12** say Roblox-type games compete most for children's attention; 6 named YouTube or TikTok.
+- **6 of 11** say children talk about the Bible story at home only *sometimes* or *rarely*.
+- **8 of 12** want both: the child enjoys it **and** the family talks about Jesus.
+- Deal-breakers: collecting personal data (7), chat with strangers (6), ads (6).
+- Volunteers and a 5-minute QR setup: 4 yes, 8 maybe, so setup must be even simpler.
+
+## The weekly path: six days of discovery, then Sunday school
+
+Omnes is **supplementary** to Sunday school, not a replacement. The catechist picks the week's Sunday school
+story; the app gives the child a short daily adventure, Monday to Saturday, that builds curiosity toward it.
+On Sunday the child already knows the story and is eager to share.
+
+Each day (3 to 5 minutes):
+
+1. **A mystery question** in the first 10 seconds ("How big was Noah's ark?")
+2. **A small discovery** read aloud and captioned, with a tiny game
+3. **A link to daily life** ("Noah obeyed even when people laughed. When is it hard to do right at school?")
+4. **A "Tanong sa Hapunan"** (dinner question) for the family; a parent taps a heart when they talked
+
+Example week, Noah's Ark (Genesis 6 to 9):
+
+| Day | Discovery | Daily life |
+| --- | --- | --- |
+| Lunes | How big was the ark? Compare to jeepneys and courts; load the animals two by two | Big tasks done step by step |
+| Martes | Animal pairs | Caring for pets and creation |
+| Miyerkules | Noah obeyed when others laughed | Doing right when teased |
+| Huwebes | The rain and the long wait | We know baha and typhoons; we pray for families who lost homes |
+| Biyernes | Find the dove with the olive branch | Hope after hard times |
+| Sabado | The rainbow: God keeps His promises | A promise someone kept for you |
+| Linggo | Sunday school; scan the class QR for the week's badge | Tell your teacher what you learned |
+
+**Many children in one class:** a *Class mode* for the catechist on one phone or TV, with teams,
+raise-your-hand questions, and act-it-out moments, so children without phones join fully. Families without a
+smartphone get a **printable 6-day card** with the same questions.
+
+**Keeping attention, the healthy way:** short sessions, a friendly guide character (a little lamb), a daily
+sticker, and a week map that fills up toward Sunday. Missing a day is never punished.
 
 ## Non-negotiables (child safety and dignity)
 
