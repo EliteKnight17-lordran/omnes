@@ -29,6 +29,11 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 - **For all grown-ups**: Watch a message (Victory BGC; add video ids in `public/content/videos.json`), Bible Reels, and a Bible lookup in KJV, ESV, or NLT. ESV/NLT keys live only on the server (`api/bible.ts`, Vercel env vars `ESV_API_KEY`, `NLT_API_KEY`).
 - One name everywhere: **Omnes**.
 
+- **Register asks who you are** (kid, grown-up, accessibility, tech team). Grown-up check or church team code; then Omnes opens straight to your section. Guests still see all four.
+- **Opening scene**: black screen, tap, "Let there be light", light, then the front door.
+- **Full Bible reader** for grown-ups: 66 books, chapters, page turns by swipe, KJV/WEB (and NLT/ESV with keys), remembers where you stopped.
+- README: start-here guide, folder map, and the rules we keep, for future developers and AI.
+
 ### Changed (round 3)
 - **Play together is now Sunday school play**, started by the teacher. At home kids use Games and Reels.
 - Games shelf keeps only lively games (sheep, sling, garden, quiz). Tap-reveal and stone-tapping stay inside the story.
