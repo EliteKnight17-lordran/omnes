@@ -30,7 +30,7 @@ test('grown-up sections ask a grown-up question first', async ({ page }) => {
   await expect(page.getByText('Grow is for members')).toBeVisible();
 });
 
-test('Grow a Garden: only good soil grows, then water and sun bring a harvest', async ({ page }) => {
+test('Grow a Garden: only good soil grows, then water, sun, weeding and gathering bring a harvest', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('omnes.audience', 'children');
     sessionStorage.setItem('omnes.bibleOpened', '1');
@@ -41,7 +41,10 @@ test('Grow a Garden: only good soil grows, then water and sun bring a harvest', 
   await page.getByTestId('patch-path').tap();
   await expect(page.getByTestId('garden-message')).toContainText('birds');
   await page.getByTestId('patch-good').tap();
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: /Water/ }).tap();
+  await page.getByRole('button', { name: 'Water the plant' }).tap();
+  await page.getByRole('button', { name: 'Move the clouds' }).tap();
+  for (let i = 0; i < 4; i++) await page.getByTestId(`weed-${i}`).tap({ force: true });
+  await page.getByRole('button', { name: 'Gather the harvest' }).tap();
   await expect(page.getByTestId('garden-message')).toContainText('harvest');
 });
 
