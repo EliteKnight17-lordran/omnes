@@ -2,6 +2,8 @@
 
 > *Ut omnes unum sint* — "that they may **all** be one." (John 17:21)
 
+**Live demo:** https://omnes-eosin.vercel.app (deployed on Vercel from `main`)
+
 **Omnes** is a phone-first web app that helps Filipino families prepare for Sunday together, built for the
 local Catholic Church at the FaithTech Metro Manila Hackathon 2026 ("redemptive technology"). It has a
 **children's version** and an **adult version**, because Omnes means "all".
