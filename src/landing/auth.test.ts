@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { continueAsGuest, grownUpAccess, hashPassword, loadSession, login, logout, register } from './auth';
+import { TECH_TEAM_CODE, continueAsGuest, grownUpAccess, hashPassword, loadSession, login, logout, register } from './auth';
 
 describe('demo login', () => {
   beforeEach(() => localStorage.clear());
 
   it('registers, logs out, and logs back in; wrong password is refused', async () => {
     expect(await register('ana', 'secret1')).toBeNull();
-    expect(loadSession()).toEqual({ user: 'ana', guest: false, grownUp: false });
+    expect(loadSession()).toEqual({ user: 'ana', guest: false, grownUp: false, kind: 'kids' });
     expect(JSON.stringify(localStorage)).not.toContain('secret1');
     logout();
     expect(loadSession()).toBeNull();
@@ -44,5 +44,17 @@ describe('demo login', () => {
     localStorage.setItem('omnes.accounts', JSON.stringify({ old: await hashPassword('old', 'secret1') }));
     expect(await login('old', 'secret1')).toBeNull();
     expect(grownUpAccess(loadSession())).toBe('ask');
+  });
+
+  it('saves the section the person picked; tech team needs the team code', async () => {
+    localStorage.clear();
+    expect(await register('techie', 'secret1', 'tech', 'wrong')).toMatch(/team code/);
+    expect(await register('techie', 'secret1', 'tech', TECH_TEAM_CODE)).toBeNull();
+    expect(loadSession()).toMatchObject({ kind: 'tech', grownUp: true });
+    expect(await register('lola', 'secret1', 'access')).toBeNull();
+    logout();
+    expect(await login('lola', 'secret1')).toBeNull();
+    expect(loadSession()).toMatchObject({ kind: 'access', grownUp: true });
+    expect(grownUpAccess(loadSession())).toBe('open');
   });
 });
