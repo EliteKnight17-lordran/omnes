@@ -7,6 +7,7 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 ## [Unreleased]
 
 ### Added
+- **Weekly path and teacher page (Munting Pastol), in Tagalog and English.** A teacher enters the Sunday school topic and passage, starts from a reviewed ready-made week, a template, or the optional AI helper, reviews every line, and approves it. Omnes then gives a class link and a 4-digit Sunday code. A child opens the link on a parent's phone (no account, no install) and plays one short day at a time, Monday to Saturday: mystery question, story read aloud, a mini-game (quiz, find, order), a link to daily life, and a dinner question for Nanay or Tatay. On Sunday the teacher's code unlocks the week's badge. Why: our survey said kids are pulled to games and rarely talk about the story at home, and nothing about a child may be collected. The week travels inside the link, so no server or database is needed. Includes the Noah's Ark sample week. Code lives in `src/weekly/`; see `docs/weekly-path.md`.
 - **Bible Story Quest prototype (English only).** A Vite + React + TypeScript game with the David and Goliath story: four mini-games, a reflection screen, localStorage badges, PWA/offline support, and tests. Its README is `README.bible-story-quest.md`. It is not yet translated to Tagalog.
 - **Children's and adult versions in one web app.** Omnes means "all", so the app serves every age.
   Both versions follow the same weekly topic the teacher sets, so parents and children learn the same
