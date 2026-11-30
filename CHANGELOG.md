@@ -6,6 +6,12 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Added
+- **Children's and adult versions in one web app.** Omnes means "all", so the app serves every age.
+  Both versions follow the same weekly topic the teacher sets, so parents and children learn the same
+  story together. The adult version offers the passage, background, a reflection question, a prayer, and a
+  parent guide for the dinner conversation. The children's version (Munting Pastol) is built first.
+
 ### Changed
 - **Children first; disabilities left out of the pitch for now**, as the team decided. The Lament and the
   "Every child can play" row now speak of children who can't read yet; Filipino Sign Language stays on

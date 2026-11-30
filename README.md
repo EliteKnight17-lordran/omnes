@@ -2,15 +2,16 @@
 
 > *Ut omnes unum sint* — "that they may **all** be one." (John 17:21)
 
-**Omnes** is a phone-first Bible adventure for Filipino children, built for the local Catholic Church at the
-FaithTech Metro Manila Hackathon 2026 ("redemptive technology").
+**Omnes** is a phone-first web app that helps Filipino families prepare for Sunday together, built for the
+local Catholic Church at the FaithTech Metro Manila Hackathon 2026 ("redemptive technology"). It has a
+**children's version** and an **adult version**, because Omnes means "all".
 
 It is **purely software**. A Sunday school teacher enters the week's topic (for example, Noah's Ark), and
 Omnes turns it into short, playful activities a child does Monday to Saturday to prepare for Sunday. Each
 day ends with a question to talk over **with Nanay or Tatay**. The game is never the goal. A conversation
 about Jesus is.
 
-The kids' game is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
+The children's version is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
 
 > **Status: design (30 Nov 2026, 1:40 PM).** Needs assessment done; no code yet. The plan below may still
 > change. See [CHANGELOG.md](CHANGELOG.md) for the version history.
@@ -46,6 +47,22 @@ children find and understand God, and in God's faithfulness: the Good Shepherd s
 | Comfort in Scripture | "Kumusta ka?" corner: a child picks a feeling, hears a comfort line and one verse, and is sent to a trusted adult |
 
 ---
+
+## Two versions, one web app: for children and for adults
+
+Omnes is for all. The same web app opens in two versions, chosen on the first screen, and both follow the
+**same weekly topic** the teacher sets, so a whole family is learning the same story at the same time.
+
+| | Children's version (Munting Pastol) | Adult version |
+| --- | --- | --- |
+| Who | Children, including those who can't read yet | Parents, older youth, adults, catechists |
+| Each day | Mystery question, a story read aloud, a mini-game, a dinner question | Short reading of the passage, background on its setting, a reflection question, a short prayer |
+| Family link | "Tanong sa Hapunan" to ask Nanay or Tatay | A parent guide: what your child learned today and how to talk about it at dinner |
+| Feel | Playful: stickers, a lamb guide, a week map | Calm and simple: plain text, big type, no games |
+| Sunday | The teacher marks the class done; the week's badge appears | Ready to discuss the topic in Sunday school or Bible study |
+
+Both versions keep the same non-negotiables: no personal data, no chat, no ads. The **children's version is
+built first**; the adult version follows the same week files.
 
 ## What we heard (needs assessment)
 
