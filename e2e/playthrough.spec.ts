@@ -1,19 +1,10 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { DAVID_SCENES, activate, expect, solveScene, test, type Input } from './helpers';
 
 /**
- * Full playthrough of "David and Goliath": Home, four Scenes, Reflection, then
- * the Badge on Home. Requirements 19.1-19.4, 11.1.
+ * Full playthrough of "David and Goliath": Home, seven Scenes, Reflection, then
+ * the Badge on Home, with touch, keyboard, and mouse. Requirements 19.1-19.4, 11.1.
  */
-
-type Input = 'touch' | 'mouse' | 'keyboard';
-
-async function activate(page: Page, target: Locator, input: Input) {
-  if (input === 'touch') await target.tap();
-  else if (input === 'keyboard') {
-    await target.focus();
-    await page.keyboard.press('Enter');
-  } else await target.click();
-}
 
 async function playthrough(page: Page, input: Input) {
   await page.goto('/');
@@ -25,67 +16,30 @@ async function playthrough(page: Page, input: Input) {
   const progress = page.getByTestId('scene-progress');
   const next = page.getByRole('button', { name: 'Next', exact: true });
 
-  // Scene 1: sheep herding. Pick a sheep, then pick the flock.
-  await expect(progress).toHaveText('Scene 1 of 4');
-  await expect(next).toBeDisabled();
-  for (let i = 1; i <= 5; i++) {
-    await activate(page, page.getByTestId(`sheep-${i}`), input);
-    await activate(page, page.getByTestId('flock-area'), input);
-  }
-  await expect(page.getByTestId('flock-count')).toHaveText('5 of 5 sheep in the flock');
-  await expect(next).toBeEnabled();
-  await activate(page, next, input);
+  for (let n = 1; n <= DAVID_SCENES; n++) {
+    await expect(progress).toHaveText(`Scene ${n} of ${DAVID_SCENES}`);
+    await expect(page.getByTestId('scene-verse')).toBeVisible();
+    const title = await page.getByRole('heading', { level: 2 }).textContent();
 
-  // Scene 2: choice. A wrong answer keeps Next disabled, then the trusting answer completes it.
-  await expect(progress).toHaveText('Scene 2 of 4');
-  await expect(next).toBeDisabled();
-  await activate(page, page.getByRole('button', { name: 'Hide and wait for someone else' }), input);
-  await expect(page.getByTestId('choice-feedback')).toContainText('Try another answer');
-  await expect(next).toBeDisabled();
-  await activate(page, page.getByRole('button', { name: 'Trust God to help me' }), input);
-  await expect(next).toBeEnabled();
-  await activate(page, next, input);
-
-  // Scene 3: stone collecting. A distraction gives a hint and does not count.
-  await expect(progress).toHaveText('Scene 3 of 4');
-  await expect(next).toBeDisabled();
-  await activate(page, page.getByTestId('distraction-1'), input);
-  await expect(page.getByTestId('pouch-count')).toContainText('0 of 5');
-  for (let i = 1; i <= 5; i++) {
-    await activate(page, page.getByTestId(`stone-${i}`), input);
-  }
-  await expect(page.getByTestId('pouch-count')).toContainText('5 of 5');
-  await expect(next).toBeEnabled();
-  await activate(page, next, input);
-
-  // Scene 4: sling. Throw repeatedly (no attempt limit) until a throw lands.
-  await expect(progress).toHaveText('Scene 4 of 4');
-  await expect(next).toBeDisabled();
-  const throwButton = page.getByRole('button', { name: 'Throw the stone' });
-  const message = page.getByTestId('sling-message');
-  for (let attempt = 0; attempt < 40; attempt++) {
-    if (await next.isEnabled()) break;
-    // Wait for the moving marker to be inside the target zone, then throw.
-    await page
-      .waitForFunction(() => {
-        const marker = document.querySelector('[data-testid="aim-indicator"]')?.getBoundingClientRect();
-        const zone = document.querySelector('[data-testid="target-zone"]')?.getBoundingClientRect();
-        if (!marker || !zone) return false;
-        const x = marker.left + marker.width / 2;
-        return x > zone.left + zone.width * 0.25 && x < zone.right - zone.width * 0.25;
-      }, undefined, { timeout: 5_000, polling: 'raf' })
-      .catch(() => undefined);
-    if (input === 'keyboard') {
-      await throwButton.focus();
-      await page.keyboard.press('Space');
-    } else {
-      await activate(page, throwButton, input);
+    if (title === 'The Giant') {
+      // A wrong answer gives a gentle hint and keeps Next disabled.
+      await expect(next).toBeDisabled();
+      await activate(page, page.getByRole('button', { name: 'Hide and wait for someone else' }), input);
+      await expect(page.getByTestId('choice-feedback')).toContainText('Try another answer');
+      await expect(next).toBeDisabled();
     }
-    await page.waitForTimeout(100);
+    if (title === 'Five Smooth Stones') {
+      // A distraction gives a hint and does not count.
+      await activate(page, page.getByTestId('distraction-1'), input);
+      await expect(page.getByTestId('pouch-count')).toContainText('0 of 5');
+    }
+
+    await solveScene(page, input);
+    if (title === 'God Looks at the Heart') {
+      await expect(page.getByTestId('reveal-progress')).toHaveText('God chose David, the youngest, a shepherd boy!');
+    }
+    await activate(page, next, input);
   }
-  await expect(message).toContainText('You did it');
-  await expect(next).toBeEnabled();
-  await activate(page, next, input);
 
   // Reflection.
   await expect(page.getByRole('heading', { name: 'Time to Reflect' })).toBeVisible();

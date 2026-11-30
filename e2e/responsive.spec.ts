@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { DAVID_SCENES, expect, solveScene, test } from './helpers';
 
 /**
  * Responsive layout checks at 360, 768 and 1280 px widths in portrait and
@@ -46,25 +47,6 @@ async function audit(page: Page, label: string) {
   expect(result.smallText, `${label}: text under 18px`).toEqual([]);
 }
 
-async function playSling(page: Page) {
-  const next = page.getByRole('button', { name: 'Next', exact: true });
-  const throwButton = page.getByRole('button', { name: 'Throw the stone' });
-  for (let attempt = 0; attempt < 40; attempt++) {
-    if (await next.isEnabled()) break;
-    await page
-      .waitForFunction(() => {
-        const marker = document.querySelector('[data-testid="aim-indicator"]')?.getBoundingClientRect();
-        const zone = document.querySelector('[data-testid="target-zone"]')?.getBoundingClientRect();
-        if (!marker || !zone) return false;
-        const x = marker.left + marker.width / 2;
-        return x > zone.left + zone.width * 0.25 && x < zone.right - zone.width * 0.25;
-      }, undefined, { timeout: 5_000, polling: 'raf' })
-      .catch(() => undefined);
-    await throwButton.click();
-    await page.waitForTimeout(100);
-  }
-}
-
 for (const vp of viewports) {
   test(`layout at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -75,36 +57,19 @@ for (const vp of viewports) {
     await page.getByRole('button', { name: 'Start Adventure' }).click();
     const next = page.getByRole('button', { name: 'Next', exact: true });
 
-    await expect(page.getByTestId('scene-progress')).toHaveText('Scene 1 of 4');
-    await audit(page, `${vp.name} sheep scene`);
-    for (let i = 1; i <= 5; i++) {
-      await page.getByTestId(`sheep-${i}`).click();
-      await page.getByTestId('flock-area').click();
+    for (let n = 1; n <= DAVID_SCENES; n++) {
+      await expect(page.getByTestId('scene-progress')).toHaveText(`Scene ${n} of ${DAVID_SCENES}`);
+      const title = (await page.getByRole('heading', { level: 2 }).textContent()) ?? `scene ${n}`;
+      await audit(page, `${vp.name} ${title}`);
+      if (title === 'The Giant') {
+        await page.getByRole('button', { name: 'Hide and wait for someone else' }).click();
+        await expect(page.getByTestId('choice-feedback')).toBeVisible();
+        await audit(page, `${vp.name} choice feedback`);
+      }
+      await solveScene(page);
+      await audit(page, `${vp.name} ${title} complete`);
+      await next.click();
     }
-    await expect(next).toBeEnabled();
-    await next.click();
-
-    await expect(page.getByTestId('scene-progress')).toHaveText('Scene 2 of 4');
-    await audit(page, `${vp.name} choice scene`);
-    await page.getByRole('button', { name: 'Hide and wait for someone else' }).click();
-    await expect(page.getByTestId('choice-feedback')).toBeVisible();
-    await audit(page, `${vp.name} choice feedback`);
-    await page.getByRole('button', { name: 'Trust God to help me' }).click();
-    await expect(next).toBeEnabled();
-    await next.click();
-
-    await expect(page.getByTestId('scene-progress')).toHaveText('Scene 3 of 4');
-    await audit(page, `${vp.name} stones scene`);
-    for (let i = 1; i <= 5; i++) await page.getByTestId(`stone-${i}`).click();
-    await expect(next).toBeEnabled();
-    await next.click();
-
-    await expect(page.getByTestId('scene-progress')).toHaveText('Scene 4 of 4');
-    await audit(page, `${vp.name} sling scene`);
-    await playSling(page);
-    await expect(next).toBeEnabled();
-    await audit(page, `${vp.name} sling complete`);
-    await next.click();
 
     await expect(page.getByRole('heading', { name: 'Time to Reflect' })).toBeVisible();
     await audit(page, `${vp.name} reflection`);

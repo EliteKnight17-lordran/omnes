@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { DAVID_SCENES, expect, solveScene, test } from './helpers';
 
 /**
  * Accessibility and privacy checks. Requirements 12.1-12.5, 14.2, 14.4.
@@ -18,42 +19,6 @@ async function next(page: Page) {
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 }
 
-async function completeSheep(page: Page) {
-  for (let i = 1; i <= 5; i++) {
-    await page.getByTestId(`sheep-${i}`).click();
-    await page.getByTestId('flock-area').click();
-  }
-}
-
-async function completeChoice(page: Page) {
-  await page.getByRole('button', { name: 'Trust God to help me' }).click();
-}
-
-async function completeStones(page: Page) {
-  for (let i = 1; i <= 5; i++) await page.getByTestId(`stone-${i}`).click();
-}
-
-async function completeSling(page: Page) {
-  const nextButton = page.getByRole('button', { name: 'Next', exact: true });
-  for (let attempt = 0; attempt < 40 && !(await nextButton.isEnabled()); attempt++) {
-    await page
-      .waitForFunction(
-        () => {
-          const m = document.querySelector('[data-testid="aim-indicator"]')?.getBoundingClientRect();
-          const z = document.querySelector('[data-testid="target-zone"]')?.getBoundingClientRect();
-          if (!m || !z) return false;
-          const x = m.left + m.width / 2;
-          return x > z.left + z.width * 0.25 && x < z.right - z.width * 0.25;
-        },
-        undefined,
-        { timeout: 5_000, polling: 'raf' },
-      )
-      .catch(() => undefined);
-    await page.getByRole('button', { name: 'Throw the stone' }).click();
-    await page.waitForTimeout(100);
-  }
-}
-
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('axe finds no violations on any screen, and checks run with no external requests', async ({ page }) => {
@@ -69,27 +34,16 @@ test('axe finds no violations on any screen, and checks run with no external req
   await expectNoViolations(page);
 
   await page.getByRole('button', { name: 'Start Adventure' }).click();
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 1 of 4');
-  await expectNoViolations(page);
-  await completeSheep(page);
-  await next(page);
-
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 2 of 4');
-  await expectNoViolations(page);
-  await page.getByRole('button', { name: 'Hide and wait for someone else' }).click();
-  await expectNoViolations(page);
-  await completeChoice(page);
-  await next(page);
-
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 3 of 4');
-  await expectNoViolations(page);
-  await completeStones(page);
-  await next(page);
-
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 4 of 4');
-  await expectNoViolations(page);
-  await completeSling(page);
-  await next(page);
+  for (let n = 1; n <= DAVID_SCENES; n++) {
+    await expect(page.getByTestId('scene-progress')).toHaveText(`Scene ${n} of ${DAVID_SCENES}`);
+    await expectNoViolations(page);
+    if ((await page.getByRole('heading', { level: 2 }).textContent()) === 'The Giant') {
+      await page.getByRole('button', { name: 'Hide and wait for someone else' }).click();
+      await expectNoViolations(page);
+    }
+    await solveScene(page);
+    await next(page);
+  }
 
   await expect(page.getByRole('heading', { name: 'Time to Reflect' })).toBeVisible();
   await expectNoViolations(page);
@@ -158,8 +112,7 @@ test('live region announces game progress', async ({ page }) => {
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   const region = page.getByTestId('live-region');
   await expect(region).toHaveAttribute('aria-live', 'polite');
-  await page.getByTestId('sheep-1').click();
-  await page.getByTestId('flock-area').click();
+  await page.getByTestId('reveal-tap').click();
   await expect(region).toContainText(/\S/);
 });
 
@@ -168,10 +121,10 @@ test('reduced motion: the story is fully playable without transform animation', 
   await page.goto('/');
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 1 of 4');
-  await completeSheep(page);
+  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 1 of 7');
+  await solveScene(page);
   await next(page);
-  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 2 of 4');
+  await expect(page.getByTestId('scene-progress')).toHaveText('Scene 2 of 7');
   // The new scene is in place immediately: no slide offset is applied to the heading's ancestors.
   const offsets = await page.evaluate(() => {
     const h = document.querySelector('h2');
