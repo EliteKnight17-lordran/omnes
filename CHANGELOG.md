@@ -7,6 +7,11 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 ## [Unreleased]
 
 ### Added
+- Live deployment on Vercel at https://omnes-eosin.vercel.app, redeployed on every push to `main`;
+  each pull request gets its own preview link. Chosen because Omnes is a static offline web app, and
+  Vercel functions can later hold the AI key on a server.
+
+### Added
 - **Bible Story Quest prototype (English only).** A Vite + React + TypeScript game with the David and Goliath story: four mini-games, a reflection screen, localStorage badges, PWA/offline support, and tests. Its README is `README.bible-story-quest.md`. It is not yet translated to Tagalog.
 - **Children's and adult versions in one web app.** Omnes means "all", so the app serves every age.
   Both versions follow the same weekly topic the teacher sets, so parents and children learn the same
