@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Icon } from '../../icons/Icon';
 import { useSound } from '../../components/Sound';
 import { REELS, type Reel } from './reels';
+import { loadVoiceOn, saveVoiceOn } from '../voice';
 
 /** Read a line aloud; calls back with the word index as it speaks. Silent if speech is missing. */
 function speak(text: string, onWord: (i: number) => void, onEnd: () => void) {
@@ -26,9 +27,9 @@ function speak(text: string, onWord: (i: number) => void, onEnd: () => void) {
   }
 }
 
-function ReelCard({ reel, active, index }: { reel: Reel; active: boolean; index: number }) {
+function ReelCard({ reel, active, index, voiceOn }: { reel: Reel; active: boolean; index: number; voiceOn: boolean }) {
   const reduced = useReducedMotion() ?? false;
-  const { soundOn, play } = useSound();
+  const { play } = useSound();
   const words = reel.line.split(' ');
   const [lit, setLit] = useState(-1);
   const [loved, setLoved] = useState(false);
@@ -37,7 +38,7 @@ function ReelCard({ reel, active, index }: { reel: Reel; active: boolean; index:
   const start = () => {
     window.clearInterval(timer.current);
     setLit(-1);
-    const spoke = soundOn && speak(reel.line, setLit, () => setLit(words.length));
+    const spoke = voiceOn && speak(reel.line, setLit, () => setLit(words.length));
     if (!spoke) {
       // No voice: light the words up at reading pace.
       let i = -1;
@@ -61,7 +62,7 @@ function ReelCard({ reel, active, index }: { reel: Reel; active: boolean; index:
     }
     return () => window.clearInterval(timer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, soundOn]);
+  }, [active, voiceOn]);
 
   return (
     <section
@@ -139,7 +140,12 @@ function ReelCard({ reel, active, index }: { reel: Reel; active: boolean; index:
 export function Reels({ onBack }: { onBack: () => void }) {
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement | null>(null);
-  const { soundOn, toggleSound } = useSound();
+  const [voiceOn, setVoiceOn] = useState(loadVoiceOn);
+  const toggleVoice = () =>
+    setVoiceOn((v) => {
+      saveVoiceOn(!v);
+      return !v;
+    });
 
   const onScroll = () => {
     const el = box.current;
@@ -157,7 +163,7 @@ export function Reels({ onBack }: { onBack: () => void }) {
       >
         {REELS.map((r, i) => (
           <div key={r.id} className="h-full w-full">
-            <ReelCard reel={r} index={i} active={i === active} />
+            <ReelCard reel={r} index={i} active={i === active} voiceOn={voiceOn} />
           </div>
         ))}
         <section className="flex h-full snap-start flex-col items-center justify-center gap-4 bg-cream p-6 text-center text-ink">
@@ -172,8 +178,8 @@ export function Reels({ onBack }: { onBack: () => void }) {
         <button type="button" className="btn-secondary pointer-events-auto px-4" onClick={onBack} aria-label="Back">
           <Icon name="back" size={24} />
         </button>
-        <button type="button" className="btn-secondary pointer-events-auto px-4 text-base" aria-pressed={soundOn} onClick={toggleSound}>
-          {soundOn ? 'Voice on' : 'Voice off'}
+        <button type="button" className="btn-secondary pointer-events-auto px-4 text-base" aria-pressed={voiceOn} onClick={toggleVoice}>
+          {voiceOn ? 'Voice on' : 'Voice off'}
         </button>
       </div>
       <p className="pointer-events-none fixed inset-x-0 bottom-4 z-40 m-0 text-center font-bold text-white/90">Swipe up for the next one</p>
