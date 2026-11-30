@@ -1,4 +1,4 @@
-import { expect, test } from './helpers';
+import { expect, test, gotoExplore } from './helpers';
 
 /**
  * Creation (Genesis 1:1-2:3) end to end on a phone viewport. David and Goliath
@@ -17,7 +17,7 @@ test('Creation plays from darkness to the seventh day', async ({ page }) => {
       }),
     );
   });
-  await page.goto('/');
+  await gotoExplore(page);
   await page.getByRole('button', { name: 'Start Adventure' }).tap();
 
   const progress = page.getByTestId('scene-progress');

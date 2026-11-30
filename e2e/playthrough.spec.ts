@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { DAVID_SCENES, activate, expect, solveScene, test, type Input } from './helpers';
+import { DAVID_SCENES, activate, expect, solveScene, test, type Input, gotoExplore } from './helpers';
 
 /**
  * Full playthrough of "David and Goliath": Home, seven Scenes, Reflection, then
@@ -7,8 +7,8 @@ import { DAVID_SCENES, activate, expect, solveScene, test, type Input } from './
  */
 
 async function playthrough(page: Page, input: Input) {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Bible Story Quest' })).toBeVisible();
+  await gotoExplore(page);
+  await expect(page.getByRole('heading', { name: 'Explore the Bible' })).toBeVisible();
   await expect(page.getByTestId('story-card')).toHaveCount(2);
   await expect(page.getByTestId('story-badge')).toHaveCount(0);
 
@@ -47,8 +47,10 @@ async function playthrough(page: Page, input: Input) {
   await expect(page.getByTestId('reflection-verse')).toContainText('1 Samuel 17:47');
   await activate(page, page.getByRole('button', { name: 'Finish' }), input);
 
-  // Back on Home with the Badge shown.
-  await expect(page.getByRole('heading', { name: 'Bible Story Quest' })).toBeVisible();
+  // My journey shows the level, then Explore shows the Badge.
+  await expect(page.getByRole('heading', { name: 'My journey' })).toBeVisible();
+  await expect(page.getByTestId('journey-level')).toContainText('Level 2');
+  await gotoExplore(page);
   await expect(page.getByTestId('story-badge')).toBeVisible();
   await expect(page.getByTestId('story-badge')).toContainText('Badge earned');
 }

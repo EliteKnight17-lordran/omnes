@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { DAVID_SCENES, expect, solveScene, test } from './helpers';
+import { DAVID_SCENES, expect, solveScene, test, gotoExplore } from './helpers';
 
 /**
  * Responsive layout checks at 360, 768 and 1280 px widths in portrait and
@@ -50,8 +50,8 @@ async function audit(page: Page, label: string) {
 for (const vp of viewports) {
   test(`layout at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Bible Story Quest' })).toBeVisible();
+    await gotoExplore(page);
+    await expect(page.getByRole('heading', { name: 'Explore the Bible' })).toBeVisible();
     await audit(page, `${vp.name} home`);
 
     await page.getByRole('button', { name: 'Start Adventure' }).click();
