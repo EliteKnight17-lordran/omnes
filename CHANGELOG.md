@@ -4,6 +4,11 @@ All notable changes to Omnes are recorded here, newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Each entry says **what** changed and **why**, so other teams and AI assistants can follow our decisions.
 
+## Pick your pet from an egg
+
+- What: kids pick an egg and hatch a sheep, donkey, whale, goat or snake. Each has a short Bible link. "Pick another pet" swaps it and keeps every win and badge. Older saves stay a lamb.
+- Why: the user asked for these pets by name.
+
 ## Talking characters in Bible Reels
 
 - What: each reel verse is now read by an animated character (Moses, David, Daniel, Jesus, the angel, the psalm writer) whose mouth moves while the voice reads and whose eyes blink. God is shown as pulsing light, never as a person.

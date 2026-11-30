@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { ACHIEVEMENTS, emptyPet, recordWin, stageFor } from './pet';
+import { ACHIEVEMENTS, PET_KINDS, emptyPet, recordWin, stageFor, type PetKind } from './pet';
 
 const day = (d: number) => new Date(2026, 10, d, 10);
 
@@ -23,5 +23,13 @@ describe('pet lamb', () => {
         expect(stageFor(w + 1).index).toBeGreaterThanOrEqual(stageFor(w).index);
       }),
     );
+  });
+
+  it('every animal grows through six named stages and keeps its kind on a win', () => {
+    for (const k of Object.keys(PET_KINDS) as PetKind[]) {
+      const names = new Set([0, 3, 6, 9, 12, 15].map((w) => stageFor(w, k).name));
+      expect(names.size).toBe(6);
+      expect(recordWin({ ...emptyPet(), kind: k }, day(1)).kind).toBe(k);
+    }
   });
 });
