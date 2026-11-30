@@ -57,7 +57,7 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
 
         <motion.span
           aria-hidden="true"
-          className="relative block h-64 w-48 md:h-80 md:w-60"
+          className="relative block h-64 w-60 md:h-80 md:w-80"
           style={{ transformStyle: 'preserve-3d' }}
           animate={reduced || opening ? undefined : { y: [0, -8, 0], rotate: [-2, 2, -2] }}
           transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}

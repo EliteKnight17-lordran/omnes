@@ -9,13 +9,13 @@ import { loadVoiceOn, saveVoiceOn } from '../voice';
 const WORD_MS = 380;
 
 /** Read a line aloud; calls back with the word index as it speaks. Returns false if speech is missing. */
-function speak(text: string, onWord: (i: number) => void, onEnd: () => void) {
+function speak(text: string, onWord: (i: number) => void, onEnd: () => void, voice = { pitch: 1.05, rate: 0.92 }) {
   try {
     if (!('speechSynthesis' in window)) return false;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.92;
-    u.pitch = 1.05;
+    u.rate = voice.rate;
+    u.pitch = voice.pitch;
     const starts: number[] = [];
     text.split(' ').reduce((at, w) => (starts.push(at), at + w.length + 1), 0);
     u.onboundary = (e) => {
@@ -103,7 +103,7 @@ function ReelCard({
         setLit(count);
         next();
       };
-      const spoke = voiceOn && speak(text, setLit, finish);
+      const spoke = voiceOn && speak(text, setLit, finish, p === parts.length - 1 ? reel.speaker : undefined);
       // Some phones have speech but never say "done": move on anyway after a while.
       if (spoke) safety.current = window.setTimeout(finish, count * 650 + 2500);
       if (!spoke) {
@@ -219,7 +219,25 @@ function ReelCard({
         }
         transition={{ duration: isVerse ? 1.2 : 4, repeat: isVerse ? 0 : Infinity, ease: 'easeInOut' }}
       >
-        <Icon name={reel.icon} size={100} strokeWidth={1.6} />
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={isVerse ? 'speaker' : 'picture'}
+            className="grid place-items-center"
+            initial={reduced ? undefined : { scale: 0.6 }}
+            animate={reduced ? undefined : isVerse && lit < words.length ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+            transition={isVerse ? { repeat: Infinity, duration: 0.5 } : { duration: 0.3 }}
+          >
+            <Icon name={isVerse ? reel.speaker.icon : reel.icon} size={100} strokeWidth={1.6} />
+          </motion.span>
+        </AnimatePresence>
+        {isVerse && (
+          <span
+            className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1 text-xl font-black text-ink"
+            data-testid="reel-persona"
+          >
+            {reel.speaker.name}
+          </span>
+        )}
       </motion.div>
 
       {/* Captions: one part at a time, each word lights up as it is read */}
@@ -233,7 +251,9 @@ function ReelCard({
             transition={{ duration: 0.3 }}
           >
             {isVerse && (
-              <p className="m-0 mb-2 inline-block rounded-full bg-white/90 px-3 py-0.5 text-lg font-black text-ink">Bible verse</p>
+              <p className="m-0 mb-2 inline-block rounded-full bg-white/90 px-3 py-0.5 text-lg font-black text-ink" data-testid="reel-speaker">
+                Bible verse · {reel.speaker.name}, {reel.speaker.who}
+              </p>
             )}
             <p
               className={`m-0 font-black leading-snug ${isVerse ? 'font-serif text-3xl italic' : 'text-[1.7rem]'}`}

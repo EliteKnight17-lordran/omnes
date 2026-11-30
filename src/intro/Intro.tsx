@@ -33,16 +33,26 @@ export function Intro({ onDone }: { onDone: () => void }) {
     try {
       if (loadVoiceOn() && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance('Let there be light.');
-        u.rate = 0.8;
-        u.pitch = 0.9;
-        window.speechSynthesis.speak(u);
+        // Deep, slow, and full: God speaking at creation. "LIGHT!" lands on its own.
+        const deep = window.speechSynthesis
+          .getVoices()
+          .find((v) => /en/i.test(v.lang) && /male|daniel|david|george|fred|alex/i.test(v.name));
+        const say = (text: string, rate: number, pitch: number) => {
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = rate;
+          u.pitch = pitch;
+          u.volume = 1;
+          if (deep) u.voice = deep;
+          window.speechSynthesis.speak(u);
+        };
+        say('Let there be', 0.62, 0.3);
+        say('LIGHT!', 0.5, 0.55);
       }
     } catch {
       /* the words are on screen */
     }
-    window.setTimeout(() => setPhase('light'), reduced ? 300 : 1700);
-    window.setTimeout(onDone, reduced ? 600 : 2900);
+    window.setTimeout(() => setPhase('light'), reduced ? 300 : 2200);
+    window.setTimeout(onDone, reduced ? 600 : 3400);
   };
 
   return (
@@ -71,7 +81,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            “Let there be light.”
+            “Let there be <strong className="block text-6xl not-italic tracking-wide">LIGHT!</strong>”
             <span className="mt-2 block text-lg not-italic opacity-80">Genesis 1:3</span>
           </motion.span>
         )}
