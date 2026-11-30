@@ -70,3 +70,13 @@ export function isAimOnTarget(angle: number, widened: boolean): boolean {
   const half = widened ? WIDE_AIM_HALF_WIDTH : AIM_HALF_WIDTH;
   return Math.abs(angleDelta(angle, TARGET_ANGLE)) <= half;
 }
+
+/** Whole turns spun so far. Each turn makes the sling faster and louder, like a hammer throw. */
+export function spinTurns(spun: number): number {
+  return Math.max(0, Math.floor(spun / FULL_SPIN));
+}
+
+/** A "Perfect!" release lands in the middle half of the golden zone. */
+export function isPerfectRelease(angle: number): boolean {
+  return Math.abs(angleDelta(TARGET_ANGLE, angle)) <= AIM_HALF_WIDTH / 2;
+}
