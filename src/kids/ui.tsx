@@ -25,6 +25,7 @@ export function KidsHeader({
         </button>
       )}
       <h1 ref={ref} tabIndex={-1} className="m-0 flex-1 text-2xl font-black leading-tight md:text-4xl">
+        {title === 'Omnes' && <Icon name="cross" size={26} className="mr-1 inline align-[-4px]" />}
         {title}
       </h1>
       <SoundToggle />

@@ -12,7 +12,7 @@ export function Home() {
   const weeks = allWeeks().filter((w) => w.audience === "children");
   return (
     <Shell>
-      <h1 className="font-display text-4xl font-extrabold leading-tight text-sky-deep">{t(S.appName)}</h1>
+      <h1 className="font-display text-4xl font-extrabold leading-tight text-sky-deep"><span aria-hidden="true">✝ </span>{t(S.appName)}</h1>
       <p className="mt-1 text-lg">{t(S.tagline)}</p>
 
       <h2 className="mt-6 font-display text-2xl font-extrabold">{t(S.chooseVersion)}</h2>
