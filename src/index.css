@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Self-hosted Nunito variable font (SIL OFL, see public/fonts/Nunito-OFL.txt).
+   No external font requests are made (Requirements 14.5, 15.2). */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Warm storybook palette. Text/background pairs are all >= 4.5:1:
+   ink on cream ~15:1, white on brand-700 ~6:1, ink on brand-300 ~10:1. */
+@theme {
+  --font-sans: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --color-cream: #fffbeb;
+  --color-ink: #292524;
+  --color-brand-300: #fcd34d;
+  --color-brand-500: #f59e0b;
+  --color-brand-700: #b45309;
+  --color-sky-soft: #e0f2fe;
+  --color-meadow: #dcfce7;
+  --radius-card: 1.5rem;
+  --radius-button: 9999px;
+}
+
+/* Mobile-first: base body text is 18px (Requirement 10.5). */
+@layer base {
+  html {
+    font-size: 18px;
+  }
+  body {
+    @apply bg-cream text-ink font-sans;
+    font-size: 1rem; /* 18px */
+    margin: 0;
+    overflow-x: hidden;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  button,
+  [role="button"] {
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: var(--radius-button);
+    cursor: pointer;
+  }
+  /* Visible focus on every focusable element (Requirement 11.2). */
+  :focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+  /* Headings receive programmatic focus on screen change (Requirement 11.4);
+     they are not interactive, so no ring is needed on mouse focus. */
+  h1[tabindex="-1"]:focus:not(:focus-visible),
+  h2[tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Large, rounded, high-contrast primary button. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold
+      bg-brand-700 text-white shadow-md transition-colors
+      hover:bg-amber-800 active:bg-amber-900;
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    @apply bg-stone-600 text-white opacity-80 cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold
+      bg-white text-ink border-2 border-brand-700 shadow-sm transition-colors
+      hover:bg-brand-300;
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .card {
+    @apply bg-white text-ink shadow-md;
+    border-radius: var(--radius-card);
+  }
+
+  /* Shared class for game play areas: blocks page scroll, pinch-zoom and
+     text selection while a Mini_Game is active (Requirement 11.5). */
+  .play-area {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: contain;
+  }
+}
