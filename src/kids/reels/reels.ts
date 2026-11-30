@@ -5,6 +5,7 @@
  * Add a reel by adding an entry here; the screen needs no change.
  */
 import type { IconName } from '../../icons/Icon';
+import type { Look } from './Persona';
 
 /**
  * Who speaks the Bible line, "in character". The voice changes pitch and speed;
@@ -17,16 +18,36 @@ export interface Speaker {
   icon: IconName;
   pitch: number;
   rate: number;
+  /** How they look when they talk in front of the reel. */
+  look: Look;
 }
 
 export const SPEAKERS = {
-  god: { name: 'God', who: 'speaking', icon: 'sun', pitch: 0.6, rate: 0.78 },
-  storyteller: { name: 'The storyteller', who: 'of Genesis', icon: 'book', pitch: 1, rate: 0.9 },
-  david: { name: 'David', who: 'the shepherd boy', icon: 'child', pitch: 1.45, rate: 1.02 },
-  daniel: { name: 'Daniel', who: 'in the lions’ den', icon: 'adult', pitch: 0.95, rate: 0.9 },
-  jesus: { name: 'Jesus', who: 'to His friends', icon: 'heart', pitch: 0.85, rate: 0.85 },
-  angel: { name: 'The angel', who: 'at the empty tomb', icon: 'sun', pitch: 1.3, rate: 0.85 },
-  psalmist: { name: 'The psalm writer', who: 'singing to God', icon: 'scroll', pitch: 1.1, rate: 0.88 },
+  god: { name: 'God', who: 'speaking', icon: 'sun', pitch: 0.6, rate: 0.78, look: { kind: 'light' } },
+  storyteller: {
+    name: 'Moses', who: 'who wrote down Genesis', icon: 'book', pitch: 0.8, rate: 0.85,
+    look: { kind: 'person', hair: '#e8e2d6', beard: 'long', beardColor: '#f4f0e8', robe: '#9a6a3a', headcloth: '#d8c49a', sash: '#6b3416' },
+  },
+  david: {
+    name: 'David', who: 'the shepherd boy', icon: 'child', pitch: 1.45, rate: 1.02,
+    look: { kind: 'person', skin: '#e0ad7e', hair: '#7a3e1c', beard: 'none', robe: '#d9c08a', sash: '#4f7a3a' },
+  },
+  daniel: {
+    name: 'Daniel', who: 'in the lions’ den', icon: 'adult', pitch: 0.95, rate: 0.9,
+    look: { kind: 'person', skin: '#c98d5e', hair: '#2a1a10', beard: 'short', robe: '#6a4a8a', headcloth: '#7c5aa0', sash: '#e0b24a' },
+  },
+  jesus: {
+    name: 'Jesus', who: 'to His friends', icon: 'heart', pitch: 0.85, rate: 0.85,
+    look: { kind: 'person', skin: '#c99062', hair: '#3a2414', beard: 'short', robe: '#f6f1e6', sash: '#a8322a', halo: true },
+  },
+  angel: {
+    name: 'The angel', who: 'at the empty tomb', icon: 'sun', pitch: 1.3, rate: 0.85,
+    look: { kind: 'person', skin: '#e6b88e', hair: '#f0c860', beard: 'none', robe: '#ffffff', sash: '#f4c76a', halo: true, wings: true },
+  },
+  psalmist: {
+    name: 'The psalm writer', who: 'singing to God', icon: 'scroll', pitch: 1.1, rate: 0.88,
+    look: { kind: 'person', skin: '#d49a6a', hair: '#5a3418', beard: 'short', robe: '#3e6a8a', sash: '#e0b24a' },
+  },
 } satisfies Record<string, Speaker>;
 
 export interface Reel {
