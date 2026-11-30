@@ -7,7 +7,7 @@ import { loadPet } from './pet/pet';
 import { Bubble, KidsHeader, stagger } from './ui';
 import { Icon, IconBadge, type IconName } from '../icons/Icon';
 
-export type HubSection = 'lesson' | 'together' | 'explore' | 'games' | 'journey' | 'sunday' | 'reels';
+export type HubSection = 'lesson' | 'together' | 'explore' | 'games' | 'journey' | 'sunday' | 'reels' | 'sing';
 
 interface Tile {
   id: HubSection;
@@ -21,6 +21,7 @@ interface Tile {
 const LEFT: Tile[] = [
   { id: 'lesson', icon: 'lesson', title: 'What lesson today?', text: 'Let God’s Word surprise you with a story.', color: '#ffe3a3' },
   { id: 'explore', icon: 'map', title: 'Explore the Bible', text: 'Pick a book and learn at your own pace.', color: '#d9ead0' },
+  { id: 'sing', icon: 'heart', title: 'Sing together', text: 'A grown-up leads, you sing and do the moves!', color: '#fde7b0' },
   { id: 'journey', icon: 'steps', title: 'My journey', text: 'See the stories you finished and your badges.', color: '#f6d6c8' },
 ];
 const RIGHT: Tile[] = [
@@ -87,7 +88,7 @@ export function KidsHome({
 
   return (
     <div className="flex flex-col gap-5">
-      <KidsHeader title="Munting Pastol" focusKey="kids-home" />
+      <KidsHeader title="Omnes" focusKey="kids-home" />
       <Bubble>
         {encouragementForDay()} What shall we do with God’s Word today?
       </Bubble>

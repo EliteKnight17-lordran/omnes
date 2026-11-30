@@ -2,7 +2,7 @@ import type { Text } from "../engine";
 
 /** Every piece of app text (not week content) in Tagalog and English. */
 export const S = {
-  appName: { tl: "Munting Pastol", en: "Little Shepherd" },
+  appName: { tl: "Omnes", en: "Omnes" },
   tagline: { tl: "Isang maikling pakikipagsapalaran araw-araw, bago ang Linggo.", en: "A short adventure every day, before Sunday." },
   chooseVersion: { tl: "Para kanino ito?", en: "Who is this for?" },
   children: { tl: "Mga Bata", en: "Children" },

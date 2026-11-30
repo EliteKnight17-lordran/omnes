@@ -160,7 +160,7 @@ button,textarea{border-color:#3f9a72}:root[data-theme="hc"] button,:root[data-th
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="phone">
-<header><h1>Kasama</h1><div class="row"><button id="lang" aria-label="Change language">EN</button></div></header>
+<header><h1>Omnes</h1><div class="row"><button id="lang" aria-label="Change language">EN</button></div></header>
 <main id="main" tabindex="-1"></main>
 <nav id="nav" aria-label="Main"></nav>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -195,7 +195,7 @@ ${S.big?`<button class="p" style="position:fixed;z-index:30;top:12px;right:12px"
 <div id="sc"></div>
 <section class="card"><h3>Cues (operator view)</h3><div class="row">${[["🙏 Prayer time","Prayer"],["📖 Scripture reading","Scripture"],["🎵 Worship song","Song"],["📣 Announcements","News"]].map(c=>`<button data-a="cue" data-v="${c[0]}">${c[0]}</button>`).join("")}</div><p class="mute" style="margin-bottom:0">Shown as a banner with an icon and words${P.haptic?", plus a short vibration":""}.</p></section>
 <section class="card"><h3>Described materials</h3><p class="mute">Slide 1: “Love in Action” in white text on a blue background, with a heart icon at the center.</p><span class="chip">Reviewed by a person ✓</span> <button data-a="speak" data-v="Slide 1. Love in Action, in white text on a blue background, with a heart icon at the center.">🔊 Listen</button></section>`},
-kids(){const opts=["David","Moses","Noah"];return `<section class="kids"><h2>Kasama Kids</h2><div class="row" role="group" aria-label="Age group"><button aria-pressed="false">3–5</button><button aria-pressed="true">6–9</button><button aria-pressed="false">10–12</button></div>
+kids(){const opts=["David","Moses","Noah"];return `<section class="kids"><h2>Omnes Kids</h2><div class="row" role="group" aria-label="Age group"><button aria-pressed="false">3–5</button><button aria-pressed="true">6–9</button><button aria-pressed="false">10–12</button></div>
 <h3 style="margin-top:14px">This week’s quest: The Good Samaritan 🧭</h3><p>Help one person today and tell someone at home!</p>
 <div class="bar" role="progressbar" aria-label="Class goal" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><i style="width:65%"></i></div><p style="margin:6px 0 0"><strong>Our class: 13 of 20 stars</strong></p></section>
 <section class="kids"><h3>Who am I? 🤔</h3><p>I killed a giant with a sling and a stone. I became king.</p><div class="row">${opts.map(o=>`<button data-a="ans" data-v="${o}" ${S.answered===o?'aria-pressed="true"':""}>${o}</button>`).join("")}</div>
@@ -209,7 +209,7 @@ grow(){return `<section class="card"><h3>Weekly check-in</h3><p class="mute" sty
 <label for="j" class="mute" style="display:block;margin:10px 0 4px">What is God teaching you?</label><textarea id="j"></textarea><button class="p" data-a="save" style="margin-top:8px">Save entry</button></section>
 <section class="card"><h3>Prayer wall</h3><p>Rina: Job interview on Friday 🙏</p><span class="chip">We’ll remind the group to ask how it went</span></section>`},
 access(){const th=[["auto","Auto"],["light","Light"],["dark","Dark"],["hc","High contrast"]];const tg=[["dys","Easier-to-read font"],["easy","Easy-read (short words)"],["calm","Calm mode (no motion)"],["haptic","Vibration cues"],["announce","Screen reader: announce captions"]];
-return `<div><h2>Make Kasama fit you</h2><p class="mute" style="margin:0">Everyone gets these settings. Changes apply right away.</p></div>
+return `<div><h2>Make Omnes fit you</h2><p class="mute" style="margin:0">Everyone gets these settings. Changes apply right away.</p></div>
 <section class="card"><label class="t" for="fs">Text size</label><input id="fs" type="range" min="1" max="1.6" step=".15" value="${P.fs}"></section>
 <section class="card"><h3>Theme</h3><div class="row" role="radiogroup" aria-label="Theme">${th.map(t=>`<button role="radio" aria-checked="${P.theme===t[0]}" data-a="th" data-v="${t[0]}">${t[1]}</button>`).join("")}</div></section>
 <section class="card">${tg.map(t=>`<label class="t"><span>${t[1]}</span><input type="checkbox" data-k="${t[0]}" ${P[t[0]]?"checked":""}></label>`).join("")}</section>
@@ -477,6 +477,33 @@ const ax=document.getElementById("ax");if(ax&&who!=="access")ax.remove();
 
 document.addEventListener("click",e=>{const b=e.target.closest('[data-a="role"]');if(b){role=b.dataset.v;try{localStorage.setItem("omnes.role",role)}catch(x){}render();return}
 const t=e.target.closest("main [data-t]");if(t){S.tab=t.dataset.t;render()}});
+})();
+
+/* Omnes: for everyone. Watch a message, Bible Reels, and a Bible lookup on Today;
+   Sing together for parents and teachers in Kids.
+   Videos: add YouTube video ids to /content/videos.json ({"id":"…","title":"…"}). */
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let VID={channel:{name:"Victory BGC",url:"https://www.youtube.com/@victorybgc/videos"},videos:[]};
+fetch("/content/videos.json").then(r=>r.json()).then(j=>{VID=j;if(S.tab==="today")render()}).catch(()=>{});
+const watch=()=>{const v=VID.videos||[];const pick=v[S.vid||0];
+return `<section class="card"><h3>${sv("play")} Watch a message</h3>${pick?`<div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:2px solid var(--line)"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(pick.id)}?rel=0" title="${esc(pick.title)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="margin:8px 0 0"><strong>${esc(pick.title)}</strong></p>${v.length>1?`<div class="row" style="margin-top:8px">${v.map((x,i)=>`<button data-a="vid" data-v="${i}" aria-pressed="${i===(S.vid||0)}">${esc(x.title)}</button>`).join("")}</div>`:""}`:`<p class="mute" style="margin-top:0">Sunday messages from ${esc(VID.channel.name)}.</p>`}<p style="margin:8px 0 0"><a class="home-link" style="padding:0 14px" href="${esc(VID.channel.url)}" target="_blank" rel="noopener">More on YouTube</a></p></section>`};
+const reels=()=>`<section class="card"><h3>${sv("play")} Bible Reels</h3><p class="mute" style="margin-top:0">Short clips: a tiny Bible story, then a verse read aloud. Swipe up for the next.</p><a class="home-link" style="padding:0 14px" href="/?open=reels">Watch Bible Reels</a></section>`;
+const bible=()=>`<section class="card"><h3>${sv("book")} Read the Bible</h3><form id="bibleForm" class="row" style="align-items:flex-end"><label style="flex:1 1 160px;font-weight:800">Passage<br><input id="bref" value="${esc(S.bref||"John 3:16")}" style="width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:inherit;background:var(--card);color:var(--ink)"></label><label style="font-weight:800">Version<br><select id="btr" style="min-height:48px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--card);color:var(--ink)">${[["kjv","KJV"],["esv","ESV"],["nlt","NLT"]].map(o=>`<option value="${o[0]}"${(S.btr||"kjv")===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label><button class="p" type="submit">Read</button></form><div id="bout" aria-live="polite" style="margin-top:10px">${S.bout||""}</div><p class="mute" style="margin:8px 0 0;font-size:.9em">KJV is public domain. ESV and NLT are shown with their publishers' permission notices.</p></section>`;
+const _td=R.today;R.today=()=>_td()+watch()+reels()+bible();
+const _kd=R.kids;R.kids=()=>`<section class="card"><h3>${sv("heart")} Sing together</h3><p class="mute" style="margin-top:0">You lead, your child follows: big words, a bouncing dot, and simple moves like clap and hands up. Good for home, Sunday school, or the worship team.</p><a class="home-link" style="padding:0 14px" href="/?open=sing">Start a song</a></section>`+_kd();
+document.addEventListener("submit",async e=>{if(e.target.id!=="bibleForm")return;e.preventDefault();
+const ref=$("#bref").value.trim(),tr=$("#btr").value;S.bref=ref;S.btr=tr;const out=$("#bout");out.textContent="Loading…";
+try{let j,r;
+try{r=await fetch("/api/bible?ref="+encodeURIComponent(ref)+"&v="+tr);j=await r.json()}catch(x){j=null}
+if((!j||!r.ok)&&tr==="kjv"){/* Fallback straight to the public-domain KJV service (e.g. local preview without /api). */
+const r2=await fetch("https://bible-api.com/"+encodeURIComponent(ref)+"?translation=kjv");const k=await r2.json();
+j=r2.ok&&!k.error?{reference:k.reference,text:k.text.trim(),version:"KJV",copyright:"King James Version (public domain)."}:{error:"Passage not found."}}
+if(!j||j.error)throw new Error(j&&j.error||"not found");
+S.bout=`<blockquote style="margin:0;font:italic 1.15em/1.6 Georgia,serif">${esc(j.text)}</blockquote><p style="margin:6px 0 0;font-weight:800">${esc(j.reference)} · ${esc(j.version)}</p><p class="mute" style="margin:4px 0 0;font-size:.8em">${esc(j.copyright)}</p>`;
+}catch(x){S.bout=`<p class="mute">${x&&x.message&&x.message!=="not found"?esc(x.message):`Could not find "${esc(ref)}". Try John 3:16 or Psalm 23.`} You need internet for this.</p>`}
+out.innerHTML=S.bout});
+document.addEventListener("click",e=>{const b=e.target.closest('[data-a="vid"]');if(b){S.vid=+b.dataset.v;render()}});
 })();
 apply();render();
 </script>

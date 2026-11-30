@@ -66,7 +66,7 @@ export function draftFromTemplate(topic: string, passage: string, audience: Audi
     passage,
     verse: { ref: passage, text: todo("Isang talata mula sa Biblia", "One verse (World English Bible)") },
     days,
-    badge: { picture: "🏅", name: both(`Munting Pastol: ${topic}`, `Little Shepherd: ${topic}`) },
+    badge: { picture: "🏅", name: both(`Omnes: ${topic}`, `Omnes: ${topic}`) },
     sundayCode: newSundayCode(random),
     approvedBy: "",
   };
