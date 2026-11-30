@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 /** Registering picks your section; after that Omnes opens straight to it. */
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('omnes.intro', '1'));
+});
 test('a grown-up registers, passes the check, and lands in their section', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Register' }).click();

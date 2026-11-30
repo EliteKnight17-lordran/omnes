@@ -4,8 +4,12 @@ import { test as base, expect } from '@playwright/test';
 const test = base;
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-test('guest picks Kids, taps the Bible, and reaches the open-book home', async ({ page }) => {
+test('opening, then guest picks Kids, taps the Bible, and reaches the open-book home', async ({ page }) => {
   await page.goto('/');
+  // The opening: a black screen, tap, "Let there be light", then the front door.
+  await page.getByTestId('intro').tap();
+  await expect(page.getByTestId('intro')).toContainText('Let there be light');
+  await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 6000 });
   await expect(page.getByRole('heading', { name: 'Welcome!' })).toBeVisible();
   await page.getByTestId('guest').tap();
   await expect(page.getByTestId('section-kids')).toBeVisible();
@@ -17,6 +21,7 @@ test('guest picks Kids, taps the Bible, and reaches the open-book home', async (
 });
 
 test('grown-up sections ask a grown-up question first', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('omnes.intro', '1'));
   await page.goto('/');
   await page.getByTestId('guest').tap();
   await page.getByTestId('section-adults').tap();
@@ -34,6 +39,7 @@ test('Grow a Garden: only good soil grows, then water, sun, weeding and gatherin
   await page.addInitScript(() => {
     localStorage.setItem('omnes.audience', 'children');
     sessionStorage.setItem('omnes.bibleOpened', '1');
+    sessionStorage.setItem('omnes.intro', '1');
   });
   await page.goto('/');
   await page.getByTestId('hub-games').tap();
@@ -52,6 +58,7 @@ test('Sunday school play: the teacher starts it, then a friendly match finishes'
   await page.addInitScript(() => {
     localStorage.setItem('omnes.audience', 'children');
     sessionStorage.setItem('omnes.bibleOpened', '1');
+    sessionStorage.setItem('omnes.intro', '1');
   });
   await page.goto('/');
   await page.getByTestId('hub-together').tap();
