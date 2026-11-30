@@ -31,3 +31,42 @@ export function isHit(aim: number, targetCenter: number, targetWidth: number): b
 export function isSlingComplete(history: ThrowResult[]): boolean {
   return history.some((t) => t.hit);
 }
+
+// ---- Spin-and-throw sling (finger spins the sling, letting go throws) ----
+
+/** Goliath stands straight up from David: -90 degrees in screen coordinates. */
+export const TARGET_ANGLE = -Math.PI / 2;
+/** Half-width of the aiming cone around Goliath, normal and widened (radians). */
+export const AIM_HALF_WIDTH = Math.PI / 7;
+export const WIDE_AIM_HALF_WIDTH = Math.PI / 3.5;
+/** One full turn of the sling is enough power to throw. */
+export const FULL_SPIN = 2 * Math.PI;
+
+/** Angle of a point (dx, dy) from the center, in radians (-PI..PI, y grows downward). */
+export function angleOf(dx: number, dy: number): number {
+  return Math.atan2(dy, dx);
+}
+
+/** Smallest signed difference a - b, wrapped to -PI..PI. */
+export function angleDelta(a: number, b: number): number {
+  let d = a - b;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  while (d < -Math.PI) d += 2 * Math.PI;
+  return d;
+}
+
+/** Add one finger movement to the total spin (absolute radians turned, either direction). */
+export function addSpin(spun: number, from: number, to: number): number {
+  return spun + Math.abs(angleDelta(to, from));
+}
+
+/** Power from 0 to 1: a full turn is full power. */
+export function spinPower(spun: number): number {
+  return Math.max(0, Math.min(1, spun / FULL_SPIN));
+}
+
+/** True when a release at `angle` sends the stone toward Goliath. */
+export function isAimOnTarget(angle: number, widened: boolean): boolean {
+  const half = widened ? WIDE_AIM_HALF_WIDTH : AIM_HALF_WIDTH;
+  return Math.abs(angleDelta(angle, TARGET_ANGLE)) <= half;
+}
