@@ -18,7 +18,7 @@ export function isImagePath(value: string): boolean {
 }
 
 const FRAME =
-  'flex items-center justify-center overflow-hidden bg-sky-soft text-ink w-full aspect-[4/3]';
+  'scroll-card flex items-center justify-center overflow-hidden text-ink w-full aspect-[4/3] max-h-64';
 
 export function Illustration({ illustration, alt, decorative = false, className = '' }: IllustrationProps) {
   const [failed, setFailed] = useState(false);

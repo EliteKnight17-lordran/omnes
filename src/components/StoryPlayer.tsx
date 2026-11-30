@@ -62,9 +62,14 @@ export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps)
         <button type="button" className="btn-secondary" onClick={onHome}>
           Home
         </button>
-        <p className="m-0 font-bold" data-testid="scene-progress">
-          Scene {index + 1} of {total}
-        </p>
+        <div className="flex flex-col items-center">
+          <p className="m-0 font-serif italic" aria-hidden="true">
+            {story.title}
+          </p>
+          <p className="m-0 font-bold" data-testid="scene-progress">
+            Scene {index + 1} of {total}
+          </p>
+        </div>
         <SoundToggle />
       </header>
 

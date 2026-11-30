@@ -32,16 +32,19 @@ export function StoryCard({
     <button
       type="button"
       data-testid="story-card"
-      className={`card flex w-full flex-col items-start gap-1 p-4 text-left ${
-        unlocked ? 'border-2 border-transparent hover:border-brand-700' : 'bg-stone-100 text-stone-800'
+      className={`card flex w-full flex-col items-start gap-1 border-l-8 p-4 text-left ${
+        unlocked ? 'border-l-brand-700 hover:border-brand-700' : 'border-l-stone-500 !bg-stone-100 text-stone-800'
       }`}
       aria-disabled={unlocked ? undefined : true}
       onClick={() => {
         if (unlocked) onOpen();
       }}
     >
-      <span className="text-xl font-extrabold">{title}</span>
-      <span>{scriptureReference}</span>
+      <span className="font-serif text-xl font-bold">{title}</span>
+      <span>
+        <span aria-hidden="true">📜 </span>
+        {scriptureReference}
+      </span>
       {hasBadge && (
         <span data-testid="story-badge" className="font-bold text-brand-700">
           <span aria-hidden="true">🏅 </span>Badge earned

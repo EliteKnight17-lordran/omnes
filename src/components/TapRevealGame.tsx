@@ -75,7 +75,7 @@ export function TapRevealGame({
     <div className="flex flex-col gap-3" data-testid="reveal-game">
       <div
         className={`play-area flex min-h-40 flex-wrap items-center justify-center gap-4 rounded-3xl p-4 transition-colors duration-700 ${
-          isDark ? 'bg-stone-900' : 'bg-sky-soft'
+          isDark ? 'bg-stone-900' : 'scroll-card'
         }`}
         role="group"
         aria-label={isDark ? 'Darkness. Nothing has been made yet.' : 'What God has made so far'}

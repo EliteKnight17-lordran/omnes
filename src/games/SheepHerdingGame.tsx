@@ -236,11 +236,11 @@ export function SheepHerdingGame({ sheepCount, onComplete }: SheepHerdingGamePro
           ref={flockRef}
           type="button"
           data-testid="flock-area"
-          aria-label={`Flock area. ${count} of ${total} sheep in the flock.${
+          aria-label={`Sheepfold. ${count} of ${total} sheep in the flock.${
             selectedId ? ' Activate to place the selected sheep.' : ' Select a sheep first.'
           }`}
           onClick={onFlockClick}
-          className="flex flex-wrap items-center justify-center gap-1 min-h-24 p-3 bg-sky-soft text-ink border-4 border-dashed border-brand-700 rounded-card"
+          className="flex flex-wrap items-center justify-center gap-1 min-h-24 p-3 bg-[#eadbb5] text-ink border-4 border-double border-[#7a4f22] rounded-card"
         >
           <span className="font-bold w-full text-center">🪵 Sheepfold</span>
           {sheep

@@ -199,7 +199,7 @@ export function SlingAimingGame({ onComplete }: SlingAimingGameProps) {
     <div className="flex flex-col gap-3">
       <div
         ref={areaRef}
-        className="play-area scroll-card relative flex h-80 flex-col items-center justify-between overflow-hidden p-4"
+        className="play-area scroll-card relative flex h-[26rem] flex-col items-center justify-between overflow-hidden p-4"
         data-testid="sling-game"
         data-on-target={onTarget ? 'true' : 'false'}
         data-spinning={spinning ? 'true' : 'false'}
@@ -231,7 +231,7 @@ export function SlingAimingGame({ onComplete }: SlingAimingGameProps) {
           }
           transition={reduced ? { duration: 0.01 } : { duration: 0.9, ease: 'easeOut', delay: 0.3 }}
         >
-          <span className="text-6xl leading-none">🧍‍♂️</span>
+          <span className="text-8xl leading-none">🧍‍♂️</span>
           <span className="text-sm font-bold">Goliath</span>
         </motion.div>
         {complete && (
@@ -276,7 +276,7 @@ export function SlingAimingGame({ onComplete }: SlingAimingGameProps) {
               </motion.span>
             )}
           </div>
-          <span className="mt-2 text-5xl leading-none">🧒🏽</span>
+          <span className="mt-16 text-5xl leading-none">🧒🏽</span>
           <span className="text-sm font-bold">David</span>
         </div>
 
