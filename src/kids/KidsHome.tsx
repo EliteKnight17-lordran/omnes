@@ -3,6 +3,7 @@ import type { ProgressRecord } from '../progress/progress';
 import { encouragementForDay, levelFor, verseForDay } from './daily';
 import { Sparkles } from './Sparkles';
 import { PetLamb } from './pet/PetLamb';
+import { Feelings } from './feelings/Feelings';
 import { loadPet } from './pet/pet';
 import { Bubble, KidsHeader, stagger } from './ui';
 import { Icon, IconBadge, type IconName } from '../icons/Icon';
@@ -92,6 +93,7 @@ export function KidsHome({
       <Bubble>
         {encouragementForDay()} What shall we do with God’s Word today?
       </Bubble>
+      <Feelings />
       <PetLamb pet={loadPet()} />
       <div className="flex items-center gap-3 rounded-2xl border-[2.5px] border-ink bg-[#fff4dc] px-4 py-2" data-testid="kid-level">
         <Icon name="medal" size={30} />
