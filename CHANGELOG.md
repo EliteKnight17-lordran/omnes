@@ -23,12 +23,15 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 - **Grown-ups' dark mode** in warm browns, with a light/dark switch in the header.
 - **Voice on by default** for Reels and reveal scenes (young readers need to hear it); sound effects and music stay off until turned on.
 
+- **Reels play like real reels**: tiny story captions then the verse, progress bars, auto-next, tap to pause, double-tap to love. Ten reels.
+
 ### Changed (round 3)
 - **Play together is now Sunday school play**, started by the teacher. At home kids use Games and Reels.
 - Games shelf keeps only lively games (sheep, sling, garden, quiz). Tap-reveal and stone-tapping stay inside the story.
 - App is called **Omnes** in the tab and when installed on a phone (was "Bible Story Quest").
 
 ### Fixed (round 3)
+- "Let the little children come to me" was not World English Bible wording; now Mark 10:14 WEB.
 - "Share with buddy" on the verse card was white text on white.
 - Passing the grown-up question went back home: the service worker served the kids' app for `/kasama.html?tab=…`. It is now excluded from the fallback.
 
