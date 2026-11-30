@@ -4,7 +4,7 @@
  * World English Bible lines with "the LORD".
  */
 export const DAILY_VERSES: { text: string; ref: string }[] = [
-  { text: 'Let the little children come to me.', ref: 'Matthew 19:14' },
+  { text: 'Allow the little children to come to me!', ref: 'Mark 10:14' },
   { text: 'The LORD is my shepherd: I shall lack nothing.', ref: 'Psalm 23:1' },
   { text: 'When I am afraid, I will put my trust in you.', ref: 'Psalm 56:3' },
   { text: 'Your word is a lamp to my feet, and a light for my path.', ref: 'Psalm 119:105' },
