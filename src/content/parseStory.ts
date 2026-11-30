@@ -92,7 +92,20 @@ function parseScene(raw: unknown, i: number): SceneDef {
     );
   }
   const title = o.title === undefined ? undefined : str(o, "title", path);
-  const base = { id, text, illustration, ...(title !== undefined ? { title } : {}) };
+  const verse =
+    o.verse === undefined
+      ? undefined
+      : (() => {
+          const v = obj(o.verse, `${path}.verse`);
+          return { text: str(v, "text", `${path}.verse`), reference: str(v, "reference", `${path}.verse`) };
+        })();
+  const base = {
+    id,
+    text,
+    illustration,
+    ...(title !== undefined ? { title } : {}),
+    ...(verse !== undefined ? { verse } : {}),
+  };
 
   switch (type) {
     case "narration":
@@ -127,7 +140,15 @@ function parseScene(raw: unknown, i: number): SceneDef {
       if (o.dark !== undefined && typeof o.dark !== "boolean") {
         throw new Invalid(`${path}.dark`, "must be a boolean");
       }
-      return { type, ...base, prompt, reveals, ...(o.dark === true ? { dark: true } : {}) };
+      const doneMessage = o.doneMessage === undefined ? undefined : str(o, "doneMessage", path);
+      return {
+        type,
+        ...base,
+        prompt,
+        reveals,
+        ...(o.dark === true ? { dark: true } : {}),
+        ...(doneMessage !== undefined ? { doneMessage } : {}),
+      };
     }
     default:
       throw new Invalid(`${path}.type`, `unknown scene type "${type}"`);
