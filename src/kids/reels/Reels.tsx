@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Icon } from '../../icons/Icon';
+import { Persona } from './Persona';
 import { useSound } from '../../components/Sound';
 import { REELS, type Reel } from './reels';
 import { loadVoiceOn, saveVoiceOn } from '../voice';
@@ -209,7 +210,7 @@ function ReelCard({
       {/* The picture: zooms slowly, and glows when the verse comes */}
       <motion.div
         aria-hidden="true"
-        className="relative mx-auto grid h-44 w-44 place-items-center rounded-full border-4 border-white/70 bg-white/15"
+        className={`relative mx-auto grid place-items-center rounded-full border-4 border-white/70 bg-white/15 ${isVerse ? 'h-60 w-60 overflow-visible' : 'h-44 w-44'}`}
         animate={
           reduced || !active
             ? undefined
@@ -224,10 +225,19 @@ function ReelCard({
             key={isVerse ? 'speaker' : 'picture'}
             className="grid place-items-center"
             initial={reduced ? undefined : { scale: 0.6 }}
-            animate={reduced ? undefined : isVerse && lit < words.length ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-            transition={isVerse ? { repeat: Infinity, duration: 0.5 } : { duration: 0.3 }}
+            animate={reduced ? undefined : { scale: 1 }}
+            transition={{ duration: 0.3 }}
           >
-            <Icon name={isVerse ? reel.speaker.icon : reel.icon} size={100} strokeWidth={1.6} />
+            {isVerse ? (
+              <Persona
+                look={reel.speaker.look}
+                talking={active && !paused && lit >= 0 && lit < words.length}
+                reduced={reduced}
+                size={220}
+              />
+            ) : (
+              <Icon name={reel.icon} size={100} strokeWidth={1.6} />
+            )}
           </motion.span>
         </AnimatePresence>
         {isVerse && (
