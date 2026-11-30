@@ -2,14 +2,42 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 import type { ReactNode } from 'react';
 import { progressStore as defaultStore, type ProgressStore } from '../progress/progressStore';
 
-export type SoundName = 'success' | 'tap';
+export type SoundName = 'success' | 'tap' | 'pop' | 'sparkle' | 'whoosh' | 'oops';
 
 /** Plays one named sound. Replaceable so tests can observe audio calls. */
 export type AudioPlayer = (name: SoundName) => void;
 
-const TONES: Record<SoundName, number> = { success: 660, tap: 440 };
+/** Each sound is a few short notes: [frequency Hz, start s, length s, wave, end frequency]. */
+type Note = [number, number, number, OscillatorType, number?];
+const SOUNDS: Record<SoundName, Note[]> = {
+  // A happy rising chime (C E G C).
+  success: [
+    [523, 0, 0.14, 'triangle'],
+    [659, 0.09, 0.14, 'triangle'],
+    [784, 0.18, 0.14, 'triangle'],
+    [1047, 0.27, 0.3, 'triangle'],
+  ],
+  // A soft wooden tap.
+  tap: [[440, 0, 0.09, 'sine', 330]],
+  // A bubbly pop.
+  pop: [[300, 0, 0.12, 'sine', 900]],
+  // Twinkle twinkle: two high bells.
+  sparkle: [
+    [1568, 0, 0.12, 'sine'],
+    [2093, 0.07, 0.2, 'sine'],
+  ],
+  // A swoosh for throws and page turns.
+  whoosh: [[900, 0, 0.28, 'sawtooth', 120]],
+  // A gentle "hmm?" for a wrong try: never harsh.
+  oops: [
+    [392, 0, 0.12, 'triangle'],
+    [330, 0.1, 0.18, 'triangle'],
+  ],
+};
 
-/** Default player: a short, soft Web Audio tone. No external assets or requests. */
+let shared: AudioContext | null = null;
+
+/** Default player: short Web Audio tones made on the device. No sound files, no requests. */
 export const defaultAudioPlayer: AudioPlayer = (name) => {
   try {
     const Ctx: typeof AudioContext | undefined =
@@ -18,16 +46,25 @@ export const defaultAudioPlayer: AudioPlayer = (name) => {
         : window.AudioContext ??
           (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return;
-    const ctx = new Ctx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = TONES[name];
-    gain.gain.value = 0.08;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.15);
-    osc.onended = () => void ctx.close();
+    shared ??= new Ctx();
+    const ctx = shared;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const now = ctx.currentTime;
+    for (const [freq, start, len, wave, end] of SOUNDS[name]) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + start);
+      if (end) osc.frequency.exponentialRampToValueAtTime(end, now + start + len);
+      const peak = wave === 'sawtooth' ? 0.03 : 0.09;
+      gain.gain.setValueAtTime(0.0001, now + start);
+      gain.gain.exponentialRampToValueAtTime(peak, now + start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + len);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + len + 0.02);
+    }
   } catch {
     // Audio is optional; never break the game because of it.
   }

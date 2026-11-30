@@ -1,0 +1,101 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useFocusHeading } from '../components/useFocusHeading';
+import { useSound } from '../components/Sound';
+
+/**
+ * The kids' front door: a closed Bible. "Tap the Bible" makes it glow and open,
+ * then the open-book home appears. One real button, so tap, click, Enter and
+ * Space all work. Reduced motion opens it at once.
+ */
+export function BibleCover({ onOpen }: { onOpen: () => void }) {
+  const reduced = useReducedMotion() ?? false;
+  const { play } = useSound();
+  const headingRef = useFocusHeading<HTMLHeadingElement>('bible-cover');
+  const [opening, setOpening] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const open = () => {
+    if (opening) return;
+    setOpening(true);
+    play('success');
+    timer.current = window.setTimeout(onOpen, reduced ? 0 : 1700);
+  };
+
+  return (
+    <div className="flex min-h-[80vh] flex-col items-center justify-center gap-6 text-center">
+      <h1 ref={headingRef} tabIndex={-1} className="m-0 text-3xl font-black md:text-5xl">
+        {opening ? 'Let’s open God’s Word!' : 'Tap the Bible'}
+      </h1>
+
+      <button
+        type="button"
+        onClick={open}
+        aria-label="Tap the Bible to open it"
+        data-testid="tap-bible"
+        className="relative border-0 bg-transparent p-0"
+        style={{ perspective: 1000, borderRadius: 16 }}
+      >
+        {/* Glow behind the book */}
+        <motion.span
+          aria-hidden="true"
+          className="absolute -inset-10 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(255,214,120,0.95) 0%, rgba(255,214,120,0) 65%)' }}
+          initial={{ opacity: 0.35, scale: 0.9 }}
+          animate={
+            opening
+              ? { opacity: 1, scale: 1.6 }
+              : reduced
+                ? { opacity: 0.4 }
+                : { opacity: [0.3, 0.6, 0.3], scale: [0.92, 1.02, 0.92] }
+          }
+          transition={opening ? { duration: 0.8 } : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+        />
+
+        <motion.span
+          aria-hidden="true"
+          className="relative block h-64 w-48 md:h-80 md:w-60"
+          style={{ transformStyle: 'preserve-3d' }}
+          animate={reduced || opening ? undefined : { y: [0, -8, 0], rotate: [-2, 2, -2] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          {/* Pages under the cover */}
+          <span
+            className="absolute inset-0 grid place-items-center rounded-r-2xl rounded-l-md border-[3px] border-ink bg-parchment p-4 font-serif text-lg italic"
+            style={{ boxShadow: 'inset 10px 0 18px rgba(42,33,25,0.12)' }}
+          >
+            “Your word is a lamp to my feet.”
+            <br />
+            <span className="not-italic font-sans text-base font-bold">Psalm 119:105</span>
+          </span>
+          {/* Cover, hinged on the left */}
+          <motion.span
+            className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-md border-[3px] border-ink text-parchment"
+            style={{
+              background: 'linear-gradient(135deg, #8a4520 0%, #6b3416 100%)',
+              transformOrigin: 'left center',
+              backfaceVisibility: 'hidden',
+              boxShadow: '6px 6px 0 #2a2119',
+            }}
+            animate={opening ? { rotateY: -165 } : { rotateY: 0 }}
+            transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.35, ease: [0.6, 0.05, 0.3, 1] }}
+          >
+            <span className="text-6xl text-gold">✝</span>
+            <span className="text-2xl font-black tracking-wide text-[#ffe7b3]">HOLY BIBLE</span>
+            <span className="absolute left-3 top-0 h-full w-1.5 rounded bg-[#5a2b12]" />
+          </motion.span>
+        </motion.span>
+      </button>
+
+      <motion.p
+        className="m-0 text-lg font-bold"
+        animate={reduced || opening ? undefined : { opacity: [0.55, 1, 0.55] }}
+        transition={{ duration: 1.8, repeat: Infinity }}
+      >
+        {opening ? '✨' : '👆 Tap it to begin'}
+      </motion.p>
+    </div>
+  );
+}

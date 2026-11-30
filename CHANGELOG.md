@@ -6,6 +6,32 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Added
+- **New front door.** Log in, Register, or Continue as guest. Then four sections: Kids, Adults,
+  Accessibility, and Tech team. Grown-up sections ask a times-table question first ("Ask a grown-up"),
+  so kids stay in the kids' side; no birthday or age is collected. Accounts are a **demo only**: a
+  username and a hashed password on this phone (`src/landing/auth.ts`), no email, no server.
+  Guests can open every section, but Grow (journal, mentor match, prayer wall) is locked.
+- **Kids: tap the Bible.** A closed Bible glows; tapping it opens the cover, then the kids' home appears
+  as an open book with a spine down the middle. Tiles: What lesson today? (spins and lands on a story),
+  Explore the Bible (stories by book, plus coming-soon books), Games, Play together, My journey, and
+  Get ready for Sunday (the weekly path). Gentle sparkles twinkle in the background.
+- **Levels and encouragement.** Kids level up with each story they finish (Little Lamb, Young Shepherd,
+  Brave Helper, Bible Explorer, Light of the World), see a new verse every day, and a daily word like
+  "You are a child of God!". Levels come from finished stories only; nothing random gives rewards.
+- **Play together on one phone**: Team Ark (co-op, every right answer adds an animal) and Friendly match
+  (take turns, everyone is cheered at the end). No names, no chat, no strangers.
+- **Grow a Garden** game, from Jesus' story of the farmer (Mark 4): only good soil grows; water and
+  sunshine bring a harvest. Inspired by popular "grow" games, without timers or random drops.
+- **Sound effects** made on the device: chime, pop, sparkle, whoosh, and a gentle "hmm" for a wrong try.
+- **Grown-ups' app (`public/kasama.html`)**, our teammate's design, recolored beige: Today, Live captions,
+  Grow, and Access tabs. Adults open on Today, Accessibility on Access, Tech team on Live.
+
+### Changed
+- **Modern beige look**: flat beige background, chunky outlined cards and buttons that press down,
+  Nunito everywhere, serif only for Bible verses. Replaces the parchment look.
+- The old story list is now **Explore the Bible**; finishing a story shows My journey.
+
 ### Changed
 - **David and Goliath grew from 4 to 7 scenes** (1 Samuel 16-17), because the team said it felt empty.
   New: "God Looks at the Heart" (tap to meet Jesse's sons until God chooses David), "King Saul's Armor"

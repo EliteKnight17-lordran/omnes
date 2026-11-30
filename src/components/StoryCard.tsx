@@ -40,7 +40,7 @@ export function StoryCard({
         if (unlocked) onOpen();
       }}
     >
-      <span className="font-serif text-xl font-bold">{title}</span>
+      <span className="text-xl font-extrabold">{title}</span>
       <span>
         <span aria-hidden="true">📜 </span>
         {scriptureReference}

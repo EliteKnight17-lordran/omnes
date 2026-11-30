@@ -6,11 +6,23 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
  */
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.addInitScript(() => localStorage.setItem('omnes.audience', 'children'));
+    await page.addInitScript(() => {
+      localStorage.setItem('omnes.audience', 'children');
+      sessionStorage.setItem('omnes.bibleOpened', '1');
+    });
     await use(page);
   },
 });
 export { expect };
+
+/** Open the kids' app and go to Explore the Bible (the story list). */
+let visit = 0;
+export async function gotoExplore(page: Page) {
+  // A fresh URL starts a fresh history entry, so the app opens on the kids' home.
+  await page.goto(`/?visit=${++visit}`);
+  await page.getByTestId('hub-explore').click();
+  await expect(page.getByRole('heading', { name: 'Explore the Bible' })).toBeVisible();
+}
 
 export type Input = 'touch' | 'mouse' | 'keyboard';
 

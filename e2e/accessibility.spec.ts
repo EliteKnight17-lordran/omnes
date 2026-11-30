@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { DAVID_SCENES, expect, solveScene, test } from './helpers';
+import { DAVID_SCENES, expect, solveScene, test, gotoExplore } from './helpers';
 
 /**
  * Accessibility and privacy checks. Requirements 12.1-12.5, 14.2, 14.4.
@@ -29,7 +29,7 @@ test('axe finds no violations on any screen, and checks run with no external req
     if (['http:', 'https:'].includes(url.protocol) && url.origin !== origin) external.push(req.url());
   });
 
-  await page.goto('/');
+  await gotoExplore(page);
   await expect(page.getByTestId('story-card')).toHaveCount(2);
   await expectNoViolations(page);
 
@@ -48,6 +48,9 @@ test('axe finds no violations on any screen, and checks run with no external req
   await expect(page.getByRole('heading', { name: 'Time to Reflect' })).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByRole('heading', { name: 'My journey' })).toBeVisible();
+  await expectNoViolations(page);
+  await gotoExplore(page);
   await expect(page.getByTestId('story-badge')).toBeVisible();
   await expectNoViolations(page);
 
@@ -56,7 +59,7 @@ test('axe finds no violations on any screen, and checks run with no external req
 });
 
 test('illustrations expose alt text or are hidden from assistive technology', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   await expect(page.getByTestId('scene-progress')).toBeVisible();
   const bad = await page.evaluate(() => {
@@ -74,7 +77,7 @@ test('illustrations expose alt text or are hidden from assistive technology', as
 });
 
 test('keyboard focus is visible on interactive elements', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   await expect(page.getByTestId('story-card')).toHaveCount(2);
   const seen = new Set<string>();
   for (let i = 0; i < 4; i++) {
@@ -98,7 +101,7 @@ test('keyboard focus is visible on interactive elements', async ({ page }) => {
 });
 
 test('sound is off by default and the toggle reflects its state', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   const toggle = page.getByRole('button', { name: 'Sound' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await toggle.click();
@@ -108,7 +111,7 @@ test('sound is off by default and the toggle reflects its state', async ({ page 
 });
 
 test('live region announces game progress', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   const region = page.getByTestId('live-region');
   await expect(region).toHaveAttribute('aria-live', 'polite');
@@ -118,7 +121,7 @@ test('live region announces game progress', async ({ page }) => {
 
 test('reduced motion: the story is fully playable without transform animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await gotoExplore(page);
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   await expect(page.getByTestId('scene-progress')).toHaveText('Scene 1 of 7');

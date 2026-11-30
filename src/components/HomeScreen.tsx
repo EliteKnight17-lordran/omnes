@@ -16,6 +16,8 @@ export interface HomeScreenProps {
   progress: ProgressRecord;
   loading?: boolean;
   onOpenStory: (storyId: string) => void;
+  /** Back to the kids' open-Bible home. */
+  onBack?: () => void;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface HomeScreenProps {
  * and the Sound_Toggle (Requirements 1.1-1.8, 8.2, 9.5, 13.2). Cards come
  * from the data, so a story added to the index needs no code change.
  */
-export function HomeScreen({ index, stories, progress, loading = false, onOpenStory }: HomeScreenProps) {
+export function HomeScreen({ index, stories, progress, loading = false, onOpenStory, onBack }: HomeScreenProps) {
   const headingRef = useFocusHeading<HTMLHeadingElement>('home');
   const byId = new Map(stories.map((s) => [s.id, s]));
   const entries = index.filter((e) => byId.has(e.id));
@@ -39,16 +41,21 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
+            {onBack && (
+              <button type="button" className="btn-secondary px-4" onClick={onBack} aria-label="Back">
+                <span aria-hidden="true">←</span>
+              </button>
+            )}
             <span aria-hidden="true" className="text-3xl md:text-5xl">
-              📖
+              🗺️
             </span>
-            <h1 ref={headingRef} className="m-0 text-3xl font-extrabold text-brand-700 md:text-5xl">
-              Bible Story Quest
+            <h1 ref={headingRef} className="m-0 text-3xl font-black md:text-5xl">
+              Explore the Bible
             </h1>
           </div>
           <SoundToggle />
         </div>
-        <p className="m-0 font-serif text-lg italic">Stories from God's Word, for little shepherds.</p>
+        <p className="m-0 text-lg font-semibold">Pick a story and learn at your own pace.</p>
         <div className="ornament" aria-hidden="true">
           ✝
         </div>
@@ -89,6 +96,26 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
           })}
         </ul>
       )}
+
+      <section aria-label="Coming soon" className="flex flex-col gap-2">
+        <h2 className="m-0 text-xl font-black">Coming soon</h2>
+        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+          {[
+            ['🚢', "Noah's Ark", 'Genesis 6-9'],
+            ['🌊', 'Moses and the Red Sea', 'Exodus 14'],
+            ['🐋', 'Jonah', 'Jonah 1-3'],
+            ['🐑', 'The Lost Sheep', 'Luke 15'],
+          ].map(([e, t, r]) => (
+            <li key={t} className="rounded-2xl border-2 border-dashed border-[#8a7a66] p-3 font-bold text-[#4a3b2c]">
+              <span aria-hidden="true" className="text-2xl">
+                {e}{' '}
+              </span>
+              {t}
+              <span className="block font-semibold">{r}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {entries.length > 1 && (
         <button

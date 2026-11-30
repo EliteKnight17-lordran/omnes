@@ -1,0 +1,272 @@
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { saveAudience } from '../weekly/app/audience';
+import { go, href } from '../weekly/app/router';
+import { continueAsGuest, loadSession, login, logout, register, type Session } from './auth';
+import { isGateAnswer, makeGateQuestion } from './gate';
+import { useFocusHeading } from '../components/useFocusHeading';
+import { Sparkles } from '../kids/Sparkles';
+
+type Section = 'kids' | 'adults' | 'access' | 'tech';
+
+const SECTIONS: { id: Section; emoji: string; title: string; text: string; color: string; tab?: string }[] = [
+  { id: 'kids', emoji: '🧒', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
+  { id: 'adults', emoji: '🧑', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
+  { id: 'access', emoji: '♿', title: 'Accessibility', text: 'Captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'access' },
+  { id: 'tech', emoji: '🎛️', title: 'Tech team', text: 'Live captions and cues for Sunday service', color: '#e6dcf3', tab: 'live' },
+];
+
+/** Opens the grown-ups' app (Kasama design) on the right tab. Guests get the locked version. */
+function openGrownUps(tab: string, session: Session | null) {
+  const guest = !session || session.guest ? '&guest=1' : '';
+  window.location.href = `/kasama.html?tab=${tab}${guest}`;
+}
+
+function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [user, setUser] = useState('');
+  const [pass, setPass] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    const err = mode === 'login' ? await login(user, pass) : await register(user, pass);
+    setBusy(false);
+    if (err) setError(err);
+    else onDone(loadSession()!);
+  };
+
+  return (
+    <section className="card flex flex-col gap-3 p-5" aria-label="Log in or register">
+      <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Account">
+        {(['login', 'register'] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            className={mode === m ? 'btn' : 'btn-secondary'}
+            onClick={() => {
+              setMode(m);
+              setError('');
+            }}
+          >
+            {m === 'login' ? 'Log in' : 'Register'}
+          </button>
+        ))}
+      </div>
+      <form className="flex flex-col gap-3" onSubmit={submit}>
+        <label className="flex flex-col gap-1 font-bold">
+          Username
+          <input
+            className="min-h-12 rounded-xl border-[2.5px] border-ink bg-white px-3 text-lg"
+            value={user}
+            onChange={(e) => setUser(e.target.value)}
+            autoComplete="username"
+            required
+          />
+        </label>
+        <label className="flex flex-col gap-1 font-bold">
+          Password
+          <input
+            type="password"
+            className="min-h-12 rounded-xl border-[2.5px] border-ink bg-white px-3 text-lg"
+            value={pass}
+            onChange={(e) => setPass(e.target.value)}
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            required
+          />
+        </label>
+        {error && (
+          <p role="alert" className="m-0 font-bold text-brand-700">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="btn" disabled={busy}>
+          {mode === 'login' ? 'Log in' : 'Create account'}
+        </button>
+        <p className="m-0 text-[1rem] font-semibold text-[#5a4a3a]">
+          Demo: your account stays on this phone only. No email or real name needed.
+        </p>
+      </form>
+      <div className="ornament" aria-hidden="true">
+        or
+      </div>
+      <button
+        type="button"
+        className="btn-secondary"
+        data-testid="guest"
+        onClick={() => {
+          continueAsGuest();
+          onDone(loadSession()!);
+        }}
+      >
+        <span aria-hidden="true">👋</span> Continue as guest
+      </button>
+    </section>
+  );
+}
+
+/** "Ask a grown-up": a times-table question before the Adults, Accessibility, and Tech team sections. */
+function GrownUpGate({ onPass, onCancel }: { onPass: () => void; onCancel: () => void }) {
+  const [q, setQ] = useState(() => makeGateQuestion());
+  const [wrong, setWrong] = useState(false);
+  const ref = useFocusHeading<HTMLHeadingElement>('gate');
+  return (
+    <motion.div
+      className="fixed inset-0 z-40 grid place-items-center bg-[rgba(42,33,25,0.55)] p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gate-title"
+        className="card flex w-full max-w-sm flex-col gap-3 p-5"
+        initial={{ scale: 0.85, y: 20 }}
+        animate={{ scale: 1, y: 0 }}
+      >
+        <h2 id="gate-title" ref={ref} className="m-0 text-2xl font-black">
+          Grown-ups only 🔐
+        </h2>
+        <p className="m-0 text-lg">
+          Please ask a grown-up. What is <strong>{q.a} × {q.b}</strong>?
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {q.choices.map((c) => (
+            <button
+              key={c}
+              type="button"
+              className="btn-secondary text-xl"
+              onClick={() => {
+                if (isGateAnswer(q, c)) onPass();
+                else {
+                  setWrong(true);
+                  setQ(makeGateQuestion());
+                }
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        {wrong && (
+          <p role="status" className="m-0 font-bold">
+            Let’s ask a grown-up to help. Here is a new one.
+          </p>
+        )}
+        <button type="button" className="btn-secondary" onClick={onCancel}>
+          Back
+        </button>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** First screen of Omnes: log in or continue as guest, then pick one of four sections. */
+export function Landing() {
+  const reduced = useReducedMotion() ?? false;
+  const [session, setSession] = useState<Session | null>(loadSession);
+  const [gateFor, setGateFor] = useState<Section | null>(null);
+  const headingRef = useFocusHeading<HTMLHeadingElement>(session ? 'sections' : 'auth');
+
+  const choose = (id: Section) => {
+    if (id === 'kids') {
+      saveAudience('children');
+      go(href.stories());
+    } else setGateFor(id);
+  };
+
+  return (
+    <div className="relative mx-auto flex min-h-screen w-full max-w-md flex-col gap-5 p-4">
+      <Sparkles count={10} />
+      <header className="flex items-center justify-between gap-2">
+        <span className="text-2xl font-black">
+          <span aria-hidden="true">✝ </span>Omnes
+        </span>
+        {session && (
+          <button
+            type="button"
+            className="btn-secondary px-3 text-base"
+            onClick={() => {
+              logout();
+              setSession(null);
+            }}
+          >
+            {session.guest ? 'Guest · Log in' : `${session.user} · Log out`}
+          </button>
+        )}
+      </header>
+
+      <div>
+        <h1 ref={headingRef} className="m-0 text-4xl font-black leading-tight">
+          {session ? 'Who is using Omnes?' : 'Welcome!'}
+        </h1>
+        <p className="m-0 mt-1 text-lg font-semibold text-[#5a4a3a]">
+          <em>Ut omnes unum sint</em>: that they may all be one. (John 17:21)
+        </p>
+      </div>
+
+      {!session ? (
+        <AuthCard onDone={setSession} />
+      ) : (
+        <motion.ul
+          className="m-0 grid list-none grid-cols-2 gap-3 p-0"
+          initial={reduced ? undefined : 'hidden'}
+          animate={reduced ? undefined : 'show'}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+        >
+          {SECTIONS.map((s) => (
+            <motion.li
+              key={s.id}
+              variants={{ hidden: { opacity: 0, y: 20, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1 } }}
+            >
+              <motion.button
+                type="button"
+                data-testid={`section-${s.id}`}
+                onClick={() => choose(s.id)}
+                className="flex h-full min-h-44 w-full flex-col items-start gap-1 rounded-3xl border-[2.5px] border-ink p-4 text-left"
+                style={{ background: s.color, boxShadow: '0 5px 0 #2a2119' }}
+                whileHover={reduced ? undefined : { y: -4 }}
+                whileTap={reduced ? undefined : { scale: 0.95, y: 3 }}
+              >
+                <span aria-hidden="true" className="text-5xl leading-none">
+                  {s.emoji}
+                </span>
+                <span className="break-words text-xl font-black sm:text-2xl">{s.title}</span>
+                <span className="text-[1rem] font-semibold leading-snug">{s.text}</span>
+                {s.id !== 'kids' && (
+                  <span className="mt-auto text-[1rem] font-bold">
+                    <span aria-hidden="true">🔐 </span>Grown-ups
+                  </span>
+                )}
+              </motion.button>
+            </motion.li>
+          ))}
+        </motion.ul>
+      )}
+
+      {session?.guest && (
+        <p className="m-0 text-center font-semibold">
+          You are a guest: you can open every section. Log in to use Grow and save your journal.
+        </p>
+      )}
+
+      <AnimatePresence>
+        {gateFor && (
+          <GrownUpGate
+            onCancel={() => setGateFor(null)}
+            onPass={() => {
+              const s = SECTIONS.find((x) => x.id === gateFor)!;
+              setGateFor(null);
+              openGrownUps(s.tab!, session);
+            }}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

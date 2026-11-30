@@ -1,4 +1,4 @@
-import { expect, solveScene, test } from './helpers';
+import { expect, solveScene, test, gotoExplore } from './helpers';
 
 /**
  * The phone's Back button and the in-app Back button step back through the
@@ -6,7 +6,7 @@ import { expect, solveScene, test } from './helpers';
  */
 
 test('phone Back returns to the previous scene, then Home', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   const progress = page.getByTestId('scene-progress');
 
@@ -26,7 +26,7 @@ test('phone Back returns to the previous scene, then Home', async ({ page }) => 
 });
 
 test('in-app Back steps back one scene, and on the first scene goes Home', async ({ page }) => {
-  await page.goto('/');
+  await gotoExplore(page);
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   const progress = page.getByTestId('scene-progress');
   const back = page.getByRole('button', { name: 'Back', exact: true });

@@ -57,7 +57,7 @@ function renderHome(
 describe('HomeScreen', () => {
   it('shows the title and a Start Adventure button', () => {
     renderHome();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bible Story Quest');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Explore the Bible');
     expect(screen.getByRole('button', { name: 'Start Adventure' })).toBeTruthy();
   });
 
