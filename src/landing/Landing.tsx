@@ -23,7 +23,7 @@ type Section = 'kids' | 'adults' | 'access' | 'tech';
 const SECTIONS: { id: Section; icon: IconName; title: string; text: string; color: string; tab?: string }[] = [
   { id: 'kids', icon: 'child', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
   { id: 'adults', icon: 'adult', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
-  { id: 'access', icon: 'access', title: 'Accessibility', text: 'Live captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'today' },
+  { id: 'access', icon: 'access', title: 'Accessibility', text: 'For people with disabilities: deaf, blind or low vision, hard to read, or hard to move. Live captions, big text, read aloud, calm mode.', color: '#d5e6ee', tab: 'today' },
   { id: 'tech', icon: 'tech', title: 'Tech team', text: 'Run live captions and cues on Sunday', color: '#e6dcf3', tab: 'live' },
 ];
 
@@ -111,7 +111,7 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
                 [
                   ['kids', 'child', 'A kid', 'Under 18'],
                   ['adults', 'adult', 'A grown-up', 'Parent, teacher, pastor'],
-                  ['access', 'access', 'Accessibility', 'I need captions, big text…'],
+                  ['access', 'access', 'Accessibility', 'I have a disability (hearing, sight, reading, moving)'],
                   ['tech', 'tech', 'Tech team', 'I run Sunday’s live tools'],
                 ] as const
               ).map(([value, icon, label, sub]) => (
