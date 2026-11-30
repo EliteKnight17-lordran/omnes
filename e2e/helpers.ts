@@ -9,6 +9,7 @@ export const test = base.extend({
     await page.addInitScript(() => {
       localStorage.setItem('omnes.audience', 'children');
       sessionStorage.setItem('omnes.bibleOpened', '1');
+    sessionStorage.setItem('omnes.intro', '1');
     });
     await use(page);
   },

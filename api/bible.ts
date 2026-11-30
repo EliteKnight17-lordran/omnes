@@ -41,9 +41,20 @@ export async function GET(request: Request): Promise<Response> {
   try {
     if (v === 'kjv' || v === 'web') {
       const r = await fetch(`https://bible-api.com/${encodeURIComponent(ref)}?translation=${v}`);
-      const j = (await r.json()) as { reference?: string; text?: string; error?: string };
+      const j = (await r.json()) as {
+        reference?: string;
+        text?: string;
+        error?: string;
+        verses?: { verse: number; text: string }[];
+      };
       if (!r.ok || j.error) return json({ error: 'Passage not found.' }, 404);
-      return json({ reference: j.reference, text: (j.text ?? '').trim(), version: v.toUpperCase(), copyright: COPYRIGHT[v] });
+      return json({
+        reference: j.reference,
+        text: (j.text ?? '').trim(),
+        verses: (j.verses ?? []).map((x) => [x.verse, x.text.trim()]),
+        version: v.toUpperCase(),
+        copyright: COPYRIGHT[v],
+      });
     }
     if (v === 'esv') {
       const key = process.env.ESV_API_KEY;

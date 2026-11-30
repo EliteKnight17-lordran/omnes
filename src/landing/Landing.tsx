@@ -2,7 +2,17 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { saveAudience } from '../weekly/app/audience';
 import { go, href } from '../weekly/app/router';
-import { continueAsGuest, grownUpAccess, loadSession, login, logout, register, type Session } from './auth';
+import {
+  TECH_TEAM_CODE,
+  continueAsGuest,
+  grownUpAccess,
+  loadSession,
+  login,
+  logout,
+  register,
+  type AccountKind,
+  type Session,
+} from './auth';
 import { isGateAnswer, makeGateQuestion } from './gate';
 import { useFocusHeading } from '../components/useFocusHeading';
 import { Sparkles } from '../kids/Sparkles';
@@ -29,16 +39,24 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
   const [pass, setPass] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [grownUp, setGrownUp] = useState<boolean | null>(null);
+  const [kind, setKind] = useState<AccountKind | null>(null);
+  const [gateQ, setGateQ] = useState(() => makeGateQuestion());
+  const [gatePassed, setGatePassed] = useState(false);
+  const [teamCode, setTeamCode] = useState('');
+  const needsGate = kind === 'adults' || kind === 'access';
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (mode === 'register' && grownUp === null) {
-      setError('Please choose: grown-up or child.');
+    if (mode === 'register' && kind === null) {
+      setError('Please choose who this account is for.');
+      return;
+    }
+    if (mode === 'register' && needsGate && !gatePassed) {
+      setError('Please answer the grown-up question first.');
       return;
     }
     setBusy(true);
-    const err = mode === 'login' ? await login(user, pass) : await register(user, pass, grownUp === true);
+    const err = mode === 'login' ? await login(user, pass) : await register(user, pass, kind ?? 'kids', teamCode);
     setBusy(false);
     if (err) setError(err);
     else onDone(loadSession()!);
@@ -87,33 +105,83 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
         </label>
         {mode === 'register' && (
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-            <legend className="mb-1 font-bold">This account is for</legend>
+            <legend className="mb-1 font-bold">Who is this account for?</legend>
             <div className="grid grid-cols-2 gap-2">
               {(
                 [
-                  [true, 'adult', 'A grown-up', '18 or older'],
-                  [false, 'child', 'A child', 'Under 18'],
+                  ['kids', 'child', 'A kid', 'Under 18'],
+                  ['adults', 'adult', 'A grown-up', 'Parent, teacher, pastor'],
+                  ['access', 'access', 'Accessibility', 'I need captions, big text…'],
+                  ['tech', 'tech', 'Tech team', 'I run Sunday’s live tools'],
                 ] as const
               ).map(([value, icon, label, sub]) => (
                 <button
-                  key={label}
+                  key={value}
                   type="button"
-                  aria-pressed={grownUp === value}
-                  data-testid={value ? 'register-grownup' : 'register-child'}
-                  className={`${grownUp === value ? 'btn' : 'btn-secondary'} flex flex-col items-center gap-1 py-3`}
+                  aria-pressed={kind === value}
+                  data-testid={`register-${value}`}
+                  className={`${kind === value ? 'btn' : 'btn-secondary'} flex flex-col items-center gap-1 px-2 py-3 text-center`}
                   onClick={() => {
-                    setGrownUp(value);
+                    setKind(value);
                     setError('');
                   }}
                 >
                   <Icon name={icon} size={26} />
                   <span>{label}</span>
-                  <span className="text-sm font-semibold">{sub}</span>
+                  <span className="text-[1rem] font-semibold leading-tight">{sub}</span>
                 </button>
               ))}
             </div>
-            <p className="m-0 text-sm font-semibold text-[#5a4a3a]">
-              We only save grown-up or child, never a birthday. Grown-ups skip the grown-up question.
+            {needsGate && !gatePassed && (
+              <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-ink p-3" data-testid="register-gate">
+                <p className="m-0 font-bold">
+                  Grown-up check: what is {gateQ.a} × {gateQ.b}?
+                </p>
+                <div className="grid grid-cols-4 gap-2">
+                  {gateQ.choices.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      className="btn-secondary px-1"
+                      onClick={() => {
+                        if (isGateAnswer(gateQ, c)) {
+                          setGatePassed(true);
+                          setError('');
+                        } else {
+                          setGateQ(makeGateQuestion());
+                          setError('Not quite. Here is a new one.');
+                        }
+                      }}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {needsGate && gatePassed && (
+              <p className="m-0 font-bold" data-testid="register-gate-ok">
+                <Icon name="medal" size={20} className="mr-1 inline" /> Grown-up check done.
+              </p>
+            )}
+            {kind === 'tech' && (
+              <label className="flex flex-col gap-1 font-bold">
+                Church team code
+                <input
+                  className="min-h-12 rounded-xl border-[2.5px] border-ink bg-white px-3 text-lg"
+                  value={teamCode}
+                  onChange={(e) => setTeamCode(e.target.value)}
+                  autoComplete="off"
+                  data-testid="register-team-code"
+                />
+                <span className="text-[1rem] font-semibold text-[#5a4a3a]">
+                  Your tech lead gives you this. Demo code: {TECH_TEAM_CODE}
+                </span>
+              </label>
+            )}
+            <p className="m-0 text-[1rem] font-semibold text-[#5a4a3a]">
+              We only save which section is yours, never a birthday or disability details. After this, Omnes opens
+              straight to your section.
             </p>
           </fieldset>
         )}
@@ -212,15 +280,26 @@ export function Landing() {
   const headingRef = useFocusHeading<HTMLHeadingElement>(session ? 'sections' : 'auth');
 
   const [childNote, setChildNote] = useState(false);
+  /** A registered person sees only their own section. Guests see all four. */
+  const mine = session && !session.guest ? session.kind : undefined;
   const choose = (id: Section) => {
     if (id === 'kids') {
       saveAudience('children');
       go(href.stories());
       return;
     }
-    const access = grownUpAccess(session);
+    openSection(id, session);
+  };
+  /** Opens a section for this session (the grown-up check already passed if needed). */
+  const openSection = (id: Section, sess: Session | null) => {
+    if (id === 'kids') {
+      saveAudience('children');
+      go(href.stories());
+      return;
+    }
+    const access = grownUpAccess(sess);
     const s = SECTIONS.find((x) => x.id === id)!;
-    if (access === 'open') openGrownUps(s.tab!, s.id, session);
+    if (access === 'open') openGrownUps(s.tab!, s.id, sess);
     else if (access === 'child') setChildNote(true);
     else setGateFor(id);
   };
@@ -249,7 +328,7 @@ export function Landing() {
 
       <div>
         <h1 ref={headingRef} className="m-0 text-4xl font-black leading-tight">
-          {session ? 'Who is using Omnes?' : 'Welcome!'}
+          {mine ? 'Welcome back!' : session ? 'Who is using Omnes?' : 'Welcome!'}
         </h1>
         <p className="m-0 mt-1 text-lg font-semibold text-[#5a4a3a]">
           <em>Ut omnes unum sint</em>: that they may all be one. (John 17:21)
@@ -257,7 +336,13 @@ export function Landing() {
       </div>
 
       {!session ? (
-        <AuthCard onDone={setSession} />
+        <AuthCard
+          onDone={(s) => {
+            setSession(s);
+            // A registered person goes straight to their own section.
+            if (!s.guest && s.kind) openSection(s.kind, s);
+          }}
+        />
       ) : (
         <motion.ul
           className="m-0 grid list-none grid-cols-2 gap-3 p-0"
@@ -265,7 +350,7 @@ export function Landing() {
           animate={reduced ? undefined : 'show'}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
         >
-          {SECTIONS.map((s) => (
+          {SECTIONS.filter((s) => !mine || s.id === mine).map((s) => (
             <motion.li
               key={s.id}
               variants={{ hidden: { opacity: 0, y: 20, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1 } }}

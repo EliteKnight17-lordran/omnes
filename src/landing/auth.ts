@@ -5,6 +5,10 @@
  * The account says only whether it belongs to a grown-up (18+) or a child, never a
  * birthday or exact age: grown-ups skip the "ask a grown-up" question, and child
  * accounts cannot open grown-up sections at all. Guests answer the question.
+ * Registering also picks the person's section (kids, adults, access, tech), so a
+ * logged-in person goes straight there instead of the four-section screen.
+ * Grown-up sections are checked at sign-up: a grown-up question for adults and
+ * accessibility, and a church team code for the tech team.
  * Not real security: anyone with the phone can clear it. A real backend comes later.
  */
 const ACCOUNTS = 'omnes.accounts';
@@ -15,16 +19,28 @@ export interface Session {
   guest: boolean;
   /** True for a grown-up account, false for a child's. Missing for guests and old accounts. */
   grownUp?: boolean;
+  /** The section this account belongs to. Missing for guests and old accounts. */
+  kind?: AccountKind;
 }
+
+export type AccountKind = 'kids' | 'adults' | 'access' | 'tech';
+
+/**
+ * Demo team code for tech team sign-up. A church would set its own code (later on
+ * the server); for the hackathon it is shown to judges on the register screen.
+ */
+export const TECH_TEAM_CODE = 'OMNES';
 
 /** One saved account. Older demo accounts were saved as just the hash string. */
 interface Account {
   hash: string;
   grownUp: boolean;
+  kind?: AccountKind;
 }
 type Accounts = Record<string, Account | string>;
 const hashOf = (a: Account | string) => (typeof a === 'string' ? a : a.hash);
 const grownUpOf = (a: Account | string) => (typeof a === 'string' ? undefined : a.grownUp);
+const kindOf = (a: Account | string) => (typeof a === 'string' ? undefined : a.kind);
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -54,16 +70,30 @@ export function validateUsername(user: string): string | null {
   return null;
 }
 
-export async function register(user: string, password: string, grownUp = false): Promise<string | null> {
+/**
+ * Create an account. `who` is the section (or, for older callers, true for a
+ * grown-up and false for a child). Tech team accounts need the team code.
+ */
+export async function register(
+  user: string,
+  password: string,
+  who: AccountKind | boolean = false,
+  teamCode = '',
+): Promise<string | null> {
+  const kind: AccountKind = typeof who === 'boolean' ? (who ? 'adults' : 'kids') : who;
+  const grownUp = kind !== 'kids';
+  if (kind === 'tech' && teamCode.trim().toUpperCase() !== TECH_TEAM_CODE) {
+    return 'That team code is not right. Ask your church tech lead.';
+  }
   const bad = validateUsername(user);
   if (bad) return bad;
   if (password.length < 6) return 'Use a password of at least 6 characters.';
   const accounts = read<Accounts>(ACCOUNTS, {});
   const key = user.toLowerCase();
   if (accounts[key]) return 'That username is taken on this phone. Try logging in.';
-  accounts[key] = { hash: await hashPassword(user, password), grownUp };
+  accounts[key] = { hash: await hashPassword(user, password), grownUp, kind };
   write(ACCOUNTS, accounts);
-  write(SESSION, { user: key, guest: false, grownUp });
+  write(SESSION, { user: key, guest: false, grownUp, kind });
   return null;
 }
 
@@ -74,7 +104,7 @@ export async function login(user: string, password: string): Promise<string | nu
   if (!account || hashOf(account) !== (await hashPassword(user, password))) {
     return 'Username or password is not right. Try again.';
   }
-  write(SESSION, { user: key, guest: false, grownUp: grownUpOf(account) });
+  write(SESSION, { user: key, guest: false, grownUp: grownUpOf(account), kind: kindOf(account) });
   return null;
 }
 
