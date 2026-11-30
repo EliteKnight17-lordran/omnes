@@ -8,15 +8,17 @@ function hasBadge(progress: ProgressRecord, storyId: string): boolean {
 /**
  * Pure. The first story is always unlocked; story n (n > 0) is unlocked
  * only when story n-1 has a Badge. Unknown story ids are locked.
+ * `unlockAll` (the testing switch) opens every known story.
  */
 export function isUnlocked(
   storyId: string,
   index: StoryIndexEntry[],
   progress: ProgressRecord,
+  unlockAll = false,
 ): boolean {
   const position = index.findIndex((e) => e.id === storyId);
   if (position < 0) return false;
-  if (position === 0) return true;
+  if (position === 0 || unlockAll) return true;
   return hasBadge(progress, index[position - 1].id);
 }
 
@@ -27,9 +29,10 @@ export function isUnlocked(
 export function findStartStory(
   index: StoryIndexEntry[],
   progress: ProgressRecord,
+  unlockAll = false,
 ): StoryIndexEntry | undefined {
   const next = index.find(
-    (entry) => isUnlocked(entry.id, index, progress) && !hasBadge(progress, entry.id),
+    (entry) => isUnlocked(entry.id, index, progress, unlockAll) && !hasBadge(progress, entry.id),
   );
   return next ?? index[0];
 }
