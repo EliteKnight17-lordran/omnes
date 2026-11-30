@@ -4,6 +4,11 @@ All notable changes to Omnes are recorded here, newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Each entry says **what** changed and **why**, so other teams and AI assistants can follow our decisions.
 
+## No emoji left in the grown-ups' app
+
+- What: the icon swap in public/kasama.html (IC map + D paths) now covers every emoji that shows on screen: moods, car, coffee, music, globe, page, helper, pause, jump, announcements and more. Emoji inside the kids' mini-game pictures stay, like story pictures.
+- Why: the user chose to replace the teammate design's leftover emoji with line icons after the demo.
+
 ## Why the name Omnes
 
 - What: a "Why the name Omnes?" section in the README and a fold-out on the first screen.
