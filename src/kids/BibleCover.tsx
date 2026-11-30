@@ -59,8 +59,14 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
           aria-hidden="true"
           className="relative block h-64 w-60 md:h-80 md:w-80"
           style={{ transformStyle: 'preserve-3d' }}
-          animate={reduced || opening ? undefined : { y: [0, -8, 0], rotate: [-2, 2, -2] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          animate={
+            reduced
+              ? undefined
+              : opening
+                ? { x: '46%', scale: 0.8, y: 0, rotate: 0 }
+                : { y: [0, -8, 0], rotate: [-2, 2, -2] }
+          }
+          transition={opening ? { duration: 0.9, ease: 'easeInOut' } : { duration: 3, repeat: Infinity, ease: 'easeInOut' }}
         >
           {/* Pages under the cover */}
           <span
@@ -89,23 +95,33 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
                 transition={{ duration: 0.55, delay: 0.9 + i * 0.12, ease: [0.4, 0, 0.2, 1] }}
               />
             ))}
-          {/* Cover, hinged on the left */}
+          {/* Cover, hinged on the left. It has two faces, so it stays visible once it swings open. */}
           <motion.span
-            className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-md border-[3px] border-ink text-parchment"
-            style={{
-              background: 'linear-gradient(135deg, #8a4520 0%, #6b3416 100%)',
-              transformOrigin: 'left center',
-              backfaceVisibility: 'hidden',
-              boxShadow: '6px 6px 0 #2a2119',
-            }}
-            animate={opening ? { rotateY: -165 } : { rotateY: 0 }}
+            className="absolute inset-0"
+            style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
+            animate={opening ? { rotateY: -178 } : { rotateY: 0 }}
             transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.35, ease: [0.6, 0.05, 0.3, 1] }}
           >
-            <span className="text-gold">
-              <Icon name="cross" size={64} strokeWidth={2.5} />
+            {/* Front of the cover */}
+            <span
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-md border-[3px] border-ink text-parchment"
+              style={{
+                background: 'linear-gradient(135deg, #8a4520 0%, #6b3416 100%)',
+                boxShadow: '6px 6px 0 #2a2119',
+              }}
+            >
+              <motion.span
+                className="flex flex-col items-center gap-3"
+                animate={{ opacity: opening ? 0 : 1 }}
+                transition={{ delay: opening && !reduced ? 0.75 : 0, duration: 0.1 }}
+              >
+              <span className="text-gold">
+                <Icon name="cross" size={64} strokeWidth={2.5} />
+              </span>
+              <span className="text-2xl font-black tracking-wide text-[#ffe7b3]">HOLY BIBLE</span>
+              </motion.span>
+              <span className="absolute left-3 top-0 h-full w-1.5 rounded bg-[#5a2b12]" />
             </span>
-            <span className="text-2xl font-black tracking-wide text-[#ffe7b3]">HOLY BIBLE</span>
-            <span className="absolute left-3 top-0 h-full w-1.5 rounded bg-[#5a2b12]" />
           </motion.span>
         </motion.span>
       </button>
