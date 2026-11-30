@@ -13,10 +13,59 @@ Omnes turns it into short, playful activities a child does Monday to Saturday to
 day ends with a question to talk over **with Nanay or Tatay**. The game is never the goal. A conversation
 about Jesus is.
 
-The children's version is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
+One name everywhere: **Omnes**, for kids, grown-ups, accessibility users, and the tech team.
 
-> **Status: design (30 Nov 2026, 1:40 PM).** Needs assessment done; no code yet. The plan below may still
-> change. See [CHANGELOG.md](CHANGELOG.md) for the version history.
+> **Status: working demo (30 Nov 2026, 4:30 PM).** Live on Vercel, 150+ unit tests and Playwright e2e
+> tests passing. See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
+
+## Start here (for developers and AI assistants)
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npx vitest run       # unit tests (Vitest + fast-check)
+npx vite build && npx vite preview --port 4173 &   # then: npx playwright test
+```
+
+### What the app does, screen by screen
+
+1. **Opening** (`src/intro/`): black screen, tap, "Let there be light", light, then the front door.
+2. **Front door** (`src/landing/`): log in, register, or continue as guest. Register asks who you are
+   (kid, grown-up, accessibility, tech team) with a check for grown-up sections (a times-table question,
+   or the church team code for tech). Registered people go straight to their section; guests see all four.
+3. **Kids' Bible** (`src/kids/`, `src/App.tsx`): tap the glowing Bible, pages flip, then an open book with
+   tiles: What lesson today?, Explore the Bible (10 stories), Sing together, My journey, Sunday school play,
+   Games, Get ready for Sunday, plus Bible Reels, a pet lamb that grows with wins, levels, and a daily verse.
+4. **Grown-ups' app** (`public/kasama.html`, one static page from the teammate's design): Today (verse,
+   watch a message, Bible Reels, Bible lookup KJV/WEB/NLT/ESV), Live (accessibility and tech team only),
+   Kids (parents and teachers only, with Sing together), Grow (members), and Me (only what that person needs).
+5. **Weekly path** (`src/weekly/`, hash routes `#/weekly`, `#/teacher`, `#/adult`): the teacher's 6-day
+   pre-Sunday path and the parent guide.
+
+### Folder map
+
+| Path | What lives there |
+| --- | --- |
+| `src/main.tsx` | Entry. Picks the standalone pages (`/?open=reels`, `/?open=sing`), the opening, then the routers |
+| `src/landing/` | Front door: `auth.ts` (demo accounts on the device), `gate.ts` (grown-up question), `Landing.tsx` |
+| `src/kids/` | Kids' home, Bible cover, games shelf, reels, pet, sing, lessons, journey, daily verse and levels |
+| `src/components/` | Story player and scene games (sling, reveal, stones), sound, live region, verse scroll |
+| `src/games/` | Pure game rules (no React), each with property tests |
+| `src/content/` | Story types and the story parser; stories are JSON in `public/content/stories/` |
+| `src/icons/Icon.tsx` | Our own line icons. Use these, not emoji, in the UI |
+| `src/weekly/` | Weekly path, teacher page, parent guide |
+| `public/kasama.html` | The grown-ups' app (static HTML + small scripts at the bottom, each with a comment) |
+| `api/bible.ts` | Vercel function for Bible lookup; keeps `ESV_API_KEY` / `NLT_API_KEY` on the server |
+| `e2e/` | Playwright tests (phone sizes, keyboard, axe accessibility) |
+
+### Rules we keep
+
+- Scripture: only public-domain text in the repo (World English Bible, KJV). Never invent verses.
+  Licensed versions (ESV, NLT) come only through `api/bible.ts` with the publisher's notice.
+- Children: no chat, no ads, no personal data, no random rewards, streaks never punish. Sound effects
+  are off by default; the read-aloud voice is on.
+- Songs: original lyrics only, or songs the church has the right to show.
+- Small, well-described commits (Conventional Commits), and a CHANGELOG entry saying what and why.
 
 ---
 
@@ -55,7 +104,7 @@ children find and understand God, and in God's faithfulness: the Good Shepherd s
 Omnes is for all. The same web app opens in two versions, chosen on the first screen, and both follow the
 **same weekly topic** the teacher sets, so a whole family is learning the same story at the same time.
 
-| | Children's version (Munting Pastol) | Adult version |
+| | Children's version | Adult version |
 | --- | --- | --- |
 | Who | Children, including those who can't read yet | Parents, older youth, adults, catechists |
 | Each day | Mystery question, a story read aloud, a mini-game, a dinner question | Short reading of the passage, background on its setting, a reflection question, a short prayer |
