@@ -47,6 +47,14 @@ describe("validateWeek", () => {
     const r = validateWeek(w);
     expect(r.ok ? [] : r.errors).toEqual(expect.arrayContaining(['days[1].id: must be "tue"', 'days[0].activities[0].type: must be "story", "find", "order" or "quiz"']));
   });
+  it("checks the optional adult guide", () => {
+    const w = noah();
+    expect(w.adult).toBeDefined();
+    w.adult!.prayer.en = "";
+    expect(validateWeek(w).ok).toBe(false);
+    delete w.adult;
+    expect(validateWeek(w).ok).toBe(true);
+  });
   it("rejects non-objects", () => {
     expect(validateWeek(null).ok).toBe(false);
   });

@@ -88,6 +88,7 @@ export function aiPrompt(topic: string, passage: string, audience: Audience): { 
     user: `Topic: ${topic}\nPassage: ${passage}\n\nReturn JSON with this exact shape:
 {"topic":{"tl":"","en":""},"passage":"","verse":{"ref":"","text":{"tl":"","en":""}},
  "badge":{"picture":"<one emoji>","name":{"tl":"","en":""}},
+ "adult":{"background":{..},"reflection":{..},"prayer":{..}}  (for parents: 3-4 sentences of context, one reflection question, a short prayer),
  "days":[ six objects, ids in order "mon","tue","wed","thu","fri","sat", each:
   {"id":"mon","title":{"tl":"","en":""},"mystery":{"tl":"","en":""},"sticker":"<one emoji>",
    "activities":[ 2 or 3 of these, always start with a story:

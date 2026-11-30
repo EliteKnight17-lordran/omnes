@@ -10,6 +10,9 @@ import { useLang } from "../i18n/lang";
 import { S } from "../i18n/strings";
 import { href, useRoute, type Route } from "./router";
 import { LangProvider } from "../i18n/lang";
+import { Adult } from "../features/adult/Adult";
+import { Start } from "../features/start/Start";
+import { loadAudience } from "./audience";
 
 import { getWeek } from "./weeks";
 
@@ -26,7 +29,15 @@ function NotFound() {
 /** The weekly path and teacher page. Returns null on hashes owned by the story-quest app. */
 export function WeeklyApp({ fallback }: { fallback: ReactNode }) {
   const route = useRoute();
-  if (!route) return <>{fallback}</>;
+  if (!route) {
+    // Story-quest hashes: ask Child or Adult the first time, then remember it on this device.
+    const audience = loadAudience();
+    return (
+      <LangProvider>
+        {audience === "children" ? fallback : audience === "adults" ? <Adult /> : <Start />}
+      </LangProvider>
+    );
+  }
   return (
     <LangProvider>
       <Routes route={route} />
@@ -40,6 +51,10 @@ function Routes({ route }: { route: Route }) {
       return <Home />;
     case "teacher":
       return <Teacher />;
+    case "start":
+      return <Start />;
+    case "adult":
+      return <Adult weekId={route.weekId} />;
     case "join":
       return <Join code={route.code} />;
     case "week": {

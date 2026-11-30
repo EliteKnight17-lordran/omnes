@@ -55,6 +55,14 @@ export function validateWeek(input: unknown, opts: { requireApproval?: boolean }
     str(w.badge.picture, "badge.picture");
     text(w.badge.name, "badge.name");
   }
+  if (w.adult !== undefined) {
+    if (!isObj(w.adult)) err("adult", "must have background, reflection and prayer");
+    else {
+      text(w.adult.background, "adult.background");
+      text(w.adult.reflection, "adult.reflection");
+      text(w.adult.prayer, "adult.prayer");
+    }
+  }
   if (typeof w.sundayCode !== "string" || !/^\d{4}$/.test(w.sundayCode)) err("sundayCode", "must be 4 digits");
   if (typeof w.approvedBy !== "string") err("approvedBy", "must be text (empty while still a draft)");
   else if (opts.requireApproval && !isStr(w.approvedBy)) err("approvedBy", "a teacher must review and approve this week first");

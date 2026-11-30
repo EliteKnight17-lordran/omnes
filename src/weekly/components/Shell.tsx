@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { href } from "../app/router";
 import { useLang } from "../i18n/lang";
 import { S } from "../i18n/strings";
+import { AudienceSwitch } from "./AudienceSwitch";
 
 /** Top bar (home + language) and a centered phone-width column. */
-export function Shell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+export function Shell({ children, wide = false, hideSwitch = false }: { children: ReactNode; wide?: boolean; hideSwitch?: boolean }) {
   const { lang, setLang, t } = useLang();
   return (
     <div className="weekly-root pb-10">
@@ -28,7 +29,14 @@ export function Shell({ children, wide = false }: { children: ReactNode; wide?: 
           </div>
         </div>
       </header>
-      <main className={`mx-auto px-4 pt-5 ${wide ? "max-w-3xl" : "max-w-md"}`}>{children}</main>
+      <main className={`mx-auto px-4 pt-5 ${wide ? "max-w-3xl" : "max-w-md"}`}>
+        {children}
+        {!hideSwitch && (
+          <div className="mt-8 flex justify-center">
+            <AudienceSwitch />
+          </div>
+        )}
+      </main>
     </div>
   );
 }

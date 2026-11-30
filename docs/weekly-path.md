@@ -7,27 +7,30 @@ built from the teacher's topic. It lives in `src/weekly/` beside the Bible Story
 
 | Hash | Screen |
 | --- | --- |
-| `#/weekly` | Children's home: version picker (children now, adults "coming soon") and saved weeks |
+| `#/start` | First screen: Child or Adult. The choice is remembered on the device; every screen has a switch back |
+| `#/adult[/<id>]` | Adult side: the week's passage, background, reflection, prayer and parent guide (dinner questions) |
+| `#/weekly` | Children's weekly path home: saved weeks |
 | `#/teacher` | Teacher page: topic in, draft, review, approve, class link and Sunday code |
 | `#/join/<code>` | Opens a class link, checks it, saves the week on the phone |
 | `#/week/<id>` | Week map: six days, then the Sunday badge |
 | `#/week/<id>/<day>` | One day: mystery, activities, daily life, dinner question, sticker |
 
-Any other hash shows the Bible Story Quest app, with two buttons on top into the weekly path.
+Any other hash (for example `#/`) asks Child or Adult the first time. Child shows the Bible Story Quest app
+with the weekly path button on top; Adult shows the adult side.
 
 ## Folders
 
 ```
 src/weekly/
 ├─ engine/      Plain TypeScript, no React, fully tested (engine.test.ts)
-│  ├─ types.ts      The Week format (every text in Tagalog and English)
+│  ├─ types.ts      The Week format (every text in Tagalog and English; optional `adult` guide)
 │  ├─ validate.ts   validateWeek(): names the exact broken field
 │  ├─ draft.ts      Template drafts, AI prompt and reply parsing, unfinished-text check
 │  ├─ share.ts      Week <-> class link (compressed, inside the URL)
 │  ├─ progress.ts   Progress on the device only; day unlocking; Sunday code
 │  └─ library.ts    Weeks saved on this device
 ├─ content/weeks/   Ready-made, reviewed weeks (JSON). Listed in content/index.ts
-├─ features/        home, week, day (+ activities), join, teacher. Features don't import each other
+├─ features/        start, adult, home, week, day (+ activities), join, teacher. Features don't import each other
 ├─ components/      Shell (top bar, language), ReadAloud, WeeklyEntry
 ├─ i18n/            UI strings and the language switch
 └─ app/             Hash router, storage wrapper, App
