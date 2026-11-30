@@ -23,8 +23,8 @@ We followed FaithTech's model for Lament: **Remember, Repent, Rejoice.**
 
 **Remember.** Lord, we remember children who are curious and love adventure, but whose attention goes to
 games that do not know them, while the Church offers them lectures. We remember children in remote chapels
-who cannot reach good resources, children who cannot yet read, children who cannot hear or see well, and
-children who are hurting and have no words for it.
+who cannot reach good resources, children who cannot yet read, and children
+who are hurting and have no words for it.
 
 **Repent.** We repent where we focused on our own needs and not on our guests, where we stayed in our own
 circles, and where we did not make room for those who are different from us.
@@ -42,7 +42,7 @@ children find and understand God, and in God's faithfulness: the Good Shepherd s
 | Idea | How it lives in Omnes |
 | --- | --- |
 | Gamified discipleship | The core: the teacher's topic becomes a 6-day path of discoveries, mini-games, and dinner questions |
-| Everyone can take part | Every story is read aloud and captioned, big text, high contrast, works offline after first load |
+| Every child can play | Every story is read aloud for children who can't read yet, with big text, and it works offline after first load |
 | Comfort in Scripture | "Kumusta ka?" corner: a child picks a feeling, hears a comfort line and one verse, and is sent to a trusted adult |
 
 ---
@@ -55,7 +55,7 @@ We asked 12 people at the hackathon, mostly parents, before writing any code (co
 - **6 of 11** say children talk about the Bible story at home only *sometimes* or *rarely*.
 - **8 of 12** want both: the child enjoys it **and** the family talks about Jesus.
 - Deal-breakers: collecting personal data (7), chat with strangers (6), ads (6).
-- Volunteers and a 5-minute QR setup: 4 yes, 8 maybe, so setup must be even simpler.
+- Volunteers need setup to be very simple: asked about a 5-minute setup, 4 said yes and 8 said maybe.
 
 ## The weekly path: six days of discovery, then Sunday school
 

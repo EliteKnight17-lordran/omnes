@@ -6,6 +6,12 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Changed
+- **Children first; disabilities left out of the pitch for now**, as the team decided. The Lament and the
+  "Every child can play" row now speak of children who can't read yet; Filipino Sign Language stays on
+  the roadmap.
+- Reworded the survey's setup finding now that there are no QR stations.
+
 ## [0.3.0] - 2026-11-30
 
 ### Changed
