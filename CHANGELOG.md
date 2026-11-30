@@ -6,6 +6,30 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Changed
+- **David and Goliath grew from 4 to 7 scenes** (1 Samuel 16-17), because the team said it felt empty.
+  New: "God Looks at the Heart" (tap to meet Jesse's sons until God chooses David), "King Saul's Armor"
+  (a gentle choice: David goes as the shepherd God made him), and "God's People Cheer".
+- **The sheep keep wandering.** Instead of standing still, each sheep trots to a new spot every couple
+  of seconds, so the child has to herd them into the sheepfold. A picked sheep waits; reduced motion
+  keeps them still.
+- **The sling is now spin and throw.** The child circles a finger around David to spin the sling, a
+  power bar fills after one full turn, and letting go sends the stone where it points. Let go in the
+  golden zone to reach Goliath; the zone widens after 3 misses. The button and Space do the same for
+  keyboard users.
+- **A Bible storybook look**: parchment pages, brown ink, deep wine and gold, serif titles, a gold rule
+  with a cross, and verses on rolled scrolls. Contrast still passes WCAG AA; no fonts are downloaded.
+
+### Added
+- **A Bible verse on every scene** (optional `verse` field in story files), shown on a scroll under the
+  text, so every step points back to Scripture. All David verses use World English Bible wording with
+  "the LORD". Tap-reveal scenes can set their own `doneMessage`.
+- **"Unlock all stories (for testing)"** button on the home screen, for teachers and testers. It is
+  kept apart from badges (none are faked) and can be turned off.
+
+### Fixed
+- End-to-end tests now choose "Child" first, since the app asks Child or Adult on the first screen.
+
 ### Fixed
 - **Back button.** The phone's Back button used to leave the app; it now steps back one scene, then
   to Home. The in-app Back button on the first scene used to do nothing (disabled); it now goes Home,
