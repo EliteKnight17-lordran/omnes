@@ -16,6 +16,7 @@ import { Together } from './kids/together/Together';
 import { Games } from './kids/Games';
 import { Journey } from './kids/Journey';
 import { Reels } from './kids/reels/Reels';
+import { SingTogether } from './kids/sing/SingTogether';
 import { feedPet } from './kids/pet/pet';
 import { Sparkles } from './kids/Sparkles';
 import { go, href } from './weekly/app/router';
@@ -30,6 +31,7 @@ export type View =
   | { name: 'games' }
   | { name: 'journey' }
   | { name: 'reels' }
+  | { name: 'sing' }
   | { name: 'player'; storyId: string }
   | { name: 'reflection'; storyId: string };
 
@@ -111,6 +113,8 @@ export default function App() {
     content = <Together onBack={goHub} />;
   } else if (view.name === 'games') {
     content = <Games stories={stories} onBack={goHub} />;
+  } else if (view.name === 'sing') {
+    content = <SingTogether onBack={goHub} />;
   } else if (view.name === 'reels') {
     content = <Reels onBack={goHub} />;
   } else if (view.name === 'journey') {
