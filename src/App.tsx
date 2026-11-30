@@ -15,6 +15,8 @@ import { LessonToday } from './kids/LessonToday';
 import { Together } from './kids/together/Together';
 import { Games } from './kids/Games';
 import { Journey } from './kids/Journey';
+import { Reels } from './kids/reels/Reels';
+import { feedPet } from './kids/pet/pet';
 import { Sparkles } from './kids/Sparkles';
 import { go, href } from './weekly/app/router';
 import { saveAudience } from './weekly/app/audience';
@@ -27,6 +29,7 @@ export type View =
   | { name: 'together' }
   | { name: 'games' }
   | { name: 'journey' }
+  | { name: 'reels' }
   | { name: 'player'; storyId: string }
   | { name: 'reflection'; storyId: string };
 
@@ -108,6 +111,8 @@ export default function App() {
     content = <Together onBack={goHub} />;
   } else if (view.name === 'games') {
     content = <Games stories={stories} onBack={goHub} />;
+  } else if (view.name === 'reels') {
+    content = <Reels onBack={goHub} />;
   } else if (view.name === 'journey') {
     content = <Journey stories={stories} progress={progressStore.load()} onBack={goHub} />;
   } else if (view.name === 'home') {
@@ -139,7 +144,10 @@ export default function App() {
       <ReflectionScreen
         storyId={story.id}
         reflection={story.reflection}
-        onFinish={() => setView({ name: 'journey' })}
+        onFinish={() => {
+          feedPet();
+          setView({ name: 'journey' });
+        }}
       />
     );
   }

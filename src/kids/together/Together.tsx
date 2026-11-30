@@ -4,16 +4,18 @@ import { useSound } from '../../components/Sound';
 import { useAnnounce } from '../../components/LiveRegion';
 import { Confetti, KidsHeader } from '../ui';
 import { QUESTIONS } from './questions';
+import { Icon, IconBadge } from '../../icons/Icon';
+import { feedPet } from '../pet/pet';
 import { answer, currentQuestion, startMatch, type MatchState, type Mode } from './match';
 
-const PLAYERS = ['🐑 Lamb 1', '🐏 Lamb 2'];
+const PLAYERS = ['Lamb 1', 'Lamb 2'];
 
 /** Play together on one phone: Team Ark (co-op) or Friendly match (take turns). */
-export function Together({ onBack }: { onBack: () => void }) {
+export function Together({ onBack, solo = false }: { onBack: () => void; solo?: boolean }) {
   const reduced = useReducedMotion() ?? false;
   const { play } = useSound();
   const announce = useAnnounce();
-  const [state, setState] = useState<MatchState | null>(null);
+  const [state, setState] = useState<MatchState | null>(() => (solo ? startMatch('coop', QUESTIONS.length) : null));
 
   if (!state) {
     return (
@@ -22,10 +24,10 @@ export function Together({ onBack }: { onBack: () => void }) {
         <p className="m-0 text-lg font-semibold">Pass the phone and take turns. No chat, no strangers: just you and someone next to you.</p>
         {(
           [
-            ['coop', '🚢', 'Team Ark', 'Work together! Every right answer brings an animal into the ark.'],
-            ['match', '🤝', 'Friendly match', 'Take turns answering. Cheer for each other!'],
+            ['coop', 'ark', 'Team Ark', 'Work together! Every right answer brings an animal into the ark.'],
+            ['match', 'together', 'Friendly match', 'Take turns answering. Cheer for each other!'],
           ] as const
-        ).map(([mode, emoji, title, text]) => (
+        ).map(([mode, icon, title, text]) => (
           <motion.button
             key={mode}
             type="button"
@@ -34,9 +36,7 @@ export function Together({ onBack }: { onBack: () => void }) {
             whileTap={reduced ? undefined : { scale: 0.96 }}
             onClick={() => setState(startMatch(mode as Mode, QUESTIONS.length))}
           >
-            <span aria-hidden="true" className="text-5xl">
-              {emoji}
-            </span>
+            <IconBadge name={icon} size={34} />
             <span>
               <span className="block text-2xl font-black">{title}</span>
               <span className="block font-semibold">{text}</span>
@@ -57,13 +57,14 @@ export function Together({ onBack }: { onBack: () => void }) {
         ? 'Good try! Think again together.'
         : `Good try! The answer is ${q.choices[q.answer].text}.`;
     announce(msg);
+    if (next.finished && !state.finished) feedPet();
     setState(next);
   };
 
-  const title = state.mode === 'coop' ? 'Team Ark' : 'Friendly match';
+  const title = solo ? 'Bible Quiz' : state.mode === 'coop' ? 'Team Ark' : 'Friendly match';
   return (
     <div className="flex flex-col gap-4">
-      <KidsHeader title={title} onBack={() => setState(null)} focusKey={`together-${state.mode}`} />
+      <KidsHeader title={title} onBack={solo ? onBack : () => setState(null)} focusKey={`together-${state.mode}`} />
       <Confetti show={state.finished} />
 
       {state.mode === 'coop' ? (
@@ -71,12 +72,12 @@ export function Together({ onBack }: { onBack: () => void }) {
           <p className="m-0 font-bold">
             Ark: {state.team} of {state.goal}
           </p>
-          <div className="flex min-h-12 flex-wrap items-center gap-1 text-3xl" aria-hidden="true">
-            <span>🚢</span>
+          <div className="flex min-h-12 flex-wrap items-center gap-1 text-brand-700" aria-hidden="true">
+            <Icon name="ark" size={40} />
             <AnimatePresence>
-              {['🦁', '🐘', '🦒', '🐼', '🐧', '🐢'].slice(0, state.team).map((a) => (
-                <motion.span key={a} initial={reduced ? undefined : { scale: 0, y: -30 }} animate={{ scale: 1, y: 0 }}>
-                  {a}
+              {Array.from({ length: state.team }, (_, a) => (
+                <motion.span key={a} className="text-ink" initial={reduced ? undefined : { scale: 0, y: -30 }} animate={{ scale: 1, y: 0 }}>
+                  <Icon name="lamb" size={30} />
                 </motion.span>
               ))}
             </AnimatePresence>
@@ -91,7 +92,7 @@ export function Together({ onBack }: { onBack: () => void }) {
               data-testid={`score-${i + 1}`}
             >
               <p className="m-0 font-black">{p}</p>
-              <p className="m-0 text-2xl font-black">{'⭐'.repeat(state.scores[i]) || '–'}</p>
+              <p className="m-0 text-2xl font-black text-gold">{'★'.repeat(state.scores[i]) || '–'}</p>
             </div>
           ))}
         </div>
@@ -99,11 +100,11 @@ export function Together({ onBack }: { onBack: () => void }) {
 
       {state.finished ? (
         <section className="card flex flex-col items-center gap-3 p-6 text-center" role="status">
-          <span aria-hidden="true" className="text-6xl">
-            {state.mode === 'coop' ? '🌈' : '🤗'}
+          <span className="text-brand-700">
+            <Icon name={state.mode === 'coop' ? 'ark' : 'heart'} size={64} />
           </span>
           <p className="m-0 text-2xl font-black">
-            {state.mode === 'coop' ? 'The ark is full! Great teamwork!' : 'Great game! Give each other a high five!'}
+            {solo ? 'The ark is full! Well done!' : state.mode === 'coop' ? 'The ark is full! Great teamwork!' : 'Great game! Give each other a high five!'}
           </p>
           <p className="m-0 font-semibold">“How good and pleasant it is when God’s people live together in unity!” Psalm 133:1</p>
           <button type="button" className="btn" onClick={() => setState(startMatch(state.mode, QUESTIONS.length))}>
@@ -119,9 +120,11 @@ export function Together({ onBack }: { onBack: () => void }) {
             animate={{ x: 0, opacity: 1 }}
             exit={reduced ? undefined : { x: -40, opacity: 0 }}
           >
-            <p className="m-0 font-bold text-brand-700" data-testid="turn">
-              {PLAYERS[state.player]}’s turn
-            </p>
+            {!solo && (
+              <p className="m-0 font-bold text-brand-700" data-testid="turn">
+                {PLAYERS[state.player]}’s turn
+              </p>
+            )}
             <h2 className="m-0 text-2xl font-black">{q.q}</h2>
             <div className="grid gap-2">
               {q.choices.map((c, i) => (
@@ -132,16 +135,13 @@ export function Together({ onBack }: { onBack: () => void }) {
                   whileTap={reduced ? undefined : { scale: 0.96 }}
                   onClick={() => pick(i)}
                 >
-                  <span aria-hidden="true" className="text-2xl">
-                    {c.emoji}
-                  </span>
                   {c.text}
                 </motion.button>
               ))}
             </div>
             {state.last && (
               <p className="m-0 font-bold" data-testid="together-feedback">
-                {state.last.right ? '🎉 Yes! That’s right!' : '💛 Good try!'} <span className="font-semibold">({q.ref})</span>
+                {state.last.right ? 'Yes! That’s right!' : 'Good try!'} <span className="font-semibold">({q.ref})</span>
               </p>
             )}
           </motion.section>
