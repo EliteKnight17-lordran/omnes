@@ -10,6 +10,9 @@ finishes it **at home with Nanay or Tatay**. The game is never the goal. A conve
 
 The kids' game is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
 
+> **Status: needs assessment (30 Nov 2026, 12:45 PM).** No code yet. We are listening to organizers and
+> mentors first, so the plan below may change. See [CHANGELOG.md](CHANGELOG.md) for the version history.
+
 ---
 
 ## Why this exists (our Lament)
@@ -59,6 +62,8 @@ Children are image-bearers, not users to keep hooked. Every pull request must ke
 
 ## Getting started
 
+*Planned. These commands will work once the build starts.*
+
 Requirements: Node.js 20 or newer, npm 10 or newer.
 
 ```bash
@@ -82,7 +87,7 @@ No environment variables are needed today. Nothing is sent to a server.
 
 ---
 
-## Project structure
+## Project structure (planned)
 
 ```
 omnes/
@@ -127,7 +132,7 @@ Each station is one step: `story` (picture panels read aloud), `find` (tap the h
 parent confirms with a 4-digit family PIN.
 
 To add a quest, copy `lost-sheep.json`, change the content, and run `npm run test`. The validator tells you
-exactly which field is wrong. See [docs/adding-a-quest.md](docs/adding-a-quest.md).
+exactly which field is wrong. (A step-by-step guide, `docs/adding-a-quest.md`, will be added with the engine.)
 
 Scripture text must be **public domain** (for example, the World English Bible). Do not paste copyrighted
 translations.
@@ -140,7 +145,8 @@ Several teams at this hackathon use AI tools on GitHub. To keep the history read
 
 - **Small commits, one idea each.** Use [Conventional Commits](https://www.conventionalcommits.org/):
   `feat(quest): add order mini-game`, `fix(story): stop audio when leaving screen`, `docs: explain PIN`.
-- **Work on a branch** (`feat/<short-name>`) and open a pull request into `main`. CI must be green.
+- **Work on a branch** (`feat/<short-name>`) and open a pull request into `main`. CI must be green (CI is added with the first code).
+- **Log notable changes** in [CHANGELOG.md](CHANGELOG.md) under "Unreleased".
 - **Say what and why** in the commit body, not just what changed.
 - **If an AI wrote it, a human read it** before it was merged.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist.
