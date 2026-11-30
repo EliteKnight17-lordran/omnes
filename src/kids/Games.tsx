@@ -4,14 +4,24 @@ import type { SceneDef, Story } from '../content/types';
 import { Scene } from '../components/Scene';
 import { Confetti, KidsHeader } from './ui';
 import { GardenGame } from './garden/GardenGame';
+import { Together } from './together/Together';
+import { feedPet } from './pet/pet';
+import { IconBadge, type IconName } from '../icons/Icon';
 
 interface GameEntry {
   key: string;
-  emoji: string;
+  icon: IconName;
   title: string;
   from: string;
   scene?: SceneDef;
 }
+
+const ICON_FOR: Partial<Record<SceneDef['type'], IconName>> = {
+  'sheep-herding': 'lamb',
+  'stone-collecting': 'stone',
+  'sling-aiming': 'sling',
+  'tap-reveal': 'sun',
+};
 
 /** Every mini-game from the stories, playable on its own, plus Grow a Garden. */
 export function Games({ stories, onBack }: { stories: Story[]; onBack: () => void }) {
@@ -21,13 +31,16 @@ export function Games({ stories, onBack }: { stories: Story[]; onBack: () => voi
   const [round, setRound] = useState(0);
 
   const games: GameEntry[] = [
-    { key: 'garden', emoji: '🌱', title: 'Grow a Garden', from: 'Mark 4: the farmer and the seeds' },
+    { key: 'garden', icon: 'garden', title: 'Grow a Garden', from: 'Mark 4: the farmer and the seeds' },
+    { key: 'quiz', icon: 'ark', title: 'Bible Quiz', from: 'Fill the ark with right answers' },
     ...stories.flatMap((s) =>
       s.scenes
-        .filter((sc) => sc.type !== 'narration' && sc.type !== 'choice')
-        .map((sc) => ({ key: `${s.id}/${sc.id}`, emoji: sc.illustration, title: sc.title ?? sc.id, from: s.title, scene: sc })),
+        .filter((sc) => sc.type === 'sheep-herding' || sc.type === 'sling-aiming')
+        .map((sc) => ({ key: `${s.id}/${sc.id}`, icon: ICON_FOR[sc.type] ?? 'games', title: sc.title ?? sc.id, from: s.title, scene: sc })),
     ),
   ];
+
+  if (open?.key === 'quiz') return <Together solo onBack={() => setOpen(null)} />;
 
   if (open) {
     return (
@@ -36,9 +49,9 @@ export function Games({ stories, onBack }: { stories: Story[]; onBack: () => voi
         <Confetti show={won} />
         <section className="card p-4" key={round}>
           {open.scene ? (
-            <Scene scene={open.scene} index={0} onComplete={() => setWon(true)} />
+            <Scene scene={open.scene} index={0} onComplete={() => { feedPet(); setWon(true); }} />
           ) : (
-            <GardenGame onComplete={() => setWon(true)} />
+            <GardenGame onComplete={() => { feedPet(); setWon(true); }} />
           )}
         </section>
         {won && (
@@ -50,7 +63,7 @@ export function Games({ stories, onBack }: { stories: Story[]; onBack: () => voi
               setRound((r) => r + 1);
             }}
           >
-            🔁 Play again
+            Play again
           </button>
         )}
       </div>
@@ -74,9 +87,7 @@ export function Games({ stories, onBack }: { stories: Story[]; onBack: () => voi
                 setOpen(g);
               }}
             >
-              <span aria-hidden="true" className="text-4xl">
-                {g.emoji}
-              </span>
+              <IconBadge name={g.icon} size={26} />
               <span className="text-lg font-black leading-tight">{g.title}</span>
               <span className="text-[1rem] font-semibold">{g.from}</span>
             </motion.button>

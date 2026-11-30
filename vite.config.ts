@@ -13,11 +13,11 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: 'auto',
       manifest: {
-        name: 'Bible Story Quest',
-        short_name: 'Story Quest',
-        description: 'Interactive Bible stories with games for children.',
-        theme_color: '#f59e0b',
-        background_color: '#fffbeb',
+        name: 'Omnes',
+        short_name: 'Omnes',
+        description: 'Omnes: the Bible for all. Kids, adults, accessibility, and tech teams.',
+        theme_color: '#8a4520',
+        background_color: '#f3eadb',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',
@@ -34,9 +34,13 @@ export default defineConfig({
         // new service worker in the background; it activates on the next load.
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,ico,json}'],
         navigateFallback: '/index.html',
+        // The grown-ups' app is its own page. Without this, /kasama.html?tab=… (with query
+        // params) missed the precache and fell back to index.html, so the gate looped home.
+        navigateFallbackDenylist: [/^\/kasama\.html/],
         cleanupOutdatedCaches: true,
-        clientsClaim: false,
-        skipWaiting: false,
+        // Take over right away so fixes like the one above reach phones on the next load.
+        clientsClaim: true,
+        skipWaiting: true,
       },
       includeAssets: ['icons/apple-touch-icon.png'],
     }),

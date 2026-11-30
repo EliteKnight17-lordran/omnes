@@ -6,6 +6,26 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Added (round 3, 30 Nov afternoon)
+- **Own icon set** (`src/icons/Icon.tsx`) replaces emoji across the app. Why: emoji looked cheap.
+- **Bible opens with many pages flipping**, then the home appears.
+- **Bible Reels** (`src/kids/reels/`): vertical swipe stories with voice-over (when sound is on) and highlighted words.
+- **Pet lamb** (`src/kids/pet/`): every win feeds it and it grows every 3 wins; streaks unlock achievements and never punish a missed day.
+- **Music and a sound on every press** (off by default; Web Audio, nothing downloaded).
+- **Bible Quiz** in Games keeps multiple choice for kids who like it.
+- **Sling is a hammer-throw wind-up**: each turn spins faster with a whoosh and a turn counter, the stone trails and glows in the golden zone, Goliath sways, a PERFECT release gets a banner and screen shake.
+- **Grow a Garden uses a different move each step**: drag the watering can, swipe the clouds, tap the weeds, circle to harvest. Every step has a button too.
+- **Grown-ups' app roles**: adults pick teacher, parent, pastor, or disciple. Live only for Accessibility and Tech team; Kids tab only for parents and teachers; Grow for all members; Access is now **Me**, with only what that person needs.
+- **Accounts say grown-up or child** (no birthday saved). Grown-ups skip the times-table question; child accounts can't open grown-up sections.
+
+### Changed (round 3)
+- **Play together is now Sunday school play**, started by the teacher. At home kids use Games and Reels.
+- Games shelf keeps only lively games (sheep, sling, garden, quiz). Tap-reveal and stone-tapping stay inside the story.
+- App is called **Omnes** in the tab and when installed on a phone (was "Bible Story Quest").
+
+### Fixed (round 3)
+- Passing the grown-up question went back home: the service worker served the kids' app for `/kasama.html?tab=…`. It is now excluded from the fallback.
+
 ### Added
 - **New front door.** Log in, Register, or Continue as guest. Then four sections: Kids, Adults,
   Accessibility, and Tech team. Grown-up sections ask a times-table question first ("Ask a grown-up"),

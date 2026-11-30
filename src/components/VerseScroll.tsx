@@ -1,4 +1,5 @@
 import type { Verse } from '../content/types';
+import { Icon } from '../icons/Icon';
 
 /** A Bible verse on a little parchment scroll, with its reference. */
 export function VerseScroll({ verse }: { verse: Verse }) {
@@ -8,7 +9,7 @@ export function VerseScroll({ verse }: { verse: Verse }) {
         {verse.text}
       </blockquote>
       <figcaption className="mt-1 text-right font-bold not-italic">
-        <span aria-hidden="true">📜 </span>
+        <Icon name="scroll" size={18} className="mr-1 inline align-[-3px]" />
         {verse.reference}
       </figcaption>
     </figure>

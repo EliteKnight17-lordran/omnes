@@ -5,7 +5,7 @@ import { WeeklyApp } from './weekly/app/App';
 import './index.css';
 
 // Hash routes under #/weekly, #/teacher, #/join and #/week belong to the weekly path;
-// everything else is the Bible Story Quest app.
+// everything else is the kids' Bible app.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <WeeklyApp

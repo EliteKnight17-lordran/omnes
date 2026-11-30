@@ -1,3 +1,4 @@
+import { Icon } from '../icons/Icon';
 export interface StoryCardProps {
   title: string;
   scriptureReference: string;
@@ -42,17 +43,18 @@ export function StoryCard({
     >
       <span className="text-xl font-extrabold">{title}</span>
       <span>
-        <span aria-hidden="true">📜 </span>
+        <Icon name="scroll" size={18} className="mr-1 inline align-[-3px]" />
         {scriptureReference}
       </span>
       {hasBadge && (
         <span data-testid="story-badge" className="font-bold text-brand-700">
-          <span aria-hidden="true">🏅 </span>Badge earned
+          <Icon name="medal" size={18} className="mr-1 inline align-[-3px]" />
+          Badge earned
         </span>
       )}
       {!unlocked && (
         <span data-testid="story-lock" className="font-bold">
-          <span aria-hidden="true">🔒 </span>
+          <Icon name="lock" size={18} className="mr-1 inline align-[-3px]" />
           {lockText}
         </span>
       )}

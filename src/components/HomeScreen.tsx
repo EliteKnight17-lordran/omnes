@@ -1,6 +1,7 @@
 import type { Story, StoryIndexEntry } from '../content/types';
 import type { ProgressRecord } from '../progress/progress';
 import { useState } from 'react';
+import { Icon } from '../icons/Icon';
 import { findStartStory, isUnlocked } from '../progress/unlock';
 import { loadUnlockAll, saveUnlockAll } from '../progress/unlockAll';
 import { MotionWrapper } from './MotionWrapper';
@@ -43,12 +44,10 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
           <div className="flex items-center gap-2">
             {onBack && (
               <button type="button" className="btn-secondary px-4" onClick={onBack} aria-label="Back">
-                <span aria-hidden="true">←</span>
+                <Icon name="back" size={24} />
               </button>
             )}
-            <span aria-hidden="true" className="text-3xl md:text-5xl">
-              🗺️
-            </span>
+            <Icon name="map" size={36} />
             <h1 ref={headingRef} className="m-0 text-3xl font-black md:text-5xl">
               Explore the Bible
             </h1>
@@ -101,15 +100,13 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
         <h2 className="m-0 text-xl font-black">Coming soon</h2>
         <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
           {[
-            ['🚢', "Noah's Ark", 'Genesis 6-9'],
-            ['🌊', 'Moses and the Red Sea', 'Exodus 14'],
-            ['🐋', 'Jonah', 'Jonah 1-3'],
-            ['🐑', 'The Lost Sheep', 'Luke 15'],
-          ].map(([e, t, r]) => (
+            ["Noah's Ark", 'Genesis 6-9'],
+            ['Moses and the Red Sea', 'Exodus 14'],
+            ['Jonah', 'Jonah 1-3'],
+            ['The Lost Sheep', 'Luke 15'],
+          ].map(([t, r]) => (
             <li key={t} className="rounded-2xl border-2 border-dashed border-[#8a7a66] p-3 font-bold text-[#4a3b2c]">
-              <span aria-hidden="true" className="text-2xl">
-                {e}{' '}
-              </span>
+              <Icon name="book" size={22} className="mr-1 inline align-[-4px]" />
               {t}
               <span className="block font-semibold">{r}</span>
             </li>
@@ -125,7 +122,7 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
           data-testid="unlock-all"
           onClick={toggleUnlockAll}
         >
-          {unlockAll ? '🔒 Lock stories again' : '🔓 Unlock all stories (for testing)'}
+          <Icon name="lock" size={20} /> {unlockAll ? 'Lock stories again' : 'Unlock all stories (for testing)'}
         </button>
       )}
     </MotionWrapper>

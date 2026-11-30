@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Sheep3D } from '../kids/Sheep3D';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useAnnounce } from '../components/LiveRegion';
 import { flockCount, isFlockComplete, placeInFlock } from './sheep';
@@ -186,9 +187,6 @@ export function SheepHerdingGame({ sheepCount, onComplete }: SheepHerdingGamePro
           className="relative overflow-hidden bg-meadow rounded-card border-2 border-brand-700 h-64 sm:h-72"
           data-testid="sheep-field"
         >
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-1 left-3 text-2xl opacity-70">🌿</span>
-          <span aria-hidden="true" className="pointer-events-none absolute right-4 top-2 text-2xl opacity-70">🌳</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-1/3 text-xl opacity-70">🌼</span>
           {sheep.map((s, i) => {
             if (s.inFlock) return null;
             const pos = positions[i];
@@ -206,25 +204,30 @@ export function SheepHerdingGame({ sheepCount, onComplete }: SheepHerdingGamePro
                 onPointerMove={onPointerMove}
                 onPointerUp={(e) => endDrag(e, false)}
                 onPointerCancel={(e) => endDrag(e, true)}
-                className={`absolute flex items-center justify-center text-4xl bg-white/90 border-2 ${
-                  selected ? 'border-blue-700 border-4' : 'border-brand-700'
-                } ${dragging ? 'z-10 shadow-lg' : ''}`}
+                className={`absolute flex items-center justify-center rounded-full bg-transparent ${
+                  selected ? 'ring-4 ring-blue-700' : ''
+                } ${dragging ? 'z-10 scale-110' : ''}`}
                 style={{
                   left: `${pos.left}%`,
                   top: `${pos.top}%`,
-                  width: 56,
-                  height: 56,
+                  width: 64,
+                  height: 64,
                   transform: dragging ? `translate(${drag!.dx}px, ${drag!.dy}px)` : undefined,
                   transition: dragging || reduced ? undefined : `left ${WALK_MS}ms ease-in-out, top ${WALK_MS}ms ease-in-out`,
                   touchAction: 'none',
                 }}
               >
-                <span aria-hidden="true" style={{ display: 'inline-block', transform: facingLeft[i] ? undefined : 'scaleX(-1)' }}>
-                  🐑
-                </span>
+                <motion.span
+                  aria-hidden="true"
+                  className="inline-block"
+                  animate={reduced || dragging ? undefined : { y: [0, -5, 0] }}
+                  transition={{ duration: 0.45, repeat: Infinity, repeatDelay: 0.9 + i * 0.2 }}
+                >
+                  <Sheep3D size={60} flip={!facingLeft[i]} />
+                </motion.span>
                 {selected && (
                   <span aria-hidden="true" className="absolute -top-2 -right-2 text-base">
-                    ✔
+                    ✓
                   </span>
                 )}
               </button>
@@ -242,13 +245,20 @@ export function SheepHerdingGame({ sheepCount, onComplete }: SheepHerdingGamePro
           onClick={onFlockClick}
           className="flex flex-wrap items-center justify-center gap-1 min-h-24 p-3 bg-[#eadbb5] text-ink border-4 border-double border-[#7a4f22] rounded-card"
         >
-          <span className="font-bold w-full text-center">🪵 Sheepfold</span>
+          <span className="font-bold w-full text-center">Sheepfold</span>
           {sheep
             .filter((s) => s.inFlock)
             .map((s) => (
-              <span key={s.id} aria-hidden="true" className="text-3xl">
-                🐑
-              </span>
+              <motion.span
+                key={s.id}
+                aria-hidden="true"
+                className="inline-block"
+                initial={reduced ? undefined : { scale: 0, y: -40 }}
+                animate={{ scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 14 }}
+              >
+                <Sheep3D size={40} />
+              </motion.span>
             ))}
         </button>
       </div>

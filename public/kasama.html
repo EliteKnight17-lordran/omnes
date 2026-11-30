@@ -388,10 +388,65 @@ let who=null;try{const ss=JSON.parse(localStorage.getItem("omnes.session")||"nul
 const ki=TABS.findIndex(t=>t[0]==="kids");if(ki>=0)TABS.splice(ki,1);
 if(tab&&R[tab]&&tab!=="kids")S.tab=tab;
 T.en.hi=who?"Good morning, "+who:"Good morning!";T.fil.hi=who?"Magandang umaga, "+who:"Magandang umaga!";
-const lock=(name,what)=>`<section class="card lockcard"><div class="big" aria-hidden="true">🔒</div><h2>${name} is for members</h2><p class="mute">${what}</p><p><a class="p" href="/#/start">Log in or register</a></p><p class="mute" style="font-size:.9em">Guests can still use Today, Live and Access.</p></section>`;
+const lock=(name,what)=>`<section class="card lockcard"><div class="big" aria-hidden="true">${sv("lock")}</div><h2>${name} is for members</h2><p class="mute">${what}</p><p><a class="p" href="/#/start">Log in or register</a></p><p class="mute" style="font-size:.9em">Guests can still use Today, Live and Access.</p></section>`;
 if(guest){R.grow=()=>lock("Grow","Log in to use the weekly check-in, mentor match, your private journal and the prayer wall.")}
-const _today=R.today;R.today=()=>_today()+`<section class="card"><h3>👨‍👩‍👧 This week with your child</h3><p class="mute" style="margin-top:0">What your child plays each day, and the dinner question they will ask you.</p><a class="home-link" style="padding:0 14px" href="/#/adult">Open the parent guide</a></section>`;
+const _today=R.today;R.today=()=>_today()+`<section class="card"><h3>This week with your child</h3><p class="mute" style="margin-top:0">What your child plays each day, and the dinner question they will ask you.</p><a class="home-link" style="padding:0 14px" href="/#/adult">Open the parent guide</a></section>`;
 const h=$("header h1");h.innerHTML='<a class="home-link" href="/#/start" aria-label="Back to Omnes home">←</a>Omnes';
+})();
+
+/* Omnes: who sees what.
+   - who (from the first screen): adults, access (people with disabilities), or tech (tech team).
+   - role (adults pick it in Me): teacher, parent, pastor, or disciple. Stays on this phone.
+   Tabs: Today and Grow for everyone (Grow is locked for guests). Live only for access users
+   (and the tech team, who run it). Kids only for parents and teachers, to follow the children.
+   Me holds only what this person needs. Parents see their child's progress from this same phone. */
+(function(){
+const U=new URLSearchParams(location.search);const who=["adults","access","tech"].includes(U.get("who"))?U.get("who"):(U.get("tab")==="access"?"access":U.get("tab")==="live"?"tech":"adults");
+const guest=U.get("guest")==="1";
+let user=null;try{const ss=JSON.parse(localStorage.getItem("omnes.session")||"null");user=ss&&ss.user}catch(e){}
+const ROLES=[["teacher","book","Teacher"],["parent","people","Parent"],["pastor","pray","Pastor"],["disciple","sprout","Disciple"]];
+let role=null;try{role=localStorage.getItem("omnes.role")}catch(e){}
+T.en.access="Me";T.fil.access="Ako";T.en.kids="Kids";T.fil.kids="Mga bata";
+D.user="M12 4a3.5 3.5 0 1 0 .01 0 M5 20v-1.5a7 7 0 0 1 14 0V20";
+const ALL={today:sv("book"),live:sv("chat"),kids:sv("people"),grow:sv("sprout"),access:sv("user")};
+function tabs(){const t=["today"];if(who==="access"||who==="tech")t.push("live");if(who==="adults"&&(role==="parent"||role==="teacher"))t.push("kids");t.push("grow","access");return t}
+const _nav=nav;nav=function(){const t=tabs();if(!t.includes(S.tab))S.tab="today";TABS.splice(0,TABS.length,...t.map(k=>[k,ALL[k]]));_nav()};
+
+let kid=null;
+(function loadKid(){let badges=[];try{const p=JSON.parse(localStorage.getItem("bible-story-quest:progress")||"null");if(p&&p.version===1&&Array.isArray(p.badges))badges=p.badges}catch(e){}
+fetch("/content/stories/index.json").then(r=>r.json()).then(idx=>Promise.all(idx.map(e=>fetch("/content/stories/"+e.file).then(r=>r.json()).catch(()=>null)))).then(st=>{kid={badges,stories:st.filter(Boolean)};if(S.tab==="kids")render()}).catch(()=>{kid={badges,stories:[]}})})();
+const LV=["Little Lamb","Young Shepherd","Brave Helper","Bible Explorer","Light of the World"];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function childProgress(){if(!kid)return `<section class="card"><p class="mute">Loading…</p></section>`;
+const done=kid.stories.filter(s=>kid.badges.some(b=>b.storyId===s.id)),n=Math.min(kid.badges.length,LV.length-1);
+return `<section class="card" aria-label="Child's progress"><h3>${sv("star")} Your child on this phone</h3>
+<p style="margin:0 0 8px"><strong>Level ${n+1}: ${LV[n]}</strong> · ${done.length} of ${kid.stories.length} stories finished</p>
+${done.length?done.map(s=>{const b=kid.badges.find(x=>x.storyId===s.id);return `<div class="card" style="margin:8px 0;padding:12px"><h3 style="margin:0">${sv("medal")} ${esc(s.title)}</h3><p class="mute" style="margin:2px 0">${esc(s.scriptureReference)} · finished ${esc(b.completedAt)}</p><p style="margin:6px 0"><strong>What they learned:</strong> “${esc(s.reflection.memoryVerse.text)}” (${esc(s.reflection.memoryVerse.reference)})</p><p style="margin:6px 0"><strong>Ask at dinner:</strong> ${esc(s.reflection.question)}</p><p style="margin:6px 0"><strong>Family challenge:</strong> ${esc(s.reflection.familyChallenge)}</p></div>`}).join(""):`<p class="mute">No stories finished yet. Open Kids on this phone and play one together!</p>`}
+${kid.stories.filter(s=>!done.includes(s)).length?`<p style="margin:8px 0 0"><strong>Up next:</strong> ${kid.stories.filter(s=>!done.includes(s)).map(s=>esc(s.title)).join(", ")}</p>`:""}
+<p class="mute" style="margin:8px 0 0">Progress stays on this phone only. Nothing is sent anywhere.</p></section>`}
+R.kids=()=>role==="teacher"
+?`<section class="card"><h3>${sv("book")} Your Sunday school class</h3><p class="mute" style="margin-top:0">Type this week's topic, review the 6-day path, and share one link with parents. On Sunday, the class code unlocks the week's badge.</p><p><a class="home-link" style="padding:0 14px" href="/#/teacher">Open the teacher page</a></p></section>
+<section class="card"><h3>${sv("eye")} Following your class</h3><p class="mute" style="margin-top:0">Today, each child's progress stays on their family's phone: in class, children show their "My journey" page, and the Sunday code confirms who did the week. A class dashboard needs accounts on a server, which is planned.</p></section>`+childProgress()
+:`<section class="card"><h3>${sv("people")} Follow your child</h3><p class="mute" style="margin-top:0">What your child finished, what they learned, and what to talk about together.</p><a class="home-link" style="padding:0 14px" href="/#/adult">This week's parent guide</a></section>`+childProgress();
+
+const ROLE_CARD={
+pastor:()=>`<section class="card"><h3>${sv("book")} For this Sunday</h3><p class="mute" style="margin-top:0">Share the family guide with parents so homes talk about the same story.</p><a class="home-link" style="padding:0 14px" href="/#/adult">Family guide</a></section>`,
+disciple:()=>`<section class="card"><h3>${sv("pray")} Walk with Jesus this week</h3><p class="mute" style="margin-top:0">Read the verse, do today's devotional, and check in on Grow.</p><button data-t="grow">Open Grow</button></section>`,
+parent:()=>`<section class="card"><h3>${sv("people")} Parent</h3><p class="mute" style="margin-top:0">See what your child learned in the Kids tab.</p><button data-t="kids">Open Kids</button></section>`,
+teacher:()=>`<section class="card"><h3>${sv("book")} Teacher</h3><p class="mute" style="margin-top:0">Your class and this week's path are in the Kids tab.</p><button data-t="kids">Open Kids</button></section>`};
+const _t2=R.today;R.today=()=>(who==="adults"&&role&&ROLE_CARD[role]?ROLE_CARD[role]():who==="adults"&&!role?`<section class="card"><h3>Tell us who you are</h3><p class="mute" style="margin-top:0">Teacher, parent, pastor, or disciple? You get what fits you.</p><button class="p" data-t="access">Choose in Me</button></section>`:"")+_t2();
+
+/* Me: the person, their role (adults), and only the settings they need. */
+const fullAccess=R.access;
+const account=()=>`<section class="card"><h3>${sv("user")} ${user?esc(user):"Guest"}</h3><p class="mute" style="margin-top:0">${user?"Your account is a demo and stays on this phone.":"You are using Omnes as a guest."}</p><a class="home-link" style="padding:0 14px" href="/#/start">${user?"Switch section or log out":"Log in or register"}</a></section>`;
+const rolePicker=()=>`<section class="card" aria-label="I am a"><h3>I am a…</h3><div class="row" role="radiogroup" aria-label="Role">${ROLES.map(r=>`<button role="radio" aria-checked="${role===r[0]}" data-a="role" data-v="${r[0]}">${sv(r[1])} ${r[2]}</button>`).join("")}</div></section>`;
+const basics=()=>`<section class="card"><label class="t" for="fs">Text size</label><input id="fs" type="range" min="1" max="1.6" step=".15" value="${P.fs}"></section>
+<section class="card"><h3>Theme</h3><div class="row" role="radiogroup" aria-label="Theme">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(t=>`<button role="radio" aria-checked="${P.theme===t[0]}" data-a="th" data-v="${t[0]}">${t[1]}</button>`).join("")}</div></section>`;
+R.access=()=>account()+(who==="adults"?rolePicker()+basics():who==="tech"?basics()+`<section class="card"><h3>${sv("mic")} Tech team</h3><p class="mute" style="margin-top:0">You run Live: start captions, send cues for prayer, Scripture, and songs, and check described slides.</p><button data-t="live">Open Live</button></section>`:fullAccess());
+const ax=document.getElementById("ax");if(ax&&who!=="access")ax.remove();
+
+document.addEventListener("click",e=>{const b=e.target.closest('[data-a="role"]');if(b){role=b.dataset.v;try{localStorage.setItem("omnes.role",role)}catch(x){}render();return}
+const t=e.target.closest("main [data-t]");if(t){S.tab=t.dataset.t;render()}});
 })();
 apply();render();
 </script>

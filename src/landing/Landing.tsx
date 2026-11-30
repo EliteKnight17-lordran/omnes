@@ -2,24 +2,25 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { saveAudience } from '../weekly/app/audience';
 import { go, href } from '../weekly/app/router';
-import { continueAsGuest, loadSession, login, logout, register, type Session } from './auth';
+import { continueAsGuest, grownUpAccess, loadSession, login, logout, register, type Session } from './auth';
 import { isGateAnswer, makeGateQuestion } from './gate';
 import { useFocusHeading } from '../components/useFocusHeading';
 import { Sparkles } from '../kids/Sparkles';
+import { Icon, IconBadge, type IconName } from '../icons/Icon';
 
 type Section = 'kids' | 'adults' | 'access' | 'tech';
 
-const SECTIONS: { id: Section; emoji: string; title: string; text: string; color: string; tab?: string }[] = [
-  { id: 'kids', emoji: '🧒', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
-  { id: 'adults', emoji: '🧑', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
-  { id: 'access', emoji: '♿', title: 'Accessibility', text: 'Captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'access' },
-  { id: 'tech', emoji: '🎛️', title: 'Tech team', text: 'Live captions and cues for Sunday service', color: '#e6dcf3', tab: 'live' },
+const SECTIONS: { id: Section; icon: IconName; title: string; text: string; color: string; tab?: string }[] = [
+  { id: 'kids', icon: 'child', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
+  { id: 'adults', icon: 'adult', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
+  { id: 'access', icon: 'access', title: 'Accessibility', text: 'Live captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'today' },
+  { id: 'tech', icon: 'tech', title: 'Tech team', text: 'Run live captions and cues on Sunday', color: '#e6dcf3', tab: 'live' },
 ];
 
 /** Opens the grown-ups' app (Kasama design) on the right tab. Guests get the locked version. */
-function openGrownUps(tab: string, session: Session | null) {
+function openGrownUps(tab: string, who: Section, session: Session | null) {
   const guest = !session || session.guest ? '&guest=1' : '';
-  window.location.href = `/kasama.html?tab=${tab}${guest}`;
+  window.location.href = `/kasama.html?tab=${tab}&who=${who}${guest}`;
 }
 
 function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
@@ -28,11 +29,16 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
   const [pass, setPass] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [grownUp, setGrownUp] = useState<boolean | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === 'register' && grownUp === null) {
+      setError('Please choose: grown-up or child.');
+      return;
+    }
     setBusy(true);
-    const err = mode === 'login' ? await login(user, pass) : await register(user, pass);
+    const err = mode === 'login' ? await login(user, pass) : await register(user, pass, grownUp === true);
     setBusy(false);
     if (err) setError(err);
     else onDone(loadSession()!);
@@ -79,6 +85,38 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
             required
           />
         </label>
+        {mode === 'register' && (
+          <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+            <legend className="mb-1 font-bold">This account is for</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  [true, 'adult', 'A grown-up', '18 or older'],
+                  [false, 'child', 'A child', 'Under 18'],
+                ] as const
+              ).map(([value, icon, label, sub]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={grownUp === value}
+                  data-testid={value ? 'register-grownup' : 'register-child'}
+                  className={`${grownUp === value ? 'btn' : 'btn-secondary'} flex flex-col items-center gap-1 py-3`}
+                  onClick={() => {
+                    setGrownUp(value);
+                    setError('');
+                  }}
+                >
+                  <Icon name={icon} size={26} />
+                  <span>{label}</span>
+                  <span className="text-sm font-semibold">{sub}</span>
+                </button>
+              ))}
+            </div>
+            <p className="m-0 text-sm font-semibold text-[#5a4a3a]">
+              We only save grown-up or child, never a birthday. Grown-ups skip the grown-up question.
+            </p>
+          </fieldset>
+        )}
         {error && (
           <p role="alert" className="m-0 font-bold text-brand-700">
             {error}
@@ -103,7 +141,7 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
           onDone(loadSession()!);
         }}
       >
-        <span aria-hidden="true">👋</span> Continue as guest
+        Continue as guest
       </button>
     </section>
   );
@@ -130,7 +168,7 @@ function GrownUpGate({ onPass, onCancel }: { onPass: () => void; onCancel: () =>
         animate={{ scale: 1, y: 0 }}
       >
         <h2 id="gate-title" ref={ref} className="m-0 text-2xl font-black">
-          Grown-ups only 🔐
+          Grown-ups only
         </h2>
         <p className="m-0 text-lg">
           Please ask a grown-up. What is <strong>{q.a} × {q.b}</strong>?
@@ -173,11 +211,18 @@ export function Landing() {
   const [gateFor, setGateFor] = useState<Section | null>(null);
   const headingRef = useFocusHeading<HTMLHeadingElement>(session ? 'sections' : 'auth');
 
+  const [childNote, setChildNote] = useState(false);
   const choose = (id: Section) => {
     if (id === 'kids') {
       saveAudience('children');
       go(href.stories());
-    } else setGateFor(id);
+      return;
+    }
+    const access = grownUpAccess(session);
+    const s = SECTIONS.find((x) => x.id === id)!;
+    if (access === 'open') openGrownUps(s.tab!, s.id, session);
+    else if (access === 'child') setChildNote(true);
+    else setGateFor(id);
   };
 
   return (
@@ -185,7 +230,8 @@ export function Landing() {
       <Sparkles count={10} />
       <header className="flex items-center justify-between gap-2">
         <span className="text-2xl font-black">
-          <span aria-hidden="true">✝ </span>Omnes
+          <Icon name="cross" size={24} className="mr-1 inline align-[-3px]" />
+          Omnes
         </span>
         {session && (
           <button
@@ -233,14 +279,13 @@ export function Landing() {
                 whileHover={reduced ? undefined : { y: -4 }}
                 whileTap={reduced ? undefined : { scale: 0.95, y: 3 }}
               >
-                <span aria-hidden="true" className="text-5xl leading-none">
-                  {s.emoji}
-                </span>
+                <IconBadge name={s.icon} />
                 <span className="break-words text-xl font-black sm:text-2xl">{s.title}</span>
                 <span className="text-[1rem] font-semibold leading-snug">{s.text}</span>
                 {s.id !== 'kids' && (
                   <span className="mt-auto text-[1rem] font-bold">
-                    <span aria-hidden="true">🔐 </span>Grown-ups
+                    <Icon name="lock" size={18} className="mr-1 inline" />
+                    Grown-ups
                   </span>
                 )}
               </motion.button>
@@ -255,6 +300,11 @@ export function Landing() {
         </p>
       )}
 
+      {childNote && (
+        <p role="status" data-testid="child-note" className="card m-0 p-4 text-lg font-bold">
+          This part is for grown-ups. You are logged in as a child, so try the Kids Bible!
+        </p>
+      )}
       <AnimatePresence>
         {gateFor && (
           <GrownUpGate
@@ -262,7 +312,7 @@ export function Landing() {
             onPass={() => {
               const s = SECTIONS.find((x) => x.id === gateFor)!;
               setGateFor(null);
-              openGrownUps(s.tab!, session);
+              openGrownUps(s.tab!, s.id, session);
             }}
           />
         )}
