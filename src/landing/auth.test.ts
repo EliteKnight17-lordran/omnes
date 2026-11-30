@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { continueAsGuest, loadSession, login, logout, register } from './auth';
+import { continueAsGuest, grownUpAccess, hashPassword, loadSession, login, logout, register } from './auth';
 
 describe('demo login', () => {
   beforeEach(() => localStorage.clear());
 
   it('registers, logs out, and logs back in; wrong password is refused', async () => {
     expect(await register('ana', 'secret1')).toBeNull();
-    expect(loadSession()).toEqual({ user: 'ana', guest: false });
+    expect(loadSession()).toEqual({ user: 'ana', guest: false, grownUp: false });
     expect(JSON.stringify(localStorage)).not.toContain('secret1');
     logout();
     expect(loadSession()).toBeNull();
@@ -24,5 +24,25 @@ describe('demo login', () => {
   it('guest mode needs no account', () => {
     continueAsGuest();
     expect(loadSession()).toEqual({ user: null, guest: true });
+  });
+
+  it('remembers whether an account is a grown-up, and decides the grown-up gate', async () => {
+    localStorage.clear();
+    expect(await register('mama', 'secret1', true)).toBeNull();
+    expect(grownUpAccess(loadSession())).toBe('open');
+    expect(await register('junior', 'secret1', false)).toBeNull();
+    expect(grownUpAccess(loadSession())).toBe('child');
+    expect(await login('mama', 'secret1')).toBeNull();
+    expect(loadSession()?.grownUp).toBe(true);
+    continueAsGuest();
+    expect(grownUpAccess(loadSession())).toBe('ask');
+    expect(grownUpAccess(null)).toBe('ask');
+  });
+
+  it('still logs in accounts saved before grown-up was recorded', async () => {
+    localStorage.clear();
+    localStorage.setItem('omnes.accounts', JSON.stringify({ old: await hashPassword('old', 'secret1') }));
+    expect(await login('old', 'secret1')).toBeNull();
+    expect(grownUpAccess(loadSession())).toBe('ask');
   });
 });
