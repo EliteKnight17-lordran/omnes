@@ -12,7 +12,7 @@ export function Shell({ children, wide = false, hideSwitch = false }: { children
       <header className="sticky top-0 z-10 bg-sky text-white">
         <div className={`mx-auto flex items-center justify-between gap-2 px-4 py-2 ${wide ? "max-w-3xl" : "max-w-md"}`}>
           <a href={href.home()} className="flex items-center gap-2 font-display text-xl font-extrabold min-h-12" aria-label={t(S.home)}>
-            <span aria-hidden className="text-3xl">🐑</span> {t(S.appName)}
+            <span aria-hidden className="text-3xl">✝</span> {t(S.appName)}
           </a>
           <div className="flex rounded-full bg-white/20 p-1" role="group" aria-label="Language">
             {(["tl", "en"] as const).map((l) => (
