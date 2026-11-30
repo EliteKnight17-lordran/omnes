@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useHistoryState } from './navigation/useHistoryState';
 import type { Story, StoryIndexEntry } from './content/types';
 import { loadIndex, loadStory } from './content/contentLoader';
 import { ErrorScreen } from './components/ErrorScreen';
@@ -15,7 +16,8 @@ export type View =
   | { name: 'reflection'; storyId: string };
 
 export default function App() {
-  const [view, setView] = useState<View>({ name: 'home' });
+  // Kept in browser history so the phone's Back button returns to the previous screen.
+  const [view, setView] = useHistoryState<View>('view', { name: 'home' }, 'reset');
   const [stories, setStories] = useState<Story[]>([]);
   const [index, setIndex] = useState<StoryIndexEntry[]>([]);
   const [loading, setLoading] = useState(true);

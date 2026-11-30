@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useHistoryState } from '../navigation/useHistoryState';
 import type { Story } from '../content/types';
 import { Scene, sceneNeedsActivity } from './Scene';
 import { SoundToggle } from './Sound';
@@ -16,9 +17,9 @@ export function nextSceneIndex(current: number, total: number): number | null {
   return current + 1 < total ? current + 1 : null;
 }
 
-/** Index after pressing "Back"; stays at the first Scene. */
-export function previousSceneIndex(current: number): number {
-  return current > 0 ? current - 1 : 0;
+/** Index after pressing "Back", or null on the first Scene (Back then goes Home). */
+export function previousSceneIndex(current: number): number | null {
+  return current > 0 ? current - 1 : null;
 }
 
 /**
@@ -26,7 +27,10 @@ export function previousSceneIndex(current: number): number {
  * state, so resizing or rotating the device does not reset it (10.3).
  */
 export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps) {
-  const [index, setIndex] = useState(0);
+  // Kept in browser history so the phone's Back button steps back one Scene.
+  const [storedIndex, setIndex] = useHistoryState<number>('scene', 0, 'merge');
+  // Guard against a stale index from history (for example, a story with fewer scenes).
+  const index = Math.min(Math.max(storedIndex, 0), story.scenes.length - 1);
   const [completed, setCompleted] = useState<ReadonlySet<string>>(() => new Set());
 
   const total = story.scenes.length;
@@ -37,6 +41,13 @@ export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps)
   const handleComplete = useCallback(() => {
     setCompleted((prev) => (prev.has(sceneId) ? prev : new Set(prev).add(sceneId)));
   }, [sceneId]);
+
+  // Back works like the phone's Back button: it returns to the history entry
+  // for the previous Scene. On the first Scene it goes Home.
+  function handleBack() {
+    if (previousSceneIndex(index) === null) onHome();
+    else window.history.back();
+  }
 
   function handleNext() {
     if (!sceneComplete) return;
@@ -65,8 +76,7 @@ export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps)
         <button
           type="button"
           className="btn-secondary"
-          disabled={index === 0}
-          onClick={() => setIndex(previousSceneIndex(index))}
+          onClick={handleBack}
         >
           Back
         </button>
