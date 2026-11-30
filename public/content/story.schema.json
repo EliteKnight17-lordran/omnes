@@ -1,0 +1,130 @@
+{
+  "$id": "story.schema.json",
+  "title": "Bible Story Quest Story_File",
+  "description": "Schema (JSON Schema draft-07 compatible) for one story file under /content/stories/. Each scene text must have no more than 40 words.",
+  "type": "object",
+  "required": ["id", "title", "scriptureReference", "scenes", "reflection"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "description": "Unique story identifier, e.g. david-and-goliath." },
+    "title": { "type": "string", "minLength": 1 },
+    "scriptureReference": { "type": "string", "minLength": 1, "description": "Passage the story is based on, e.g. 1 Samuel 17." },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/scene" }
+    },
+    "reflection": { "$ref": "#/definitions/reflection" }
+  },
+  "definitions": {
+    "sceneText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\s*\\S+(\\s+\\S+){0,39}\\s*$",
+      "description": "Short grade 2-3 text, at most 40 words."
+    },
+    "choiceOption": {
+      "type": "object",
+      "required": ["id", "text", "feedback", "trustsGod"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "feedback": { "type": "string", "minLength": 1, "description": "Gentle, encouraging feedback. Required for every option." },
+        "trustsGod": { "type": "boolean", "description": "True for the option that completes the scene." }
+      }
+    },
+    "scene": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "narration" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1, "description": "An emoji character or a path to an SVG file." }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration", "sheepCount"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "sheep-herding" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1 },
+            "sheepCount": { "type": "integer", "minimum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration", "prompt", "options"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "choice" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1 },
+            "prompt": { "type": "string", "minLength": 1 },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/choiceOption" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration", "requiredStones", "distractionCount"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "stone-collecting" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1 },
+            "requiredStones": { "type": "integer", "minimum": 1 },
+            "distractionCount": { "type": "integer", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "sling-aiming" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "reflection": {
+      "type": "object",
+      "required": ["question", "prayer", "memoryVerse", "familyChallenge"],
+      "additionalProperties": false,
+      "properties": {
+        "question": { "type": "string", "minLength": 1 },
+        "prayer": { "type": "string", "minLength": 1 },
+        "memoryVerse": {
+          "type": "object",
+          "required": ["text", "reference"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "reference": { "type": "string", "minLength": 1 }
+          }
+        },
+        "familyChallenge": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+export interface StoryIndexEntry {
+  /** Story identifier, e.g. "david-and-goliath" */
+  id: string;
+  /** Path of the Story_File relative to /content/stories/ */
+  file: string;
+}
+
+export interface ChoiceOption {
+  id: string;
+  text: string;
+  feedback: string;
+  trustsGod: boolean;
+}
+
+interface SceneBase {
+  id: string;
+  /** Optional short scene title shown as the Scene heading, e.g. "The Shepherd". */
+  title?: string;
+  text: string;
+  illustration: string;
+}
+
+export type SceneDef =
+  | (SceneBase & { type: "narration" })
+  | (SceneBase & { type: "sheep-herding"; sheepCount: number })
+  | (SceneBase & { type: "choice"; prompt: string; options: ChoiceOption[] })
+  | (SceneBase & {
+      type: "stone-collecting";
+      requiredStones: number;
+      distractionCount: number;
+    })
+  | (SceneBase & { type: "sling-aiming" });
+
+export type SceneType = SceneDef["type"];
+
+export interface Reflection {
+  question: string;
+  prayer: string;
+  memoryVerse: { text: string; reference: string };
+  familyChallenge: string;
+}
+
+export interface Story {
+  id: string;
+  title: string;
+  scriptureReference: string;
+  scenes: SceneDef[];
+  reflection: Reflection;
+}
+
+export type LoadResult<T> =
+  | { ok: true; value: T }
+  | { ok: false; fileName: string; invalidField: string; reason: string };
