@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 coverage/
 .vite/
@@ -10,3 +10,8 @@ coverage/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+node_modules
+dist
+*.local
+test-results/
+playwright-report/

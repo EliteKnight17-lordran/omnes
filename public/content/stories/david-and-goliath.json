@@ -1,0 +1,68 @@
+{
+  "id": "david-and-goliath",
+  "title": "David and Goliath",
+  "scriptureReference": "1 Samuel 17",
+  "scenes": [
+    {
+      "type": "sheep-herding",
+      "id": "the-shepherd",
+      "title": "The Shepherd",
+      "text": "David was a young shepherd. He loved his sheep and God took care of him. Some sheep wandered off. Help David bring them back to the flock.",
+      "illustration": "🐑",
+      "sheepCount": 5
+    },
+    {
+      "type": "choice",
+      "id": "the-giant",
+      "title": "The Giant",
+      "text": "A giant named Goliath called out to God's people. Everyone was afraid. David knew God had always helped him, just like when he cared for his sheep.",
+      "illustration": "⛰️",
+      "prompt": "What would you do?",
+      "options": [
+        {
+          "id": "hide",
+          "text": "Hide and wait for someone else",
+          "feedback": "It is okay to feel scared. Many people felt that way. Try another answer and see what David did.",
+          "trustsGod": false
+        },
+        {
+          "id": "alone",
+          "text": "Try to face the giant all alone",
+          "feedback": "That is brave, but David did not face it alone. Try another answer and see who helped him.",
+          "trustsGod": false
+        },
+        {
+          "id": "trust",
+          "text": "Trust God to help me",
+          "feedback": "Yes! David trusted God. God had helped him before, and God would help him again. Well done!",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "stone-collecting",
+      "id": "five-smooth-stones",
+      "title": "Five Smooth Stones",
+      "text": "David did not wear heavy armor. He went to the stream and picked up five smooth stones for his sling. Help David fill his pouch.",
+      "illustration": "🪨",
+      "requiredStones": 5,
+      "distractionCount": 4
+    },
+    {
+      "type": "sling-aiming",
+      "id": "the-sling",
+      "title": "The Sling",
+      "text": "David said, \"The battle is the Lord's.\" He put a stone in his sling and let it fly. God helped David, and Goliath fell down. God's people cheered!",
+      "illustration": "🎯"
+    }
+  ],
+  "reflection": {
+    "question": "What big problem can you ask God to help with?",
+    "prayer": "Dear God, thank you for helping me when I feel small. Help me trust you with my big problems. Amen.",
+    "memoryVerse": {
+      "text": "The battle is the Lord's.",
+      "reference": "1 Samuel 17:47"
+    },
+    "familyChallenge": "At dinner, share one big or scary thing. Then pray together and ask God to help."
+  }
+}

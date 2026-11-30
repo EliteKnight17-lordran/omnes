@@ -7,6 +7,7 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 ## [Unreleased]
 
 ### Added
+- **Bible Story Quest prototype (English only).** A Vite + React + TypeScript game with the David and Goliath story: four mini-games, a reflection screen, localStorage badges, PWA/offline support, and tests. Its README is `README.bible-story-quest.md`. It is not yet translated to Tagalog.
 - **Children's and adult versions in one web app.** Omnes means "all", so the app serves every age.
   Both versions follow the same weekly topic the teacher sets, so parents and children learn the same
   story together. The adult version offers the passage, background, a reflection question, a prayer, and a
