@@ -1,5 +1,6 @@
 import type {
   ChoiceOption,
+  RevealItem,
   LoadResult,
   Reflection,
   SceneDef,
@@ -69,6 +70,11 @@ function parseOption(raw: unknown, path: string): ChoiceOption {
   };
 }
 
+function parseReveal(raw: unknown, path: string): RevealItem {
+  const o = obj(raw, path);
+  return { emoji: str(o, "emoji", path), label: str(o, "label", path) };
+}
+
 function parseScene(raw: unknown, i: number): SceneDef {
   const path = `scenes[${i}]`;
   const o = obj(raw, path);
@@ -111,6 +117,18 @@ function parseScene(raw: unknown, i: number): SceneDef {
     }
     case "sling-aiming":
       return { type, ...base };
+    case "tap-reveal": {
+      const prompt = str(o, "prompt", path);
+      const rawReveals = o.reveals;
+      if (!Array.isArray(rawReveals) || rawReveals.length === 0) {
+        throw new Invalid(`${path}.reveals`, "must be a non-empty array");
+      }
+      const reveals = rawReveals.map((r, j) => parseReveal(r, `${path}.reveals[${j}]`));
+      if (o.dark !== undefined && typeof o.dark !== "boolean") {
+        throw new Invalid(`${path}.dark`, "must be a boolean");
+      }
+      return { type, ...base, prompt, reveals, ...(o.dark === true ? { dark: true } : {}) };
+    }
     default:
       throw new Invalid(`${path}.type`, `unknown scene type "${type}"`);
   }
