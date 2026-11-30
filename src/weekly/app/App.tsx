@@ -11,7 +11,7 @@ import { S } from "../i18n/strings";
 import { href, useRoute, type Route } from "./router";
 import { LangProvider } from "../i18n/lang";
 import { Adult } from "../features/adult/Adult";
-import { Start } from "../features/start/Start";
+import { Landing } from "../../landing/Landing";
 import { loadAudience } from "./audience";
 
 import { getWeek } from "./weeks";
@@ -34,7 +34,7 @@ export function WeeklyApp({ fallback }: { fallback: ReactNode }) {
     const audience = loadAudience();
     return (
       <LangProvider>
-        {audience === "children" ? fallback : audience === "adults" ? <Adult /> : <Start />}
+        {audience === "children" ? fallback : audience === "adults" ? <Adult /> : <Landing />}
       </LangProvider>
     );
   }
@@ -52,7 +52,7 @@ function Routes({ route }: { route: Route }) {
     case "teacher":
       return <Teacher />;
     case "start":
-      return <Start />;
+      return <Landing />;
     case "adult":
       return <Adult weekId={route.weekId} />;
     case "join":

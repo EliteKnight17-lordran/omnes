@@ -8,6 +8,8 @@ export interface StoryPlayerProps {
   story: Story;
   /** Returns the child to the Home_Screen from any Scene (Requirement 2.6). */
   onHome: () => void;
+  /** Back on the first scene. Defaults to onHome. */
+  onLeave?: () => void;
   /** Called when "Next" is activated on the last Scene; show the Reflection_Screen. */
   onFinishScenes: () => void;
 }
@@ -26,7 +28,7 @@ export function previousSceneIndex(current: number): number | null {
  * Shows one Scene at a time (Requirements 2.1-2.7). Scene state lives in React
  * state, so resizing or rotating the device does not reset it (10.3).
  */
-export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps) {
+export function StoryPlayer({ story, onHome, onLeave = onHome, onFinishScenes }: StoryPlayerProps) {
   // Kept in browser history so the phone's Back button steps back one Scene.
   const [storedIndex, setIndex] = useHistoryState<number>('scene', 0, 'merge');
   // Guard against a stale index from history (for example, a story with fewer scenes).
@@ -45,7 +47,7 @@ export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps)
   // Back works like the phone's Back button: it returns to the history entry
   // for the previous Scene. On the first Scene it goes Home.
   function handleBack() {
-    if (previousSceneIndex(index) === null) onHome();
+    if (previousSceneIndex(index) === null) onLeave();
     else window.history.back();
   }
 
@@ -63,7 +65,7 @@ export function StoryPlayer({ story, onHome, onFinishScenes }: StoryPlayerProps)
           Home
         </button>
         <div className="flex flex-col items-center">
-          <p className="m-0 font-serif italic" aria-hidden="true">
+          <p className="m-0 font-semibold text-brand-700" aria-hidden="true">
             {story.title}
           </p>
           <p className="m-0 font-bold" data-testid="scene-progress">
