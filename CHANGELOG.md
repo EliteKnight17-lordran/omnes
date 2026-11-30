@@ -4,6 +4,11 @@ All notable changes to Omnes are recorded here, newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Each entry says **what** changed and **why**, so other teams and AI assistants can follow our decisions.
 
+## "Kumusta ka?" feelings corner
+
+- What: on the kids' home, a child taps Happy, Sad, Scared, Angry or Lonely (English and Tagalog) and gets kind words, a WEB Bible line and a short prayer. Sad, scared and lonely also suggest telling a trusted grown-up. Fixed text only: no chat, no AI, nothing saved.
+- Why: idea 3 from the morning, which was never built.
+
 ## Pick your pet from an egg
 
 - What: kids pick an egg and hatch a sheep, donkey, whale, goat or snake. Each has a short Bible link. "Pick another pet" swaps it and keeps every win and badge. Older saves stay a lamb.
