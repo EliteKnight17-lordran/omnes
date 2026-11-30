@@ -4,6 +4,11 @@ All notable changes to Omnes are recorded here, newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 Each entry says **what** changed and **why**, so other teams and AI assistants can follow our decisions.
 
+## Why the name Omnes
+
+- What: a "Why the name Omnes?" section in the README and a fold-out on the first screen.
+- Why: the user asked to explain the name: Latin "all", from John 17:21, one app for every member of the Church.
+
 ## Testimonies for grown-ups
 
 - What: the Grow tab has a "Testimonies: what God has done" card. Members share an answered prayer or blessing; it shows under the prayer wall. Stored on the phone (omnes.testimonies) until there is a backend; guests still see Grow locked.

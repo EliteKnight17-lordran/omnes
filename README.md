@@ -18,6 +18,25 @@ One name everywhere: **Omnes**, for kids, grown-ups, accessibility users, and th
 > **Status: working demo (30 Nov 2026, 4:30 PM).** Live on Vercel, 150+ unit tests and Playwright e2e
 > tests passing. See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 
+## Why the name "Omnes"?
+
+**Omnes** is Latin for **"all"**. It comes from Jesus' prayer for His Church the night before He died:
+*"Ut omnes unum sint"*, "that they may **all** be one" (John 17:21, in the Latin of the Church's Vulgate).
+
+We chose it for four reasons:
+
+1. **It is for all of God's people.** One app serves children, grown-ups, people with disabilities, and the
+   tech team who helps during live services. Nobody gets a lesser version, and nobody is left at the door.
+2. **It came out of our Lament.** We remembered people who are far away, who cannot travel, or who feel
+   unwelcome. We repented of staying in our own circles. "All" is the answer to both.
+3. **It keeps families together.** A child plays, a parent asks the dinner question, a teacher sees the class
+   grow, and on Sunday they all meet in the same story.
+4. **It honors our Catholic roots.** Latin is the Church's shared language across nations, the way this app
+   hopes to work for any parish, in English or Tagalog.
+
+One name everywhere, for kids, grown-ups, accessibility users, and the tech team, because we are all one in
+Christ.
+
 ## Start here (for developers and AI assistants)
 
 ```bash

@@ -333,6 +333,14 @@ export function Landing() {
         <p className="m-0 mt-1 text-lg font-semibold text-[#5a4a3a]">
           <em>Ut omnes unum sint</em>: that they may all be one. (John 17:21)
         </p>
+        <details className="mt-2 rounded-2xl border-2 border-ink bg-[#fff4dc] px-4 py-2" data-testid="why-omnes">
+          <summary className="cursor-pointer text-lg font-black">Why the name Omnes?</summary>
+          <p className="m-0 mt-2 text-[1rem] font-semibold leading-snug">
+            <strong>Omnes</strong> is Latin for <strong>“all”</strong>. It comes from Jesus’ prayer for His Church:
+            “that they may all be one.” One app for all of God’s people: kids, grown-ups, people with disabilities, and
+            the tech team who serves at church. Nobody is left at the door, and on Sunday we all meet in the same story.
+          </p>
+        </details>
       </div>
 
       {!session ? (
