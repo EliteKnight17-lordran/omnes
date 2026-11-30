@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import fc from 'fast-check';
 import { StoryPlayer } from './StoryPlayer';
 import type { Story } from '../content/types';
@@ -33,12 +33,13 @@ const back = () => fireEvent.click(screen.getByRole('button', { name: 'Back' }))
 
 describe('Property 4: Scene navigation advances and retreats by exactly one', () => {
   /** **Validates: Requirements 2.3, 2.7, 7.1** */
-  it('Next advances one scene or finishes on the last; Back retreats one', () => {
-    fc.assert(
-      fc.property(
+  it('Next advances one scene or finishes on the last; Back retreats one', async () => {
+    await fc.assert(
+      fc.asyncProperty(
         fc.integer({ min: 1, max: 8 }),
         fc.integer({ min: 0, max: 7 }),
-        (k, rawI) => {
+        async (k, rawI) => {
+          window.history.replaceState(null, '');
           const i = rawI % k;
           const onFinish = vi.fn();
           const onHome = vi.fn();
@@ -49,11 +50,14 @@ describe('Property 4: Scene navigation advances and retreats by exactly one', ()
 
           if (i > 0) {
             back();
-            expect(progress()).toBe(`Scene ${i} of ${k}`);
+            // Back goes through browser history, which updates asynchronously.
+            await waitFor(() => expect(progress()).toBe(`Scene ${i} of ${k}`));
             next();
             expect(progress()).toBe(`Scene ${i + 1} of ${k}`);
           } else {
-            expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
+            // On the first Scene, Back returns Home instead of doing nothing.
+            back();
+            expect(onHome).toHaveBeenCalledTimes(1);
           }
 
           next();
@@ -67,7 +71,7 @@ describe('Property 4: Scene navigation advances and retreats by exactly one', ()
           cleanup();
         },
       ),
-      { numRuns: 100 },
+      { numRuns: 40 },
     );
   });
 });

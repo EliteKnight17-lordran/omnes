@@ -46,6 +46,7 @@ describe('StoryPlayer Next button', () => {
         fc.array(fc.constantFrom<'narration' | 'choice'>('narration', 'choice'), { minLength: 1, maxLength: 6 }),
         (kinds) => {
           let finished = 0;
+          window.history.replaceState(null, '');
           const { unmount } = render(
             <StoryPlayer story={makeStory(kinds)} onHome={() => {}} onFinishScenes={() => finished++} />,
           );

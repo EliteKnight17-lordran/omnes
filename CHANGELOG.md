@@ -6,6 +6,11 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+### Fixed
+- **Back button.** The phone's Back button used to leave the app; it now steps back one scene, then
+  to Home. The in-app Back button on the first scene used to do nothing (disabled); it now goes Home,
+  because children read a dead button as broken. Screens and scenes are kept in browser history.
+
 ### Added
 - Live deployment on Vercel at https://omnes-eosin.vercel.app, redeployed on every push to `main`;
   each pull request gets its own preview link. Chosen because Omnes is a static offline web app, and
