@@ -24,7 +24,7 @@ const LEFT: Tile[] = [
   { id: 'journey', icon: 'steps', title: 'My journey', text: 'See the stories you finished and your badges.', color: '#f6d6c8' },
 ];
 const RIGHT: Tile[] = [
-  { id: 'together', icon: 'together', title: 'Play together', text: 'Team up or have a friendly match on one phone.', color: '#d5e6ee' },
+  { id: 'together', icon: 'together', title: 'Sunday school play', text: 'Play with your class at Sunday school. Your teacher starts it.', color: '#d5e6ee' },
   { id: 'games', icon: 'games', title: 'Games', text: 'Herd sheep, spin the sling, make light!', color: '#e6dcf3' },
   { id: 'sunday', icon: 'church', title: 'Get ready for Sunday', text: 'Your class’s week, one short day at a time.', color: '#fbe0ea' },
 ];

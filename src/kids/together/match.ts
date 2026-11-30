@@ -2,7 +2,7 @@ import type { Question } from './questions';
 
 /**
  * Play together on one phone, passed between two players. No names, no chat:
- * players are "Lamb 1" and "Lamb 2". Pure rules, no React.
+ * players are "Team 1" and "Team 2" (class teams in Sunday school). Pure rules, no React.
  *
  * - coop: the team fills the ark together. A wrong answer is a hint and the
  *   same player tries again; a right answer adds one animal. Done at `goal`.

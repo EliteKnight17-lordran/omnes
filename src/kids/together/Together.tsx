@@ -8,20 +8,44 @@ import { Icon, IconBadge } from '../../icons/Icon';
 import { feedPet } from '../pet/pet';
 import { answer, currentQuestion, startMatch, type MatchState, type Mode } from './match';
 
-const PLAYERS = ['Lamb 1', 'Lamb 2'];
+const PLAYERS = ['Team 1', 'Team 2'];
 
-/** Play together on one phone: Team Ark (co-op) or Friendly match (take turns). */
+/**
+ * Sunday school play: the class plays together in Sunday school, on the
+ * teacher's phone or screen. The teacher starts it; at home kids use Games.
+ * Team Ark (co-op) or Friendly match (two class teams take turns).
+ */
 export function Together({ onBack, solo = false }: { onBack: () => void; solo?: boolean }) {
   const reduced = useReducedMotion() ?? false;
   const { play } = useSound();
   const announce = useAnnounce();
   const [state, setState] = useState<MatchState | null>(() => (solo ? startMatch('coop', QUESTIONS.length) : null));
+  const [teacherHere, setTeacherHere] = useState(solo);
+
+  if (!teacherHere) {
+    return (
+      <div className="flex flex-col gap-5">
+        <KidsHeader title="Sunday school play" onBack={onBack} focusKey="together-gate" />
+        <div className="card flex flex-col items-center gap-3 p-6 text-center">
+          <IconBadge name="church" size={40} />
+          <p className="m-0 text-2xl font-black">This game is for Sunday school</p>
+          <p className="m-0 text-lg font-semibold">Play it with your class and your teacher. At home, try Games or Bible Reels!</p>
+          <button type="button" data-testid="teacher-start" className="btn mt-2" onClick={() => setTeacherHere(true)}>
+            Teacher: start the class game
+          </button>
+          <button type="button" className="btn-secondary" onClick={onBack}>
+            Back home
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!state) {
     return (
       <div className="flex flex-col gap-5">
-        <KidsHeader title="Play together" onBack={onBack} focusKey="together" />
-        <p className="m-0 text-lg font-semibold">Pass the phone and take turns. No chat, no strangers: just you and someone next to you.</p>
+        <KidsHeader title="Sunday school play" onBack={onBack} focusKey="together" />
+        <p className="m-0 text-lg font-semibold">Your class plays on one screen. No chat, no strangers: just your class and your teacher.</p>
         {(
           [
             ['coop', 'ark', 'Team Ark', 'Work together! Every right answer brings an animal into the ark.'],

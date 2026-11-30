@@ -45,13 +45,15 @@ test('Grow a Garden: only good soil grows, then water and sun bring a harvest', 
   await expect(page.getByTestId('garden-message')).toContainText('harvest');
 });
 
-test('Play together: Team Ark fills up with right answers', async ({ page }) => {
+test('Sunday school play: the teacher starts it, then a friendly match finishes', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('omnes.audience', 'children');
     sessionStorage.setItem('omnes.bibleOpened', '1');
   });
   await page.goto('/');
   await page.getByTestId('hub-together').tap();
+  await expect(page.getByText('This game is for Sunday school')).toBeVisible();
+  await page.getByTestId('teacher-start').tap();
   await page.getByTestId('mode-match').tap();
   for (let i = 0; i < 8; i++) {
     await page.locator('section.card button').first().tap();
