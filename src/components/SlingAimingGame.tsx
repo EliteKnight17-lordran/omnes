@@ -35,7 +35,7 @@ const MAX_TURN_BOOST = 3;
 const TRAIL = 5;
 
 const HIT_MESSAGE = 'You did it! God helped David, and the giant fell down.';
-const PERFECT_MESSAGE = 'PERFECT throw! God helped David, and the giant fell down.';
+const PERFECT_MESSAGE = 'PERFECT throw! You did it! God helped David, and the giant fell down.';
 const MISS_MESSAGE = 'Nice try! Let go when the stone is at the top, near Goliath.';
 const WIDE_MESSAGE = 'Good try! The golden zone got bigger to help you.';
 const WEAK_MESSAGE = 'Spin the sling all the way around first, then let go!';
@@ -355,7 +355,7 @@ export function SlingAimingGame({ onComplete }: SlingAimingGameProps) {
           <div className="h-3 w-full overflow-hidden rounded-full bg-parchment-dark">
             <div className="h-full rounded-full bg-gold transition-[width] duration-75" style={{ width: `${power * 100}%` }} />
           </div>
-          <p className="m-0 mt-1 text-center text-sm font-black">
+          <p className="m-0 mt-1 text-center text-lg font-black">
             {!spinning ? 'Spin to power up' : power < 1 ? 'Keep spinning…' : turns >= MAX_TURN_BOOST ? 'MAX POWER! Let go at the top!' : 'Faster! Let go at the top!'}
           </p>
         </div>
