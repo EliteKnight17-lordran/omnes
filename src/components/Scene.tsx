@@ -4,6 +4,7 @@ import { Illustration } from './Illustration';
 import { MotionWrapper } from './MotionWrapper';
 import { SlingAimingGame } from './SlingAimingGame';
 import { StoneCollectingGame } from './StoneCollectingGame';
+import { TapRevealGame } from './TapRevealGame';
 import { useFocusHeading } from './useFocusHeading';
 import { SheepHerdingGame } from '../games/SheepHerdingGame';
 
@@ -43,6 +44,15 @@ function Activity({ scene, onComplete }: Pick<SceneProps, 'scene' | 'onComplete'
       );
     case 'sling-aiming':
       return <SlingAimingGame onComplete={() => onComplete()} />;
+    case 'tap-reveal':
+      return (
+        <TapRevealGame
+          prompt={scene.prompt}
+          reveals={scene.reveals}
+          dark={scene.dark}
+          onComplete={() => onComplete()}
+        />
+      );
     default: {
       const unreachable: never = scene;
       return unreachable;

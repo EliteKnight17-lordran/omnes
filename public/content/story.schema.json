@@ -104,6 +104,34 @@
             "text": { "$ref": "#/definitions/sceneText" },
             "illustration": { "type": "string", "minLength": 1 }
           }
+        },
+        {
+          "type": "object",
+          "required": ["type", "id", "text", "illustration", "prompt", "reveals"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "tap-reveal" },
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
+            "text": { "$ref": "#/definitions/sceneText" },
+            "illustration": { "type": "string", "minLength": 1 },
+            "prompt": { "type": "string", "minLength": 1, "description": "Text on the big tap button." },
+            "dark": { "type": "boolean", "description": "Start with a dark play area that lights up on the first tap." },
+            "reveals": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Items revealed one per tap, in order.",
+              "items": {
+                "type": "object",
+                "required": ["emoji", "label"],
+                "additionalProperties": false,
+                "properties": {
+                  "emoji": { "type": "string", "minLength": 1 },
+                  "label": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
         }
       ]
     },

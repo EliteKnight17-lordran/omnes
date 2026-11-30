@@ -29,7 +29,22 @@ export type SceneDef =
       requiredStones: number;
       distractionCount: number;
     })
-  | (SceneBase & { type: "sling-aiming" });
+  | (SceneBase & { type: "sling-aiming" })
+  | (SceneBase & {
+      type: "tap-reveal";
+      /** Short instruction on the tap button, e.g. "Tap to hear God speak". */
+      prompt: string;
+      /** Items revealed one per tap, in order. */
+      reveals: RevealItem[];
+      /** Start with a dark play area (for "Let there be light"). */
+      dark?: boolean;
+    });
+
+export interface RevealItem {
+  emoji: string;
+  /** Spoken and shown when the item appears, e.g. "Light!" */
+  label: string;
+}
 
 export type SceneType = SceneDef["type"];
 

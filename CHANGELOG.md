@@ -12,6 +12,13 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
   because children read a dead button as broken. Screens and scenes are kept in browser history.
 
 ### Added
+- **Creation story (Genesis 1:1-2:3)**, the second story level, after David and Goliath. The child taps to
+  bring each day to life, starting from a dark screen with "Let there be light", and ends with a thank-you
+  prayer choice on the seventh day. Quotes are from the World English Bible (public domain).
+- **New scene type `tap-reveal`**: each tap reveals the next item with its label (read aloud when sound
+  is on). Any story can reuse it, for example building the Belen piece by piece in a Nativity story.
+
+### Added
 - Live deployment on Vercel at https://omnes-eosin.vercel.app, redeployed on every push to `main`;
   each pull request gets its own preview link. Chosen because Omnes is a static offline web app, and
   Vercel functions can later hold the AI key on a server.
