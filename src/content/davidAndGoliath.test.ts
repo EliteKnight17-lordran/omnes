@@ -23,24 +23,45 @@ describe("David and Goliath story file", () => {
     expect(parseStory(raw, fileName).ok).toBe(true);
   });
 
-  it('cites scripture reference "1 Samuel 17"', () => {
-    expect(load().scriptureReference).toBe("1 Samuel 17");
+  it('cites scripture reference "1 Samuel 16-17"', () => {
+    expect(load().scriptureReference).toBe("1 Samuel 16-17");
   });
 
-  it("has four scenes in the required order", () => {
+  it("has seven scenes in story order", () => {
     const scenes = load().scenes;
     expect(scenes.map((s) => s.title)).toEqual([
+      "God Looks at the Heart",
       "The Shepherd",
       "The Giant",
+      "King Saul's Armor",
       "Five Smooth Stones",
       "The Sling",
+      "God's People Cheer",
     ]);
     expect(scenes.map((s) => s.type)).toEqual([
+      "tap-reveal",
       "sheep-herding",
+      "choice",
       "choice",
       "stone-collecting",
       "sling-aiming",
+      "narration",
     ]);
+  });
+
+  it("gives every scene a Bible verse with a reference", () => {
+    for (const scene of load().scenes) {
+      expect(scene.verse?.text, scene.id).toBeTruthy();
+      expect(scene.verse?.reference, scene.id).toMatch(/^(1 Samuel|Psalm) \d+:\d+$/);
+    }
+  });
+
+  it("each choice has exactly one answer that trusts God", () => {
+    for (const scene of load().scenes) {
+      if (scene.type === "choice") {
+        expect(scene.options.filter((o) => o.trustsGod), scene.id).toHaveLength(1);
+      }
+    }
   });
 
   it("uses the required reflection question", () => {
