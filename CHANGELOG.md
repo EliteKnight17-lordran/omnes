@@ -25,6 +25,10 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 - **Reels play like real reels**: tiny story captions then the verse, progress bars, auto-next, tap to pause, double-tap to love. Ten reels.
 
+- **Sing together** (kids hub and the grown-ups' Kids tab): a grown-up leads, kids follow big words with a bouncing dot and simple moves. Original songs only, for copyright.
+- **For all grown-ups**: Watch a message (Victory BGC; add video ids in `public/content/videos.json`), Bible Reels, and a Bible lookup in KJV, ESV, or NLT. ESV/NLT keys live only on the server (`api/bible.ts`, Vercel env vars `ESV_API_KEY`, `NLT_API_KEY`).
+- One name everywhere: **Omnes**.
+
 ### Changed (round 3)
 - **Play together is now Sunday school play**, started by the teacher. At home kids use Games and Reels.
 - Games shelf keeps only lively games (sheep, sling, garden, quiz). Tap-reveal and stone-tapping stay inside the story.
