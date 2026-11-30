@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useFocusHeading } from '../components/useFocusHeading';
 import { useSound } from '../components/Sound';
+import { Icon } from '../icons/Icon';
 
 /**
  * The kids' front door: a closed Bible. "Tap the Bible" makes it glow and open,
@@ -21,7 +22,7 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
     if (opening) return;
     setOpening(true);
     play('success');
-    timer.current = window.setTimeout(onOpen, reduced ? 0 : 1700);
+    timer.current = window.setTimeout(onOpen, reduced ? 0 : 2600);
   };
 
   return (
@@ -70,6 +71,24 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
             <br />
             <span className="not-italic font-sans text-base font-bold">Psalm 119:105</span>
           </span>
+          {/* Pages flipping fast after the cover opens */}
+          {opening &&
+            !reduced &&
+            Array.from({ length: 9 }, (_, i) => (
+              <motion.span
+                key={i}
+                className="absolute inset-y-1 left-0 right-1 rounded-r-xl border-2 border-[#cdbb9a]"
+                style={{
+                  transformOrigin: 'left center',
+                  background:
+                    'repeating-linear-gradient(180deg, #fffaf2 0 14px, #efe3cf 14px 15px)',
+                  boxShadow: 'inset -8px 0 14px rgba(42,33,25,0.10)',
+                }}
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: -172 }}
+                transition={{ duration: 0.55, delay: 0.9 + i * 0.12, ease: [0.4, 0, 0.2, 1] }}
+              />
+            ))}
           {/* Cover, hinged on the left */}
           <motion.span
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-md border-[3px] border-ink text-parchment"
@@ -82,7 +101,9 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
             animate={opening ? { rotateY: -165 } : { rotateY: 0 }}
             transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.35, ease: [0.6, 0.05, 0.3, 1] }}
           >
-            <span className="text-6xl text-gold">✝</span>
+            <span className="text-gold">
+              <Icon name="cross" size={64} strokeWidth={2.5} />
+            </span>
             <span className="text-2xl font-black tracking-wide text-[#ffe7b3]">HOLY BIBLE</span>
             <span className="absolute left-3 top-0 h-full w-1.5 rounded bg-[#5a2b12]" />
           </motion.span>
@@ -94,7 +115,7 @@ export function BibleCover({ onOpen }: { onOpen: () => void }) {
         animate={reduced || opening ? undefined : { opacity: [0.55, 1, 0.55] }}
         transition={{ duration: 1.8, repeat: Infinity }}
       >
-        {opening ? '✨' : '👆 Tap it to begin'}
+        {opening ? '' : 'Tap it to begin'}
       </motion.p>
     </div>
   );

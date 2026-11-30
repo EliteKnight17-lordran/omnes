@@ -17,13 +17,13 @@ export const DAILY_VERSES: { text: string; ref: string }[] = [
 ];
 
 export const ENCOURAGEMENTS = [
-  'You are a child of God! 💛',
-  'Jesus loves you so much! ❤️',
-  'God made you wonderful. 🌟',
-  'You are never alone. God is with you. 🕊️',
-  'God has a good plan for you. 🌈',
-  'You are precious in God’s eyes. 💎',
-  'Jesus is your Good Shepherd. 🐑',
+  'You are a child of God!',
+  'Jesus loves you so much!',
+  'God made you wonderful.',
+  'You are never alone. God is with you.',
+  'God has a good plan for you.',
+  'You are precious in God’s eyes.',
+  'Jesus is your Good Shepherd.',
 ];
 
 /** Same verse all day; a new one tomorrow. */

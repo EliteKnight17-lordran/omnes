@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import type { Story } from '../content/types';
 import type { ProgressRecord } from '../progress/progress';
 import { KidsHeader } from './ui';
+import { Icon } from '../icons/Icon';
 import { LEVELS, encouragementForDay, levelFor } from './daily';
 
 /** My journey: level, finished stories with dates, and what's next. */
@@ -33,8 +34,8 @@ export function Journey({ stories, progress, onBack }: { stories: Story[]; progr
           const badge = progress.badges.find((b) => b.storyId === s.id);
           return (
             <div key={s.id} className="card flex items-center gap-3 p-4">
-              <span aria-hidden="true" className="text-4xl">
-                {badge ? '🏅' : '⬜'}
+              <span className={badge ? 'text-brand-700' : 'text-[#b5a58f]'}>
+                <Icon name={badge ? 'medal' : 'book'} size={36} />
               </span>
               <div className="flex-1">
                 <p className="m-0 text-lg font-black">{s.title}</p>

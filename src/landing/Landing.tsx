@@ -6,20 +6,21 @@ import { continueAsGuest, loadSession, login, logout, register, type Session } f
 import { isGateAnswer, makeGateQuestion } from './gate';
 import { useFocusHeading } from '../components/useFocusHeading';
 import { Sparkles } from '../kids/Sparkles';
+import { Icon, IconBadge, type IconName } from '../icons/Icon';
 
 type Section = 'kids' | 'adults' | 'access' | 'tech';
 
-const SECTIONS: { id: Section; emoji: string; title: string; text: string; color: string; tab?: string }[] = [
-  { id: 'kids', emoji: '🧒', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
-  { id: 'adults', emoji: '🧑', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
-  { id: 'access', emoji: '♿', title: 'Accessibility', text: 'Captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'access' },
-  { id: 'tech', emoji: '🎛️', title: 'Tech team', text: 'Live captions and cues for Sunday service', color: '#e6dcf3', tab: 'live' },
+const SECTIONS: { id: Section; icon: IconName; title: string; text: string; color: string; tab?: string }[] = [
+  { id: 'kids', icon: 'child', title: 'Kids', text: 'Bible stories, games, and play together', color: '#ffe3a3' },
+  { id: 'adults', icon: 'adult', title: 'Adults', text: 'Verse of the week, devotional, grow with a mentor', color: '#d9ead0', tab: 'today' },
+  { id: 'access', icon: 'access', title: 'Accessibility', text: 'Live captions, big text, easy-read, calm mode', color: '#d5e6ee', tab: 'today' },
+  { id: 'tech', icon: 'tech', title: 'Tech team', text: 'Run live captions and cues on Sunday', color: '#e6dcf3', tab: 'live' },
 ];
 
 /** Opens the grown-ups' app (Kasama design) on the right tab. Guests get the locked version. */
-function openGrownUps(tab: string, session: Session | null) {
+function openGrownUps(tab: string, who: Section, session: Session | null) {
   const guest = !session || session.guest ? '&guest=1' : '';
-  window.location.href = `/kasama.html?tab=${tab}${guest}`;
+  window.location.href = `/kasama.html?tab=${tab}&who=${who}${guest}`;
 }
 
 function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
@@ -103,7 +104,7 @@ function AuthCard({ onDone }: { onDone: (s: Session) => void }) {
           onDone(loadSession()!);
         }}
       >
-        <span aria-hidden="true">👋</span> Continue as guest
+        Continue as guest
       </button>
     </section>
   );
@@ -130,7 +131,7 @@ function GrownUpGate({ onPass, onCancel }: { onPass: () => void; onCancel: () =>
         animate={{ scale: 1, y: 0 }}
       >
         <h2 id="gate-title" ref={ref} className="m-0 text-2xl font-black">
-          Grown-ups only 🔐
+          Grown-ups only
         </h2>
         <p className="m-0 text-lg">
           Please ask a grown-up. What is <strong>{q.a} × {q.b}</strong>?
@@ -185,7 +186,8 @@ export function Landing() {
       <Sparkles count={10} />
       <header className="flex items-center justify-between gap-2">
         <span className="text-2xl font-black">
-          <span aria-hidden="true">✝ </span>Omnes
+          <Icon name="cross" size={24} className="mr-1 inline align-[-3px]" />
+          Omnes
         </span>
         {session && (
           <button
@@ -233,14 +235,13 @@ export function Landing() {
                 whileHover={reduced ? undefined : { y: -4 }}
                 whileTap={reduced ? undefined : { scale: 0.95, y: 3 }}
               >
-                <span aria-hidden="true" className="text-5xl leading-none">
-                  {s.emoji}
-                </span>
+                <IconBadge name={s.icon} />
                 <span className="break-words text-xl font-black sm:text-2xl">{s.title}</span>
                 <span className="text-[1rem] font-semibold leading-snug">{s.text}</span>
                 {s.id !== 'kids' && (
                   <span className="mt-auto text-[1rem] font-bold">
-                    <span aria-hidden="true">🔐 </span>Grown-ups
+                    <Icon name="lock" size={18} className="mr-1 inline" />
+                    Grown-ups
                   </span>
                 )}
               </motion.button>
@@ -262,7 +263,7 @@ export function Landing() {
             onPass={() => {
               const s = SECTIONS.find((x) => x.id === gateFor)!;
               setGateFor(null);
-              openGrownUps(s.tab!, session);
+              openGrownUps(s.tab!, s.id === "adults" ? "adults" : s.id, session);
             }}
           />
         )}
