@@ -5,8 +5,10 @@
 **Omnes** is a phone-first Bible adventure for Filipino children, built for the local Catholic Church at the
 FaithTech Metro Manila Hackathon 2026 ("redemptive technology").
 
-A child scans QR codes placed around the church, plays a short quest from this Sunday's Gospel, and then
-finishes it **at home with Nanay or Tatay**. The game is never the goal. A conversation about Jesus is.
+It is **purely software**. A Sunday school teacher enters the week's topic (for example, Noah's Ark), and
+Omnes turns it into short, playful activities a child does Monday to Saturday to prepare for Sunday. Each
+day ends with a question to talk over **with Nanay or Tatay**. The game is never the goal. A conversation
+about Jesus is.
 
 The kids' game is called **Munting Pastol** ("Little Shepherd"). Omnes is the project name.
 
@@ -39,7 +41,7 @@ children find and understand God, and in God's faithfulness: the Good Shepherd s
 
 | Idea | How it lives in Omnes |
 | --- | --- |
-| Gamified discipleship | The core: QR stations, Bible quest, mini-games, home mission, village to grow |
+| Gamified discipleship | The core: the teacher's topic becomes a 6-day path of discoveries, mini-games, and dinner questions |
 | Everyone can take part | Every story is read aloud and captioned, big text, high contrast, works offline after first load |
 | Comfort in Scripture | "Kumusta ka?" corner: a child picks a feeling, hears a comfort line and one verse, and is sent to a trusted adult |
 
@@ -78,11 +80,11 @@ Example week, Noah's Ark (Genesis 6 to 9):
 | Huwebes | The rain and the long wait | We know baha and typhoons; we pray for families who lost homes |
 | Biyernes | Find the dove with the olive branch | Hope after hard times |
 | Sabado | The rainbow: God keeps His promises | A promise someone kept for you |
-| Linggo | Sunday school; scan the class QR for the week's badge | Tell your teacher what you learned |
+| Linggo | Sunday school; the teacher marks the class done and the week's badge appears | Tell your teacher what you learned |
 
 **Many children in one class:** a *Class mode* for the catechist on one phone or TV, with teams,
 raise-your-hand questions, and act-it-out moments, so children without phones join fully. Families without a
-smartphone get a **printable 6-day card** with the same questions.
+smartphone can share one family phone, or the teacher runs the same days in Class mode on Sunday.
 
 **Keeping attention, the healthy way:** short sessions, a friendly guide character (a little lamb), a daily
 sticker, and a week map that fills up toward Sunday. Missing a day is never punished.
@@ -161,20 +163,20 @@ omnes/
 
 ---
 
-## How a quest works
+## How it works (planned)
 
-A quest is a JSON file in `apps/game/src/content/quests/`. Station QR codes link to:
+1. **Teacher enters a topic.** On the teacher page, they type the week's Sunday school topic and passage
+   (for example, "Noah's Ark, Genesis 6 to 9") and get a class link and short code.
+2. **Omnes drafts a 6-day path.** Each day has a mystery question, a short discovery read aloud, one
+   mini-game, a link to daily life, and a dinner question. Drafts can come from a template or an AI helper.
+3. **Teacher reviews and publishes.** Nothing reaches a child until the teacher approves it.
+4. **Children join with the class link or code.** No account, no name. Progress stays on the device.
+5. **Monday to Saturday** the child plays one day at a time; **Sunday** the teacher marks the class done.
 
-```
-/q/<questId>/<stationId>        e.g. /q/lost-sheep/listen
-```
-
-Each station is one step: `story` (picture panels read aloud), `find` (tap the hidden thing), or `order`
-(put the story in order). After the last station the child gets a badge and a **home mission** that a
-parent confirms with a 4-digit family PIN.
-
-To add a quest, copy `lost-sheep.json`, change the content, and run `npm run test`. The validator tells you
-exactly which field is wrong. (A step-by-step guide, `docs/adding-a-quest.md`, will be added with the engine.)
+A week is stored as a JSON file (`apps/game/src/content/weeks/`). Day activity types: `story` (picture
+panels read aloud), `find` (tap the hidden thing), `order` (put the story in order), `quiz` (gentle choices,
+no fail state). To add a week by hand, copy `noahs-ark.json`, change the content, and run `npm run test`;
+the validator tells you exactly which field is wrong. (A step-by-step guide, `docs/adding-a-quest.md`, will be added with the engine.)
 
 Scripture text must be **public domain** (for example, the World English Bible). Do not paste copyrighted
 translations.
@@ -197,10 +199,10 @@ Several teams at this hackathon use AI tools on GitHub. To keep the history read
 
 ## Roadmap
 
-- Liturgical calendar: season colors and the quest that matches this Sunday's Gospel
-- Seasonal quests: Advent wreath, Simbang Gabi (Dec 16-24), Stations of the Cross for kids
+- Liturgical calendar: season colors and a suggested topic that matches this Sunday's Gospel
+- Seasonal weeks: Advent wreath, Simbang Gabi (Dec 16-24), Stations of the Cross for kids
 - Filipino saints' badges (San Lorenzo Ruiz, San Pedro Calungsod)
-- Catechist page: pick the week's quest, print the QR station sheet
+- Shared library of reviewed weeks so teachers can reuse each other's paths
 - Filipino Sign Language video for each story panel, recorded and verified with the Deaf community
 - Offline install (PWA)
 - **Sursum Corda**: live captions and described materials for the Mass, sharing this codebase (`apps/worship`)

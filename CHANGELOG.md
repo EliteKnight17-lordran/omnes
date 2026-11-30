@@ -6,6 +6,21 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Changed
+- **Purely software; no physical stations.** The teacher enters the week's Sunday school topic, and Omnes
+  turns it into a gamified Monday-to-Saturday path that prepares children for Sunday. This replaces the
+  earlier QR/NFC church-station quests (see 0.1.0), which needed printing and setup; only 4 of 12 survey
+  respondents said yes to even a 5-minute QR setup.
+- Sunday badge now comes from the teacher marking the class done, not from scanning a QR code.
+- Families without a smartphone share one family phone or take part through Class mode on Sunday,
+  instead of a printed card.
+
+### Added
+- README "How it works": teacher enters topic, Omnes drafts a 6-day path, teacher reviews and publishes,
+  children join by class link or code with no account.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added
