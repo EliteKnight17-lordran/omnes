@@ -1,0 +1,119 @@
+{
+  "id": "creation",
+  "title": "God Made Everything",
+  "scriptureReference": "Genesis 1:1-2:3",
+  "scenes": [
+    {
+      "type": "tap-reveal",
+      "id": "let-there-be-light",
+      "title": "Let There Be Light",
+      "text": "\"In the beginning, God created the heavens and the earth.\" Everything was dark and empty. Then God said, \"Let there be light,\" and there was light. (Genesis 1:1-5)",
+      "illustration": "🌑",
+      "prompt": "Tap to hear God speak",
+      "dark": true,
+      "reveals": [
+        { "emoji": "✨", "label": "Light!" },
+        { "emoji": "☀️", "label": "Day" },
+        { "emoji": "🌙", "label": "Night" }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "sky-and-sea",
+      "title": "The Sky and the Sea",
+      "text": "On the second day, God made the sky above and the waters below. (Genesis 1:6-8)",
+      "illustration": "☁️",
+      "prompt": "Tap to lift the sky",
+      "reveals": [
+        { "emoji": "☁️", "label": "Sky" },
+        { "emoji": "🌊", "label": "Sea" }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "land-and-plants",
+      "title": "Land and Plants",
+      "text": "On the third day, God gathered the waters so dry land appeared. Then God made plants and trees grow. And God saw that it was good. (Genesis 1:9-13)",
+      "illustration": "🌳",
+      "prompt": "Tap to make things grow",
+      "reveals": [
+        { "emoji": "⛰️", "label": "Land" },
+        { "emoji": "🌳", "label": "Trees" },
+        { "emoji": "🌾", "label": "Rice" },
+        { "emoji": "🌺", "label": "Flowers" }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "sun-moon-stars",
+      "title": "Sun, Moon, and Stars",
+      "text": "On the fourth day, God made the sun to light the day, the moon for the night, and the stars too. (Genesis 1:14-19)",
+      "illustration": "⭐",
+      "prompt": "Tap to light the sky",
+      "reveals": [
+        { "emoji": "☀️", "label": "Sun" },
+        { "emoji": "🌙", "label": "Moon" },
+        { "emoji": "⭐", "label": "Stars" }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "fish-and-birds",
+      "title": "Fish and Birds",
+      "text": "On the fifth day, God filled the seas with fish and the sky with birds. And God saw that it was good. (Genesis 1:20-23)",
+      "illustration": "🐟",
+      "prompt": "Tap to fill the sea and sky",
+      "reveals": [
+        { "emoji": "🐟", "label": "Fish" },
+        { "emoji": "🐬", "label": "Dolphin" },
+        { "emoji": "🐦", "label": "Bird" },
+        { "emoji": "🦅", "label": "Eagle" }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "animals-and-people",
+      "title": "Animals and People",
+      "text": "On the sixth day, God made the animals. Then \"God created man in his own image.\" God made people, and God made you! (Genesis 1:24-31)",
+      "illustration": "🐃",
+      "prompt": "Tap to fill the land",
+      "reveals": [
+        { "emoji": "🐃", "label": "Carabao" },
+        { "emoji": "🐐", "label": "Goat" },
+        { "emoji": "🐈", "label": "Cat" },
+        { "emoji": "🧒", "label": "You!" }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "day-of-rest",
+      "title": "A Day of Rest",
+      "text": "God looked at everything He made, and it was very good. On the seventh day, God rested and made that day holy. (Genesis 1:31-2:3)",
+      "illustration": "💛",
+      "prompt": "What would you like to say to God?",
+      "options": [
+        {
+          "id": "thanks",
+          "text": "Thank You, God, for making everything!",
+          "feedback": "Yes! Everything good comes from God. Thank You, God!",
+          "trustsGod": true
+        },
+        {
+          "id": "nothing",
+          "text": "Nothing, I am busy",
+          "feedback": "God made you and loves you. Try another answer and say something to Him.",
+          "trustsGod": false
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "question": "What is your favorite thing that God made?",
+    "prayer": "Dear God, thank You for the light, the sky, the trees, the animals, and for making me. Help me take care of Your world. Amen.",
+    "memoryVerse": {
+      "text": "God saw everything that he had made, and, behold, it was very good.",
+      "reference": "Genesis 1:31"
+    },
+    "familyChallenge": "At dinner, each person names one thing God made that they are thankful for. Then say thank You to God together."
+  }
+}

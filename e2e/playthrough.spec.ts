@@ -18,7 +18,7 @@ async function activate(page: Page, target: Locator, input: Input) {
 async function playthrough(page: Page, input: Input) {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Bible Story Quest' })).toBeVisible();
-  await expect(page.getByTestId('story-card')).toHaveCount(1);
+  await expect(page.getByTestId('story-card')).toHaveCount(2);
   await expect(page.getByTestId('story-badge')).toHaveCount(0);
 
   await activate(page, page.getByRole('button', { name: 'Start Adventure' }), input);

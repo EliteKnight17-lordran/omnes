@@ -65,7 +65,7 @@ test('axe finds no violations on any screen, and checks run with no external req
   });
 
   await page.goto('/');
-  await expect(page.getByTestId('story-card')).toHaveCount(1);
+  await expect(page.getByTestId('story-card')).toHaveCount(2);
   await expectNoViolations(page);
 
   await page.getByRole('button', { name: 'Start Adventure' }).click();
@@ -121,7 +121,7 @@ test('illustrations expose alt text or are hidden from assistive technology', as
 
 test('keyboard focus is visible on interactive elements', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('story-card')).toHaveCount(1);
+  await expect(page.getByTestId('story-card')).toHaveCount(2);
   const seen = new Set<string>();
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Tab');
