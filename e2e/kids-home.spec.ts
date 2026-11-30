@@ -8,7 +8,7 @@ test('opening, then guest picks Kids, taps the Bible, and reaches the open-book 
   await page.goto('/');
   // The opening: a black screen, tap, "Let there be light", then the front door.
   await page.getByTestId('intro').tap();
-  await expect(page.getByTestId('intro')).toContainText('Let there be light');
+  await expect(page.getByTestId('intro')).toContainText('LIGHT!');
   await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 6000 });
   await expect(page.getByRole('heading', { name: 'Welcome!' })).toBeVisible();
   await page.getByTestId('guest').tap();
