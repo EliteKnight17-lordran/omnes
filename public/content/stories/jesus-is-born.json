@@ -1,0 +1,72 @@
+{
+  "id": "jesus-is-born",
+  "title": "Jesus Is Born",
+  "scriptureReference": "Luke 2:1-20",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "no-room",
+      "title": "No Room",
+      "text": "Mary and Joseph traveled to Bethlehem. There was no room for them in the guest room. (Luke 2:1-7)",
+      "illustration": "🌟",
+      "prompt": "Where was baby Jesus laid?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "In a big palace",
+          "feedback": "Jesus came in a humble way. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "In a manger, where animals eat",
+          "feedback": "Yes! The King of kings was laid in a manger.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "shepherds",
+      "title": "Good News for Shepherds",
+      "text": "Shepherds were watching their sheep at night. Swipe to see who came! (Luke 2:8-14)",
+      "illustration": "🐑",
+      "prompt": "Tap the night sky",
+      "reveals": [
+        {
+          "emoji": "👼",
+          "label": "An angel!"
+        },
+        {
+          "emoji": "✨",
+          "label": "God's glory shines"
+        },
+        {
+          "emoji": "📣",
+          "label": "Good news of great joy"
+        },
+        {
+          "emoji": "🎶",
+          "label": "Many angels sing"
+        }
+      ],
+      "doneMessage": "A Savior is born!"
+    },
+    {
+      "type": "narration",
+      "id": "visit-jesus",
+      "title": "The Shepherds Visit",
+      "text": "The shepherds hurried and found baby Jesus. Then they told everyone and praised God. (Luke 2:15-20)",
+      "illustration": "👶"
+    }
+  ],
+  "reflection": {
+    "question": "Who can you tell the good news about Jesus?",
+    "prayer": "Dear God, thank You for sending Jesus to be our Savior. Amen.",
+    "memoryVerse": {
+      "text": "For there is born to you today, in David's city, a Savior, who is Christ the Lord.",
+      "reference": "Luke 2:11"
+    },
+    "familyChallenge": "Tell one person the good news that Jesus came for everyone."
+  }
+}

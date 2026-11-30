@@ -1,0 +1,98 @@
+{
+  "id": "noahs-ark",
+  "title": "Noah's Ark",
+  "scriptureReference": "Genesis 6-9",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "noah-obeys",
+      "title": "Noah Listens to God",
+      "text": "People had stopped loving God, but Noah walked with God. God told Noah to build a big boat called an ark. (Genesis 6)",
+      "illustration": "🔨",
+      "prompt": "What should Noah do?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Laugh and say no",
+          "feedback": "God loves us when we listen. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Build the ark, just like God said",
+          "feedback": "Yes! Noah did everything God told him to do.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "two-by-two",
+      "title": "Two by Two",
+      "text": "God sent the animals to Noah, two by two, to keep them safe in the ark. Swipe to bring each pair in! (Genesis 7)",
+      "illustration": "🚢",
+      "prompt": "Tap to open the ark door",
+      "reveals": [
+        {
+          "emoji": "🦁",
+          "label": "Lions"
+        },
+        {
+          "emoji": "🐘",
+          "label": "Elephants"
+        },
+        {
+          "emoji": "🦒",
+          "label": "Giraffes"
+        },
+        {
+          "emoji": "🐑",
+          "label": "Sheep"
+        },
+        {
+          "emoji": "🕊️",
+          "label": "Doves"
+        }
+      ],
+      "doneMessage": "Everyone is safe inside the ark!"
+    },
+    {
+      "type": "choice",
+      "id": "the-rain",
+      "title": "The Big Rain",
+      "text": "It rained for forty days and forty nights. The water covered everything, but God kept Noah's family and the animals safe. (Genesis 7)",
+      "illustration": "🌧️",
+      "prompt": "How did Noah feel safe?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "God was taking care of them",
+          "feedback": "Yes! God remembered Noah and kept them safe.",
+          "trustsGod": true
+        },
+        {
+          "id": "o1",
+          "text": "The boat was big, so God was not needed",
+          "feedback": "The ark was God's idea! Try another answer.",
+          "trustsGod": false
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "id": "rainbow",
+      "title": "The Rainbow Promise",
+      "text": "The water went down, and everyone came out of the ark. God put a rainbow in the sky as a promise. (Genesis 8-9)",
+      "illustration": "🌈"
+    }
+  ],
+  "reflection": {
+    "question": "What promise of God makes you happy?",
+    "prayer": "Dear God, thank You for keeping Your promises. Help me listen to You like Noah. Amen.",
+    "memoryVerse": {
+      "text": "I set my rainbow in the cloud, and it will be a sign of a covenant between me and the earth.",
+      "reference": "Genesis 9:13"
+    },
+    "familyChallenge": "Look for something colorful today. Each time you see it, remember God keeps His promises."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "he-is-risen",
+  "title": "Jesus Is Alive!",
+  "scriptureReference": "Matthew 27-28",
+  "scenes": [
+    {
+      "type": "narration",
+      "id": "the-cross",
+      "title": "Jesus Gave His Life",
+      "text": "Jesus loves us so much that He died on the cross for our sins. His friends were very sad and put Him in a tomb. (Matthew 27:50-60)",
+      "illustration": "✝️"
+    },
+    {
+      "type": "tap-reveal",
+      "id": "empty-tomb",
+      "title": "The Empty Tomb",
+      "text": "On Sunday morning, women came to the tomb. Swipe to see what they found! (Matthew 28:1-6)",
+      "illustration": "🌅",
+      "prompt": "Tap to roll away the stone",
+      "reveals": [
+        {
+          "emoji": "🪨",
+          "label": "The stone is rolled away"
+        },
+        {
+          "emoji": "👼",
+          "label": "An angel sits on it"
+        },
+        {
+          "emoji": "🕳️",
+          "label": "The tomb is empty"
+        },
+        {
+          "emoji": "🎉",
+          "label": "Jesus is risen!"
+        }
+      ],
+      "doneMessage": "He is not here, for He has risen!"
+    },
+    {
+      "type": "choice",
+      "id": "go-tell",
+      "title": "Go and Tell",
+      "text": "The women ran with joy to tell Jesus' friends. Then they met Jesus Himself! (Matthew 28:8-10)",
+      "illustration": "🏃",
+      "prompt": "What would you do with this good news?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Keep it a secret",
+          "feedback": "Good news is for sharing! Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Tell everyone Jesus is alive!",
+          "feedback": "Yes! Jesus is alive, and He is with us always.",
+          "trustsGod": true
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "question": "Why is Jesus being alive good news for you?",
+    "prayer": "Dear Jesus, thank You for dying for me and rising again. You are alive! Amen.",
+    "memoryVerse": {
+      "text": "He is not here, for he has risen, just like he said.",
+      "reference": "Matthew 28:6"
+    },
+    "familyChallenge": "On Sunday, greet your family with: Jesus is alive!"
+  }
+}

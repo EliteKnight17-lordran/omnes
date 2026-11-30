@@ -1,0 +1,72 @@
+{
+  "id": "daniel-lions",
+  "title": "Daniel and the Lions",
+  "scriptureReference": "Daniel 6",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "daniel-prays",
+      "title": "Daniel Prays",
+      "text": "Daniel loved God and prayed three times every day. Some jealous men made a new rule: pray only to the king! (Daniel 6:6-10)",
+      "illustration": "🙏",
+      "prompt": "What did Daniel do?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Stop praying so no one gets angry",
+          "feedback": "Daniel kept praying. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Keep praying to God, just like always",
+          "feedback": "Yes! Daniel kept praying to God, even when it was hard.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "lions-den",
+      "title": "The Lions' Den",
+      "text": "The king had to put Daniel in a den of lions. Swipe to see what God did! (Daniel 6:16-22)",
+      "illustration": "🦁",
+      "prompt": "Tap to look into the den",
+      "reveals": [
+        {
+          "emoji": "🦁",
+          "label": "Hungry lions"
+        },
+        {
+          "emoji": "👼",
+          "label": "God's angel"
+        },
+        {
+          "emoji": "🤐",
+          "label": "The lions' mouths are shut"
+        },
+        {
+          "emoji": "😊",
+          "label": "Daniel is safe!"
+        }
+      ],
+      "doneMessage": "God shut the lions' mouths!"
+    },
+    {
+      "type": "narration",
+      "id": "king-praises",
+      "title": "The King Praises God",
+      "text": "In the morning, the king ran to the den. Daniel was not hurt at all! The king told everyone to honor Daniel's God. (Daniel 6:19-27)",
+      "illustration": "👑"
+    }
+  ],
+  "reflection": {
+    "question": "When can you talk to God this week?",
+    "prayer": "Dear God, help me pray to You every day, like Daniel. Amen.",
+    "memoryVerse": {
+      "text": "My God has sent his angel, and has shut the lions' mouths, and they have not hurt me.",
+      "reference": "Daniel 6:22"
+    },
+    "familyChallenge": "Pick three times tomorrow, like Daniel, to say a short prayer together."
+  }
+}

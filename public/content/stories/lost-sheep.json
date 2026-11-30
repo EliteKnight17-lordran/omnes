@@ -1,0 +1,53 @@
+{
+  "id": "lost-sheep",
+  "title": "The Lost Sheep",
+  "scriptureReference": "Luke 15:1-7",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "one-missing",
+      "title": "One Is Missing",
+      "text": "Jesus told a story. A shepherd had one hundred sheep. One day, one sheep was lost! (Luke 15:3-4)",
+      "illustration": "🐑",
+      "prompt": "What did the shepherd do?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Stay with the 99 and forget the lost one",
+          "feedback": "Every sheep matters to the shepherd. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Go and look for the lost sheep",
+          "feedback": "Yes! The shepherd looked until he found it.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "sheep-herding",
+      "id": "bring-them-home",
+      "title": "Bring Them Home",
+      "text": "Help the shepherd bring the wandering sheep back to the sheepfold!",
+      "illustration": "🐑",
+      "sheepCount": 5
+    },
+    {
+      "type": "narration",
+      "id": "rejoice",
+      "title": "Rejoice with Me!",
+      "text": "The shepherd carried the sheep home on his shoulders and had a party. Jesus said heaven is happy like that when one person comes back to God. (Luke 15:5-7)",
+      "illustration": "🎉"
+    }
+  ],
+  "reflection": {
+    "question": "How does it feel to know Jesus always looks for you?",
+    "prayer": "Dear Jesus, thank You for being my Good Shepherd. Thank You for never giving up on me. Amen.",
+    "memoryVerse": {
+      "text": "Rejoice with me, for I have found my sheep which was lost!",
+      "reference": "Luke 15:6"
+    },
+    "familyChallenge": "Play hide and seek. When someone is found, say: Jesus always finds us!"
+  }
+}

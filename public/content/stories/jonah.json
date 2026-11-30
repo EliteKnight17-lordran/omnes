@@ -1,0 +1,72 @@
+{
+  "id": "jonah",
+  "title": "Jonah and the Big Fish",
+  "scriptureReference": "Jonah 1-3",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "jonah-runs",
+      "title": "Jonah Runs Away",
+      "text": "God asked Jonah to go to the city of Nineveh. But Jonah got on a boat going the other way! (Jonah 1:1-3)",
+      "illustration": "⛵",
+      "prompt": "What should Jonah have done?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Go where God asked him to go",
+          "feedback": "Yes! It is best to obey God, even when it is hard.",
+          "trustsGod": true
+        },
+        {
+          "id": "o1",
+          "text": "Hide on a boat",
+          "feedback": "Jonah tried that, and a big storm came! Try another answer.",
+          "trustsGod": false
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "big-fish",
+      "title": "The Big Fish",
+      "text": "A big storm came. Jonah went into the sea, and God sent a big fish to swallow him. Swipe to see what happened next! (Jonah 1:15-2:10)",
+      "illustration": "🐋",
+      "prompt": "Tap to dive into the sea",
+      "reveals": [
+        {
+          "emoji": "🌊",
+          "label": "Into the sea"
+        },
+        {
+          "emoji": "🐋",
+          "label": "A big fish!"
+        },
+        {
+          "emoji": "🙏",
+          "label": "Jonah prays inside"
+        },
+        {
+          "emoji": "🏖️",
+          "label": "Out on dry land"
+        }
+      ],
+      "doneMessage": "God gave Jonah a second chance!"
+    },
+    {
+      "type": "narration",
+      "id": "nineveh",
+      "title": "Jonah Obeys",
+      "text": "This time Jonah went to Nineveh. The people said sorry to God, and God forgave them. (Jonah 3)",
+      "illustration": "🏙️"
+    }
+  ],
+  "reflection": {
+    "question": "Is there something God wants you to do, even if it is hard?",
+    "prayer": "Dear God, thank You for second chances. Help me obey You. Amen.",
+    "memoryVerse": {
+      "text": "Salvation belongs to the LORD.",
+      "reference": "Jonah 2:9"
+    },
+    "familyChallenge": "Say sorry to someone today, and forgive someone too."
+  }
+}

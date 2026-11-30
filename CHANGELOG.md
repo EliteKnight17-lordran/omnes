@@ -18,12 +18,18 @@ Each entry says **what** changed and **why**, so other teams and AI assistants c
 - **Grown-ups' app roles**: adults pick teacher, parent, pastor, or disciple. Live only for Accessibility and Tech team; Kids tab only for parents and teachers; Grow for all members; Access is now **Me**, with only what that person needs.
 - **Accounts say grown-up or child** (no birthday saved). Grown-ups skip the times-table question; child accounts can't open grown-up sections.
 
+- **Ten Bible stories** (eight new: Noah, Red Sea, Daniel, Jonah, Jesus Is Born, Lost Sheep, Feeding the 5000, Jesus Is Alive).
+- **Swipe to reveal**: reveal scenes (like Genesis) start as a black screen with white words. Tap for light, then swipe to reveal each thing.
+- **Grown-ups' dark mode** in warm browns, with a light/dark switch in the header.
+- **Voice on by default** for Reels and reveal scenes (young readers need to hear it); sound effects and music stay off until turned on.
+
 ### Changed (round 3)
 - **Play together is now Sunday school play**, started by the teacher. At home kids use Games and Reels.
 - Games shelf keeps only lively games (sheep, sling, garden, quiz). Tap-reveal and stone-tapping stay inside the story.
 - App is called **Omnes** in the tab and when installed on a phone (was "Bible Story Quest").
 
 ### Fixed (round 3)
+- "Share with buddy" on the verse card was white text on white.
 - Passing the grown-up question went back home: the service worker served the kids' app for `/kasama.html?tab=…`. It is now excluded from the fallback.
 
 ### Added
