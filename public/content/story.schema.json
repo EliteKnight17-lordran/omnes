@@ -17,6 +17,16 @@
     "reflection": { "$ref": "#/definitions/reflection" }
   },
   "definitions": {
+    "verse": {
+      "type": "object",
+      "description": "A Bible verse shown on a scroll under the scene text. Public-domain translations only.",
+      "required": ["text", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string", "minLength": 1 }
+      }
+    },
     "sceneText": {
       "type": "string",
       "minLength": 1,
@@ -45,7 +55,8 @@
             "id": { "type": "string", "minLength": 1 },
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
-            "illustration": { "type": "string", "minLength": 1, "description": "An emoji character or a path to an SVG file." }
+            "illustration": { "type": "string", "minLength": 1, "description": "An emoji character or a path to an SVG file." },
+            "verse": { "$ref": "#/definitions/verse" }
           }
         },
         {
@@ -58,6 +69,7 @@
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
             "illustration": { "type": "string", "minLength": 1 },
+            "verse": { "$ref": "#/definitions/verse" },
             "sheepCount": { "type": "integer", "minimum": 1 }
           }
         },
@@ -71,6 +83,7 @@
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
             "illustration": { "type": "string", "minLength": 1 },
+            "verse": { "$ref": "#/definitions/verse" },
             "prompt": { "type": "string", "minLength": 1 },
             "options": {
               "type": "array",
@@ -89,6 +102,7 @@
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
             "illustration": { "type": "string", "minLength": 1 },
+            "verse": { "$ref": "#/definitions/verse" },
             "requiredStones": { "type": "integer", "minimum": 1 },
             "distractionCount": { "type": "integer", "minimum": 0 }
           }
@@ -102,7 +116,8 @@
             "id": { "type": "string", "minLength": 1 },
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
-            "illustration": { "type": "string", "minLength": 1 }
+            "illustration": { "type": "string", "minLength": 1 },
+            "verse": { "$ref": "#/definitions/verse" }
           }
         },
         {
@@ -115,8 +130,10 @@
             "title": { "type": "string", "minLength": 1, "description": "Optional scene title shown as the heading." },
             "text": { "$ref": "#/definitions/sceneText" },
             "illustration": { "type": "string", "minLength": 1 },
+            "verse": { "$ref": "#/definitions/verse" },
             "prompt": { "type": "string", "minLength": 1, "description": "Text on the big tap button." },
             "dark": { "type": "boolean", "description": "Start with a dark play area that lights up on the first tap." },
+            "doneMessage": { "type": "string", "minLength": 1, "description": "Shown when everything is revealed." },
             "reveals": {
               "type": "array",
               "minItems": 1,

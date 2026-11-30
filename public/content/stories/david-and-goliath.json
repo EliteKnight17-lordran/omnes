@@ -1,21 +1,44 @@
 {
   "id": "david-and-goliath",
   "title": "David and Goliath",
-  "scriptureReference": "1 Samuel 17",
+  "scriptureReference": "1 Samuel 16-17",
   "scenes": [
+    {
+      "type": "tap-reveal",
+      "id": "god-looks-at-the-heart",
+      "title": "God Looks at the Heart",
+      "text": "God sent Samuel to Jesse's house to choose the next king. Jesse's big, strong sons came first. But God was looking for something else. Tap to meet each son.",
+      "illustration": "🏠",
+      "prompt": "Tap to meet the next son",
+      "doneMessage": "God chose David, the youngest, a shepherd boy!",
+      "reveals": [
+        { "emoji": "🧔🏽", "label": "Eliab: not this one" },
+        { "emoji": "👨🏽", "label": "Abinadab: not this one" },
+        { "emoji": "👱🏽", "label": "Shammah: not this one" },
+        { "emoji": "🧒🏽", "label": "David: this is the one!" }
+      ],
+      "verse": {
+        "text": "Man looks at the outward appearance, but the LORD looks at the heart.",
+        "reference": "1 Samuel 16:7"
+      }
+    },
     {
       "type": "sheep-herding",
       "id": "the-shepherd",
       "title": "The Shepherd",
-      "text": "David was a young shepherd. He loved his sheep and God took care of him. Some sheep wandered off. Help David bring them back to the flock.",
+      "text": "David was a young shepherd. He loved his sheep, and God took care of him. The sheep keep wandering off! Help David bring them back to the sheepfold.",
       "illustration": "🐑",
-      "sheepCount": 5
+      "sheepCount": 5,
+      "verse": {
+        "text": "The LORD is my shepherd: I shall lack nothing.",
+        "reference": "Psalm 23:1"
+      }
     },
     {
       "type": "choice",
       "id": "the-giant",
       "title": "The Giant",
-      "text": "A giant named Goliath called out to God's people. Everyone was afraid. David knew God had always helped him, just like when he cared for his sheep.",
+      "text": "A giant named Goliath shouted at God's people. Everyone was afraid. David remembered how God had saved him from a lion and a bear.",
       "illustration": "⛰️",
       "prompt": "What would you do?",
       "options": [
@@ -37,30 +60,85 @@
           "feedback": "Yes! David trusted God. God had helped him before, and God would help him again. Well done!",
           "trustsGod": true
         }
-      ]
+      ],
+      "verse": {
+        "text": "The LORD who delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me.",
+        "reference": "1 Samuel 17:37"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "sauls-armor",
+      "title": "King Saul's Armor",
+      "text": "King Saul gave David his own armor, a heavy helmet, and a big sword. David tried to walk, but everything was too heavy!",
+      "illustration": "🛡️",
+      "prompt": "What should David take?",
+      "options": [
+        {
+          "id": "armor",
+          "text": "The king's heavy armor",
+          "feedback": "Clank, clank! The armor is too heavy for David to walk. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "sword",
+          "text": "A big sword",
+          "feedback": "David had never used a sword before. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "sling",
+          "text": "His staff, his sling, and God's help",
+          "feedback": "Yes! David went as the shepherd God made him, trusting God to be with him.",
+          "trustsGod": true
+        }
+      ],
+      "verse": {
+        "text": "I can't go with these, for I haven't tested them.",
+        "reference": "1 Samuel 17:39"
+      }
     },
     {
       "type": "stone-collecting",
       "id": "five-smooth-stones",
       "title": "Five Smooth Stones",
-      "text": "David did not wear heavy armor. He went to the stream and picked up five smooth stones for his sling. Help David fill his pouch.",
+      "text": "David went down to the stream and picked up five smooth stones for his sling. Help David fill his shepherd's bag.",
       "illustration": "🪨",
       "requiredStones": 5,
-      "distractionCount": 4
+      "distractionCount": 4,
+      "verse": {
+        "text": "He took his staff in his hand, and chose for himself five smooth stones out of the brook.",
+        "reference": "1 Samuel 17:40"
+      }
     },
     {
       "type": "sling-aiming",
       "id": "the-sling",
       "title": "The Sling",
-      "text": "David said, \"The battle is the Lord's.\" He put a stone in his sling and let it fly. God helped David, and Goliath fell down. God's people cheered!",
-      "illustration": "🎯"
+      "text": "David said, \"The battle is the LORD's!\" Spin David's sling around and around with your finger. Let go when the stone is at the top!",
+      "illustration": "🎯",
+      "verse": {
+        "text": "I come to you in the name of the LORD of Armies.",
+        "reference": "1 Samuel 17:45"
+      }
+    },
+    {
+      "type": "narration",
+      "id": "gods-people-cheer",
+      "title": "God's People Cheer",
+      "text": "Goliath fell down, and God's people shouted for joy! David did not win because he was big. God helped him because David trusted God.",
+      "illustration": "🎉",
+      "verse": {
+        "text": "When I am afraid, I will put my trust in you.",
+        "reference": "Psalm 56:3"
+      }
     }
   ],
   "reflection": {
     "question": "What big problem can you ask God to help with?",
     "prayer": "Dear God, thank you for helping me when I feel small. Help me trust you with my big problems. Amen.",
     "memoryVerse": {
-      "text": "The battle is the Lord's.",
+      "text": "The battle is the LORD's.",
       "reference": "1 Samuel 17:47"
     },
     "familyChallenge": "At dinner, share one big or scary thing. Then pray together and ask God to help."

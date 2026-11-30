@@ -47,10 +47,10 @@ export function ReflectionScreen({
           <p>{prayer}</p>
         </div>
 
-        <figure data-testid="reflection-verse" className="rounded-card bg-sky-soft p-4">
+        <figure data-testid="reflection-verse" className="verse-scroll m-0">
           <figcaption className="text-lg font-bold">Memory verse</figcaption>
-          <blockquote className="m-0">
-            <p>{memoryVerse.text}</p>
+          <blockquote className="m-0 font-serif text-xl italic">
+            <p className="my-2 before:content-['“'] after:content-['”']">{memoryVerse.text}</p>
           </blockquote>
           <p className="font-bold">{memoryVerse.reference}</p>
         </figure>

@@ -6,6 +6,7 @@ import { SlingAimingGame } from './SlingAimingGame';
 import { StoneCollectingGame } from './StoneCollectingGame';
 import { TapRevealGame } from './TapRevealGame';
 import { useFocusHeading } from './useFocusHeading';
+import { VerseScroll } from './VerseScroll';
 import { SheepHerdingGame } from '../games/SheepHerdingGame';
 
 export interface SceneProps {
@@ -50,6 +51,7 @@ function Activity({ scene, onComplete }: Pick<SceneProps, 'scene' | 'onComplete'
           prompt={scene.prompt}
           reveals={scene.reveals}
           dark={scene.dark}
+          doneMessage={scene.doneMessage}
           onComplete={() => onComplete()}
         />
       );
@@ -72,6 +74,7 @@ export function Scene({ scene, index, onComplete }: SceneProps) {
       </h2>
       <Illustration illustration={scene.illustration} alt={heading} />
       <p className="m-0 text-lg">{scene.text}</p>
+      {scene.verse && <VerseScroll verse={scene.verse} />}
       <Activity scene={scene} onComplete={onComplete} />
     </MotionWrapper>
   );

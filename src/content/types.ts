@@ -18,6 +18,14 @@ interface SceneBase {
   title?: string;
   text: string;
   illustration: string;
+  /** Optional Bible verse shown on a scroll under the text (public-domain translation). */
+  verse?: Verse;
+}
+
+export interface Verse {
+  text: string;
+  /** e.g. "1 Samuel 17:40" */
+  reference: string;
 }
 
 export type SceneDef =
@@ -38,6 +46,8 @@ export type SceneDef =
       reveals: RevealItem[];
       /** Start with a dark play area (for "Let there be light"). */
       dark?: boolean;
+      /** Shown when everything is revealed. Defaults to "And God saw that it was good!" */
+      doneMessage?: string;
     });
 
 export interface RevealItem {

@@ -11,11 +11,13 @@ export interface TapRevealGameProps {
   reveals: RevealItem[];
   /** Start with a dark play area that lights up on the first tap. */
   dark?: boolean;
+  /** Shown and read aloud when every item is revealed. */
+  doneMessage?: string;
   /** Called once when every item is revealed. */
   onComplete: (message: string) => void;
 }
 
-const DONE_MESSAGE = 'And God saw that it was good!';
+const DEFAULT_DONE_MESSAGE = 'And God saw that it was good!';
 
 /** Read a short line aloud when sound is on. Fails silently where speech is unavailable. */
 function speak(text: string) {
@@ -33,7 +35,13 @@ function speak(text: string) {
  * (for Creation, "Let there be light", then the sky, the land, and so on).
  * Works with tap, click, and Enter/Space because it is one real button.
  */
-export function TapRevealGame({ prompt, reveals, dark = false, onComplete }: TapRevealGameProps) {
+export function TapRevealGame({
+  prompt,
+  reveals,
+  dark = false,
+  doneMessage = DEFAULT_DONE_MESSAGE,
+  onComplete,
+}: TapRevealGameProps) {
   const announce = useAnnounce();
   const { play, soundOn } = useSound();
   const [state, setState] = useState(() => startReveal(reveals.length));
@@ -46,12 +54,12 @@ export function TapRevealGame({ prompt, reveals, dark = false, onComplete }: Tap
   useEffect(() => {
     if (complete && !completedRef.current) {
       completedRef.current = true;
-      announce(DONE_MESSAGE);
+      announce(doneMessage);
       play('success');
-      if (soundOn) speak(DONE_MESSAGE);
-      onComplete(DONE_MESSAGE);
+      if (soundOn) speak(doneMessage);
+      onComplete(doneMessage);
     }
-  }, [complete, announce, play, soundOn, onComplete]);
+  }, [complete, announce, play, soundOn, onComplete, doneMessage]);
 
   const tap = () => {
     if (complete) return;
@@ -67,7 +75,7 @@ export function TapRevealGame({ prompt, reveals, dark = false, onComplete }: Tap
     <div className="flex flex-col gap-3" data-testid="reveal-game">
       <div
         className={`play-area flex min-h-40 flex-wrap items-center justify-center gap-4 rounded-3xl p-4 transition-colors duration-700 ${
-          isDark ? 'bg-stone-900' : 'bg-sky-soft'
+          isDark ? 'bg-stone-900' : 'scroll-card'
         }`}
         role="group"
         aria-label={isDark ? 'Darkness. Nothing has been made yet.' : 'What God has made so far'}
@@ -94,7 +102,7 @@ export function TapRevealGame({ prompt, reveals, dark = false, onComplete }: Tap
       </button>
 
       <p className="min-h-8 text-center text-lg" data-testid="reveal-progress">
-        {complete ? DONE_MESSAGE : `${state.revealed} of ${state.total}`}
+        {complete ? doneMessage : `${state.revealed} of ${state.total}`}
       </p>
     </div>
   );

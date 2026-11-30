@@ -150,60 +150,73 @@ describe('ChoicePrompt input modalities (Req 4.6, 4.7, 11.1)', () => {
   });
 });
 
-describe('SlingAimingGame Space-only throw (Req 6.2, 6.6, 11.1)', () => {
-  /** Drive the aim indicator to a fixed position via a controllable rAF. */
-  function stubAim(position: number) {
+describe('SlingAimingGame spin and throw (Req 6.2, 6.6, 11.1)', () => {
+  /** Auto-spin: every animation frame reports the same time, `ms` after the press. */
+  function stubClock(ms: number) {
     vi.spyOn(performance, 'now').mockReturnValue(0);
-    // aimAt(t) = t / 1.4 for t in [0, 1.4]
-    const ms = position * 1.4 * 1000;
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
       return window.setTimeout(() => cb(ms), 0) as unknown as number;
     });
     vi.stubGlobal('cancelAnimationFrame', (id: number) => window.clearTimeout(id));
   }
 
-  it('throws with Space on the play area, with no pointer or drag', async () => {
-    vi.useFakeTimers();
-    stubAim(0.05); // miss
-    const onComplete = vi.fn();
-    render(<SlingAimingGame onComplete={onComplete} />);
+  async function spinFor() {
     await act(async () => {
       vi.advanceTimersByTime(10);
     });
+  }
+
+  it('Space spins, then Space lets go; a throw off target misses and can be tried again', async () => {
+    vi.useFakeTimers();
+    const onComplete = vi.fn();
+    render(<SlingAimingGame onComplete={onComplete} />);
     const area = screen.getByTestId('sling-game');
+    stubClock(2000);
+    fireEvent.keyDown(area, { key: ' ', code: 'Space' });
+    await spinFor(); // 1.25 turns from the bottom: the stone is at the side
     fireEvent.keyDown(area, { key: ' ', code: 'Space' });
     expect(onComplete).not.toHaveBeenCalled();
     expect(screen.getByTestId('sling-message')).toHaveTextContent(/Nice try/);
     // misses never block further throws
-    fireEvent.keyDown(area, { key: ' ', code: 'Space' });
-    expect(screen.getByTestId('sling-message')).toHaveTextContent(/Nice try/);
+    expect(screen.getByRole('button', { name: 'Spin the sling' })).toBeEnabled();
     vi.useRealTimers();
   });
 
-  it('a Space throw on target completes the scene; click does the same', async () => {
+  it('letting go at the top, after a full spin, completes the scene', async () => {
     vi.useFakeTimers();
-    stubAim(0.5);
     const onComplete = vi.fn();
     render(<SlingAimingGame onComplete={onComplete} />);
-    await act(async () => {
-      vi.advanceTimersByTime(10);
-    });
-    fireEvent.keyDown(screen.getByTestId('sling-game'), { key: ' ', code: 'Space' });
+    stubClock(2400);
+    fireEvent.click(screen.getByRole('button', { name: 'Spin the sling' }));
+    await spinFor(); // 1.5 turns from the bottom: the stone is at the top
+    expect(screen.getByTestId('sling-game')).toHaveAttribute('data-on-target', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Throw the stone' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('goliath')).toHaveAttribute('data-fallen', 'true');
     vi.useRealTimers();
   });
 
-  it('the Throw button (click/tap) triggers the same throw', async () => {
-    vi.useFakeTimers();
-    stubAim(0.5);
+  it('a finger circling David and letting go at the top throws at Goliath', () => {
     const onComplete = vi.fn();
     render(<SlingAimingGame onComplete={onComplete} />);
-    await act(async () => {
-      vi.advanceTimersByTime(10);
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Throw the stone' }));
+    const area = screen.getByTestId('sling-game');
+    // jsdom puts David's hand at (0, 0). Start below him and circle 1.5 turns.
+    fireEvent.pointerDown(area, { clientX: 0, clientY: 50, pointerId: 1, button: 0 });
+    for (let i = 1; i <= 54; i++) {
+      const a = Math.PI / 2 + (i * 3 * Math.PI) / 54;
+      fireEvent.pointerMove(area, { clientX: Math.cos(a) * 50, clientY: Math.sin(a) * 50, pointerId: 1 });
+    }
+    fireEvent.pointerUp(area, { clientX: 0, clientY: -50, pointerId: 1 });
     expect(onComplete).toHaveBeenCalledTimes(1);
-    vi.useRealTimers();
+  });
+
+  it('letting go without a full spin asks the child to spin first', () => {
+    const onComplete = vi.fn();
+    render(<SlingAimingGame onComplete={onComplete} />);
+    const area = screen.getByTestId('sling-game');
+    fireEvent.pointerDown(area, { clientX: 0, clientY: -50, pointerId: 1, button: 0 });
+    fireEvent.pointerUp(area, { clientX: 0, clientY: -50, pointerId: 1 });
+    expect(onComplete).not.toHaveBeenCalled();
+    expect(screen.getByTestId('sling-message')).toHaveTextContent(/Spin the sling all the way around/);
   });
 });
