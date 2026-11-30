@@ -25,7 +25,7 @@ test('grown-up sections ask a grown-up question first', async ({ page }) => {
   const text = (await dialog.textContent()) ?? '';
   const [, a, b] = text.match(/(\d+) × (\d+)/)!;
   await dialog.getByRole('button', { name: String(Number(a) * Number(b)), exact: true }).tap();
-  await expect(page).toHaveURL(/kasama\.html\?tab=today&guest=1/);
+  await expect(page).toHaveURL(/kasama\.html\?tab=today&who=adults&guest=1/);
   await page.getByRole('button', { name: /Grow|Lago/ }).tap();
   await expect(page.getByText('Grow is for members')).toBeVisible();
 });
@@ -57,4 +57,21 @@ test('Play together: Team Ark fills up with right answers', async ({ page }) => 
     await page.locator('section.card button').first().tap();
   }
   await expect(page.getByText('Great game!')).toBeVisible();
+});
+
+test('a parent sees their child’s progress in the Kids tab; Me holds their role', async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'bible-story-quest:progress',
+      JSON.stringify({ version: 1, badges: [{ storyId: 'david-and-goliath', completedAt: '2026-11-30' }], soundOn: false }),
+    ),
+  );
+  await page.goto('/kasama.html?tab=today&who=adults');
+  await expect(page.locator('nav')).toContainText('Me');
+  await expect(page.locator('nav')).not.toContainText('Live');
+  await page.locator('nav button[data-t="access"]').tap();
+  await page.getByRole('radio', { name: /Parent/ }).tap();
+  await page.locator('nav button[data-t="kids"]').tap();
+  await expect(page.getByText('Your child on this phone')).toBeVisible();
+  await expect(page.getByText('David and Goliath', { exact: false }).first()).toBeVisible();
 });
