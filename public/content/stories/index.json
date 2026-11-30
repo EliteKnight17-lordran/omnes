@@ -1,4 +1,12 @@
 [
-  { "id": "david-and-goliath", "file": "david-and-goliath.json" },
-  { "id": "creation", "file": "creation.json" }
+  {"id": "david-and-goliath", "file": "david-and-goliath.json"},
+  {"id": "creation", "file": "creation.json"},
+  {"id": "noahs-ark", "file": "noahs-ark.json"},
+  {"id": "red-sea", "file": "red-sea.json"},
+  {"id": "daniel-lions", "file": "daniel-lions.json"},
+  {"id": "jonah", "file": "jonah.json"},
+  {"id": "jesus-is-born", "file": "jesus-is-born.json"},
+  {"id": "lost-sheep", "file": "lost-sheep.json"},
+  {"id": "feeding-5000", "file": "feeding-5000.json"},
+  {"id": "he-is-risen", "file": "he-is-risen.json"}
 ]

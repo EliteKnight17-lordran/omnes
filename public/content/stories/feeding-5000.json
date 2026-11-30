@@ -1,0 +1,72 @@
+{
+  "id": "feeding-5000",
+  "title": "Jesus Feeds Everyone",
+  "scriptureReference": "John 6:1-14",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "hungry-crowd",
+      "title": "A Hungry Crowd",
+      "text": "A huge crowd followed Jesus. They were hungry, and there was no food to buy. A boy had five loaves and two fish. (John 6:5-9)",
+      "illustration": "🧺",
+      "prompt": "What did the boy do?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Keep the food for himself",
+          "feedback": "Sharing is how God's blessing grows! Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Give his food to Jesus",
+          "feedback": "Yes! The boy gave what he had to Jesus.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "jesus-gives-thanks",
+      "title": "Jesus Gives Thanks",
+      "text": "Jesus thanked God for the food and shared it. Swipe to see it grow! (John 6:11-13)",
+      "illustration": "🍞",
+      "prompt": "Tap to give thanks",
+      "reveals": [
+        {
+          "emoji": "🍞",
+          "label": "Five loaves"
+        },
+        {
+          "emoji": "🐟",
+          "label": "Two fish"
+        },
+        {
+          "emoji": "👨‍👩‍👧‍👦",
+          "label": "Five thousand people eat"
+        },
+        {
+          "emoji": "🧺",
+          "label": "Twelve baskets left over!"
+        }
+      ],
+      "doneMessage": "Jesus did a miracle with a small gift!"
+    },
+    {
+      "type": "narration",
+      "id": "bread-of-life",
+      "title": "The Bread of Life",
+      "text": "Everyone ate until they were full. Later Jesus said He is the Bread of Life: He gives us what we need most. (John 6:35)",
+      "illustration": "❤️"
+    }
+  ],
+  "reflection": {
+    "question": "What small thing can you give to Jesus to share?",
+    "prayer": "Dear Jesus, thank You for giving us everything we need. Help me share. Amen.",
+    "memoryVerse": {
+      "text": "I am the bread of life. Whoever comes to me will not be hungry, and whoever believes in me will never be thirsty.",
+      "reference": "John 6:35"
+    },
+    "familyChallenge": "Share a snack with your family or a friend this week."
+  }
+}

@@ -9,7 +9,7 @@ import { DAVID_SCENES, activate, expect, solveScene, test, type Input, gotoExplo
 async function playthrough(page: Page, input: Input) {
   await gotoExplore(page);
   await expect(page.getByRole('heading', { name: 'Explore the Bible' })).toBeVisible();
-  await expect(page.getByTestId('story-card')).toHaveCount(2);
+  await expect(page.getByTestId('story-card')).toHaveCount(10);
   await expect(page.getByTestId('story-badge')).toHaveCount(0);
 
   await activate(page, page.getByRole('button', { name: 'Start Adventure' }), input);

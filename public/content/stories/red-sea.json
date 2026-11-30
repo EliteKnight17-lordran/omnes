@@ -1,0 +1,72 @@
+{
+  "id": "red-sea",
+  "title": "Moses and the Red Sea",
+  "scriptureReference": "Exodus 14",
+  "scenes": [
+    {
+      "type": "choice",
+      "id": "trapped",
+      "title": "Stuck at the Sea",
+      "text": "God's people left Egypt with Moses. But the king's army chased them, and the big sea was in front of them! (Exodus 14:5-10)",
+      "illustration": "🌊",
+      "prompt": "What did Moses tell the people?",
+      "options": [
+        {
+          "id": "o0",
+          "text": "Run away!",
+          "feedback": "The people were scared. Try another answer.",
+          "trustsGod": false
+        },
+        {
+          "id": "o1",
+          "text": "Do not be afraid. God will fight for you!",
+          "feedback": "Yes! Moses trusted God to save them.",
+          "trustsGod": true
+        }
+      ]
+    },
+    {
+      "type": "tap-reveal",
+      "id": "sea-opens",
+      "title": "The Sea Opens",
+      "text": "Moses held out his hand. God sent a strong wind, and the sea opened up with a dry path in the middle! Swipe to see what happened. (Exodus 14:21-22)",
+      "illustration": "🌬️",
+      "prompt": "Tap to stretch out your hand",
+      "reveals": [
+        {
+          "emoji": "💨",
+          "label": "A strong wind"
+        },
+        {
+          "emoji": "🌊",
+          "label": "Walls of water"
+        },
+        {
+          "emoji": "🛤️",
+          "label": "A dry path"
+        },
+        {
+          "emoji": "👣",
+          "label": "God's people walk across"
+        }
+      ],
+      "doneMessage": "God made a way where there was no way!"
+    },
+    {
+      "type": "narration",
+      "id": "safe",
+      "title": "Safe on the Other Side",
+      "text": "All of God's people walked safely to the other side. They sang a happy song to thank God. (Exodus 14:29-15:1)",
+      "illustration": "🎶"
+    }
+  ],
+  "reflection": {
+    "question": "When do you feel scared? How can God help you?",
+    "prayer": "Dear God, when I am scared, help me remember You are with me. Amen.",
+    "memoryVerse": {
+      "text": "The LORD will fight for you, and you shall be still.",
+      "reference": "Exodus 14:14"
+    },
+    "familyChallenge": "Sing a song of thanks to God together after dinner."
+  }
+}

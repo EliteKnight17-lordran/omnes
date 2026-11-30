@@ -100,10 +100,10 @@ export function HomeScreen({ index, stories, progress, loading = false, onOpenSt
         <h2 className="m-0 text-xl font-black">Coming soon</h2>
         <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
           {[
-            ["Noah's Ark", 'Genesis 6-9'],
-            ['Moses and the Red Sea', 'Exodus 14'],
-            ['Jonah', 'Jonah 1-3'],
-            ['The Lost Sheep', 'Luke 15'],
+            ['Joseph and His Brothers', 'Genesis 37-45'],
+            ['Ruth and Naomi', 'Ruth 1-4'],
+            ['Zacchaeus', 'Luke 19'],
+            ['The Good Samaritan', 'Luke 10'],
           ].map(([t, r]) => (
             <li key={t} className="rounded-2xl border-2 border-dashed border-[#8a7a66] p-3 font-bold text-[#4a3b2c]">
               <Icon name="book" size={22} className="mr-1 inline align-[-4px]" />
