@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "id": "noahs-ark",
+  "audience": "children",
+  "topic": {
+    "tl": "Ang Arka ni Noe",
+    "en": "Noah's Ark"
+  },
+  "passage": "Genesis 6-9",
+  "verse": {
+    "ref": "Genesis 9:13",
+    "text": {
+      "tl": "Inilalagay ko ang aking bahaghari sa mga ulap, at ito ang magiging tanda ng aking tipan sa daigdig.",
+      "en": "I set my rainbow in the cloud, and it will be a sign of a covenant between me and the earth."
+    }
+  },
+  "badge": {
+    "picture": "🌈",
+    "name": {
+      "tl": "Tagapag-ingat ng Pangako",
+      "en": "Promise Keeper"
+    }
+  },
+  "adult": {
+    "background": {
+      "tl": "Ang kuwento ni Noe ay nasa Genesis 6 hanggang 9. Nakita ng Diyos na lumaganap ang karahasan sa daigdig, ngunit si Noe ay matuwid at lumakad kasama ng Diyos. Sa pamamagitan niya at ng kanyang pamilya, iniligtas ng Diyos ang buhay sa lupa at gumawa Siya ng tipan na hindi na muling lilipulin ng baha ang daigdig. Ang bahaghari ang tanda ng pangakong iyon.",
+      "en": "Noah's story is in Genesis 6 to 9. God saw violence spread across the earth, but Noah was righteous and walked with God. Through Noah and his family, God saved life on earth and made a covenant never again to destroy the earth by flood. The rainbow is the sign of that promise."
+    },
+    "reflection": {
+      "tl": "Sumunod si Noe kahit hindi pa niya nakikita ang ulan. Saan ka hinihingan ng Diyos na magtiwala ngayong linggo, kahit hindi mo pa nakikita ang buong larawan?",
+      "en": "Noah obeyed before he saw any rain. Where is God asking you to trust Him this week, before you can see the whole picture?"
+    },
+    "prayer": {
+      "tl": "Panginoon, salamat sa Iyong mga pangakong hindi nagbabago. Tulungan Mo kaming sumunod sa Iyo gaya ni Noe, at maging tahanan ang aming pamilya kung saan ligtas ang bawat isa. Alalahanin Mo ang mga pamilyang tinamaan ng baha at bagyo. Sa pangalan ni Hesus. Amen.",
+      "en": "Lord, thank You for promises that never change. Help us obey You as Noah did, and make our family a home where everyone is safe. Remember the families hit by floods and typhoons. In Jesus' name. Amen."
+    }
+  },
+  "sundayCode": "1913",
+  "approvedBy": "Omnes team (demo week, for catechist review)",
+  "days": [
+    {
+      "id": "mon",
+      "title": {
+        "tl": "Gaano kalaki ang arka?",
+        "en": "How big was the ark?"
+      },
+      "mystery": {
+        "tl": "Sa tingin mo, gaano kalaki ang arka ni Noe? Kasinlaki ba ng bahay? Ng simbahan?",
+        "en": "How big do you think Noah's ark was? As big as a house? A church?"
+      },
+      "sticker": "🚢",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "👴🙏",
+              "text": {
+                "tl": "Si Noe ay isang mabuting tao na nakikinig sa Diyos.",
+                "en": "Noah was a good man who listened to God."
+              }
+            },
+            {
+              "picture": "🪵🔨",
+              "text": {
+                "tl": "Sinabi ng Diyos: \"Gumawa ka ng isang malaking arka na yari sa kahoy.\"",
+                "en": "God said: \"Build a big ark out of wood.\""
+              }
+            },
+            {
+              "picture": "🚐🚐🚐🚐🚐",
+              "text": {
+                "tl": "Napakahaba nito! Kasinghaba ng mga dalawampung jeep na magkakasunod.",
+                "en": "It was very long! As long as about twenty jeepneys in a row."
+              }
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": {
+            "tl": "Gaano kahaba ang arka?",
+            "en": "How long was the ark?"
+          },
+          "choices": [
+            {
+              "text": {
+                "tl": "Kasinghaba ng isang jeep",
+                "en": "As long as one jeepney"
+              },
+              "correct": false
+            },
+            {
+              "text": {
+                "tl": "Kasinghaba ng mga dalawampung jeep",
+                "en": "As long as about twenty jeepneys"
+              },
+              "correct": true
+            },
+            {
+              "text": {
+                "tl": "Kasinlaki ng isang bangka",
+                "en": "As big as a small boat"
+              },
+              "correct": false
+            }
+          ],
+          "hint": {
+            "tl": "Tingnan ulit ang mga jeep sa kuwento!",
+            "en": "Look at the jeepneys in the story again!"
+          },
+          "explain": {
+            "tl": "Tama! Halos limang basketball court ang haba nito.",
+            "en": "Yes! It was almost five basketball courts long."
+          }
+        }
+      ],
+      "life": {
+        "tl": "Malaki ang gawain ni Noe, pero ginawa niya ito nang paunti-unti. Ang malalaking gawain mo sa paaralan ay kaya rin nang paunti-unti.",
+        "en": "Noah's job was huge, but he did it step by step. Your big tasks at school can be done step by step too."
+      },
+      "dinner": {
+        "tl": "Ano ang isang malaking gawain na kaya nating gawin nang paunti-unti bilang pamilya?",
+        "en": "What is one big job our family can do step by step together?"
+      }
+    },
+    {
+      "id": "tue",
+      "title": {
+        "tl": "Dalawa-dalawa",
+        "en": "Two by two"
+      },
+      "mystery": {
+        "tl": "Ilang hayop kaya ang sumakay sa arka?",
+        "en": "How many animals do you think got on the ark?"
+      },
+      "sticker": "🦒",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "🦁🦁",
+              "text": {
+                "tl": "Sinabi ng Diyos kay Noe na isakay ang mga hayop, tig-dalawa, lalaki at babae.",
+                "en": "God told Noah to bring the animals in, two of each, male and female."
+              }
+            },
+            {
+              "picture": "🐘🐘🦒🦒",
+              "text": {
+                "tl": "Malalaki at maliliit, pumasok silang lahat sa arka.",
+                "en": "Big ones and small ones, they all went into the ark."
+              }
+            },
+            {
+              "picture": "🌾🪣",
+              "text": {
+                "tl": "Nagdala rin si Noe ng pagkain para sa kanila. Inalagaan niya ang mga nilikha ng Diyos.",
+                "en": "Noah also brought food for them. He took care of God's creatures."
+              }
+            }
+          ]
+        },
+        {
+          "type": "find",
+          "prompt": {
+            "tl": "Hanapin ang kapares ng giraffe!",
+            "en": "Find the giraffe's partner!"
+          },
+          "target": "🦒",
+          "others": [
+            "🐘",
+            "🦁",
+            "🐑",
+            "🐢",
+            "🐇",
+            "🦓"
+          ],
+          "hint": {
+            "tl": "Hanapin ang may mahabang leeg.",
+            "en": "Look for the long neck."
+          }
+        }
+      ],
+      "life": {
+        "tl": "Inalagaan ni Noe ang mga hayop. Tayo rin, inaalagaan natin ang ating alaga at ang kalikasan na nilikha ng Diyos.",
+        "en": "Noah cared for the animals. We also care for our pets and for the world God made."
+      },
+      "dinner": {
+        "tl": "Paano natin maaalagaan ang isang nilikha ng Diyos bukas? Isang halaman, alaga, o kapitbahay?",
+        "en": "How can we care for one of God's creatures tomorrow? A plant, a pet, or a neighbor?"
+      }
+    },
+    {
+      "id": "wed",
+      "title": {
+        "tl": "Sumunod si Noe",
+        "en": "Noah obeyed"
+      },
+      "mystery": {
+        "tl": "Ano ang gagawin mo kung pinagtatawanan ka habang gumagawa ng tama?",
+        "en": "What would you do if people laughed at you for doing the right thing?"
+      },
+      "sticker": "💪",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "🏜️🚢",
+              "text": {
+                "tl": "Gumawa si Noe ng arka sa tuyong lupa, malayo sa dagat.",
+                "en": "Noah built the ark on dry land, far from the sea."
+              }
+            },
+            {
+              "picture": "👥",
+              "text": {
+                "tl": "Maaaring nagtaka ang mga tao kung bakit siya gumagawa ng barko roon.",
+                "en": "People may have wondered why he was building a boat there."
+              }
+            },
+            {
+              "picture": "👴❤️",
+              "text": {
+                "tl": "Pero ginawa ni Noe ang lahat ng iniutos ng Diyos.",
+                "en": "But Noah did everything God commanded him."
+              }
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": {
+            "tl": "Ano ang ginawa ni Noe?",
+            "en": "What did Noah do?"
+          },
+          "choices": [
+            {
+              "text": {
+                "tl": "Tumigil siya sa paggawa",
+                "en": "He stopped building"
+              },
+              "correct": false
+            },
+            {
+              "text": {
+                "tl": "Sinunod niya ang Diyos",
+                "en": "He obeyed God"
+              },
+              "correct": true
+            }
+          ],
+          "hint": {
+            "tl": "Pakinggan ang huling bahagi ng kuwento.",
+            "en": "Listen to the last part of the story."
+          },
+          "explain": {
+            "tl": "Tama! Ginawa ni Noe ang lahat ng iniutos ng Diyos (Genesis 6:22).",
+            "en": "Yes! Noah did everything God commanded him (Genesis 6:22)."
+          }
+        }
+      ],
+      "life": {
+        "tl": "Minsan mahirap gawin ang tama kapag tinutukso ka sa paaralan. Kasama mo ang Diyos, gaya ni Noe.",
+        "en": "Sometimes it is hard to do right when you are teased at school. God is with you, like He was with Noah."
+      },
+      "dinner": {
+        "tl": "Nanay o Tatay, kailan kayo gumawa ng tama kahit mahirap?",
+        "en": "Nanay or Tatay, when did you do the right thing even when it was hard?"
+      }
+    },
+    {
+      "id": "thu",
+      "title": {
+        "tl": "Ang ulan at ang mahabang paghihintay",
+        "en": "The rain and the long wait"
+      },
+      "mystery": {
+        "tl": "Ilang araw at gabi kaya umulan?",
+        "en": "How many days and nights do you think it rained?"
+      },
+      "sticker": "🌧️",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "🌧️🌧️",
+              "text": {
+                "tl": "Umulan nang apatnapung araw at apatnapung gabi.",
+                "en": "It rained for forty days and forty nights."
+              }
+            },
+            {
+              "picture": "🌊🚢",
+              "text": {
+                "tl": "Lumutang ang arka sa tubig. Ligtas sa loob si Noe, ang kanyang pamilya, at ang mga hayop.",
+                "en": "The ark floated on the water. Noah, his family, and the animals were safe inside."
+              }
+            },
+            {
+              "picture": "🙏",
+              "text": {
+                "tl": "Hindi kinalimutan ng Diyos si Noe at ang lahat ng kasama niya.",
+                "en": "God remembered Noah and everyone with him."
+              }
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "prompt": {
+            "tl": "Ayusin ang kuwento!",
+            "en": "Put the story in order!"
+          },
+          "steps": [
+            {
+              "picture": "🔨",
+              "text": {
+                "tl": "Ginawa ni Noe ang arka",
+                "en": "Noah built the ark"
+              }
+            },
+            {
+              "picture": "🦒",
+              "text": {
+                "tl": "Pumasok ang mga hayop",
+                "en": "The animals went in"
+              }
+            },
+            {
+              "picture": "🌧️",
+              "text": {
+                "tl": "Umulan nang malakas",
+                "en": "The rain came"
+              }
+            }
+          ]
+        }
+      ],
+      "life": {
+        "tl": "Alam natin ang baha at bagyo. Ipinagdarasal natin ang mga pamilyang nawalan ng tahanan. Hindi sila kinakalimutan ng Diyos.",
+        "en": "We know floods and typhoons. We pray for families who lost their homes. God does not forget them."
+      },
+      "dinner": {
+        "tl": "Sino ang maaari nating ipagdasal ngayong gabi?",
+        "en": "Who can we pray for together tonight?"
+      }
+    },
+    {
+      "id": "fri",
+      "title": {
+        "tl": "Ang kalapati",
+        "en": "The dove"
+      },
+      "mystery": {
+        "tl": "Paano kaya nalaman ni Noe na tuyo na ang lupa?",
+        "en": "How do you think Noah knew the land was dry?"
+      },
+      "sticker": "🕊️",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "🚢🌤️",
+              "text": {
+                "tl": "Huminto ang ulan, at unti-unting bumaba ang tubig.",
+                "en": "The rain stopped, and the water slowly went down."
+              }
+            },
+            {
+              "picture": "🕊️",
+              "text": {
+                "tl": "Nagpalipad si Noe ng isang kalapati.",
+                "en": "Noah sent out a dove."
+              }
+            },
+            {
+              "picture": "🕊️🌿",
+              "text": {
+                "tl": "Bumalik ang kalapati na may dalang dahon ng olibo! May tuyong lupa na.",
+                "en": "The dove came back with an olive leaf! There was dry land again."
+              }
+            }
+          ]
+        },
+        {
+          "type": "find",
+          "prompt": {
+            "tl": "Hanapin ang kalapati na may dalang dahon!",
+            "en": "Find the dove with the leaf!"
+          },
+          "target": "🕊️",
+          "others": [
+            "🐦",
+            "🦅",
+            "🦜",
+            "🐧",
+            "🦆",
+            "🦉"
+          ],
+          "hint": {
+            "tl": "Puti ang kalapati.",
+            "en": "The dove is white."
+          }
+        }
+      ],
+      "life": {
+        "tl": "Pagkatapos ng mahirap na panahon, may pag-asa. Ang Diyos ay nagbibigay ng bagong simula.",
+        "en": "After hard times, there is hope. God gives new beginnings."
+      },
+      "dinner": {
+        "tl": "Ano ang isang magandang bagay na nangyari pagkatapos ng isang mahirap na araw?",
+        "en": "What is one good thing that happened after a hard day?"
+      }
+    },
+    {
+      "id": "sat",
+      "title": {
+        "tl": "Ang bahaghari",
+        "en": "The rainbow"
+      },
+      "mystery": {
+        "tl": "Bakit kaya may bahaghari pagkatapos ng ulan?",
+        "en": "Why do you think there is a rainbow after the rain?"
+      },
+      "sticker": "🌈",
+      "activities": [
+        {
+          "type": "story",
+          "panels": [
+            {
+              "picture": "👨‍👩‍👦🦁",
+              "text": {
+                "tl": "Lumabas sa arka si Noe, ang kanyang pamilya, at ang lahat ng hayop.",
+                "en": "Noah, his family, and all the animals came out of the ark."
+              }
+            },
+            {
+              "picture": "🙏",
+              "text": {
+                "tl": "Nagpasalamat si Noe sa Diyos.",
+                "en": "Noah thanked God."
+              }
+            },
+            {
+              "picture": "🌈",
+              "text": {
+                "tl": "Naglagay ang Diyos ng bahaghari sa ulap bilang tanda ng Kanyang pangako.",
+                "en": "God put a rainbow in the clouds as a sign of His promise."
+              }
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": {
+            "tl": "Ano ang ibig sabihin ng bahaghari?",
+            "en": "What does the rainbow mean?"
+          },
+          "choices": [
+            {
+              "text": {
+                "tl": "Tumutupad ang Diyos sa Kanyang pangako",
+                "en": "God keeps His promises"
+              },
+              "correct": true
+            },
+            {
+              "text": {
+                "tl": "Uulan ulit bukas",
+                "en": "It will rain again tomorrow"
+              },
+              "correct": false
+            },
+            {
+              "text": {
+                "tl": "Magandang kulay lang",
+                "en": "Just pretty colors"
+              },
+              "correct": false
+            }
+          ],
+          "hint": {
+            "tl": "Isipin ang pangako ng Diyos kay Noe.",
+            "en": "Think about God's promise to Noah."
+          },
+          "explain": {
+            "tl": "Tama! Ang bahaghari ay tanda na tumutupad ang Diyos sa Kanyang pangako.",
+            "en": "Yes! The rainbow is a sign that God keeps His promises."
+          }
+        }
+      ],
+      "life": {
+        "tl": "Tumutupad ang Diyos sa Kanyang pangako. Tayo rin, sikapin nating tuparin ang ating mga pangako.",
+        "en": "God keeps His promises. Let us try to keep ours too."
+      },
+      "dinner": {
+        "tl": "Sino ang tumupad ng pangako sa iyo? Anong pangako ang tutuparin mo?",
+        "en": "Who kept a promise to you? What promise will you keep?"
+      }
+    }
+  ]
+}

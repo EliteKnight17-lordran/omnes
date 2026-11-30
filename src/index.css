@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./weekly/weekly.css";
 
 /* Self-hosted Nunito variable font (SIL OFL, see public/fonts/Nunito-OFL.txt).
    No external font requests are made (Requirements 14.5, 15.2). */

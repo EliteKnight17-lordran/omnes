@@ -1,0 +1,26 @@
+/* Styles for the weekly path and teacher page. Tailwind v4 theme tokens plus a few component classes. */
+@theme {
+  --color-sky: #2f6fde;
+  --color-sky-deep: #1d3a9e;
+  --color-sun: #ffc93c;
+  --color-grass: #2f8a47;
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+@layer components {
+  .btn, .btn-sun, .btn-sky, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 1rem; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
+    min-height: 4rem; min-width: 4rem; padding: 0 1.5rem; box-shadow: 0 4px 0 rgb(0 0 0 / .18);
+    transition: transform .1s, box-shadow .1s; cursor: pointer; text-align: center;
+  }
+  .btn:active, .btn-sun:active, .btn-sky:active, .btn-ghost:active { transform: translateY(4px); box-shadow: none; }
+  .btn-sun { background: var(--color-sun); color: var(--color-ink, #16203a); }
+  .btn-sky { background: var(--color-sky); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--color-sky-deep); border: 2px solid rgb(47 111 222 / .3); box-shadow: none; }
+  :is(.btn, .btn-sun, .btn-sky, .btn-ghost):disabled { opacity: .5; cursor: default; transform: none; }
+  .card { background: #fff; border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .field { width: 100%; border-radius: .75rem; border: 2px solid #cbd5e1; background: #fff; padding: .5rem .75rem; font-size: 1rem; }
+  .field:focus { border-color: var(--color-sky); outline: none; }
+  .weekly-root { background: var(--color-sky-soft, #e8f0ff); color: var(--color-ink, #16203a); min-height: 100dvh; }
+}
